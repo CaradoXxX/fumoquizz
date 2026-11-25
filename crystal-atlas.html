@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>47 простых форм кристаллов — 3D атлас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090d16;
+      color: #e2e8f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select {
+      touch-action: manipulation;
+    }
+    #canvas-wrap {
+      touch-action: none;
+      background: radial-gradient(circle at 50% 45%, #18233a 0%, #0d1322 55%, #070a12 100%);
+    }
+    .glass-panel {
+      background: rgba(13, 19, 34, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+    }
+    .swatch-active {
+      box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #38bdf8;
+      transform: scale(1.12);
+    }
+    .form-item-active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .mode-btn-active {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+    .toggle-btn-active {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    @media (max-width: 900px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        width: 86vw;
+        max-width: 340px;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body class="flex h-full w-full overflow-hidden select-none">
+
+  <!-- Mobile backdrop -->
+  <div id="mobile-backdrop" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+
+  <!-- Sidebar Catalog of 47 forms -->
+  <aside id="sidebar" class="w-80 shrink-0 h-full flex flex-col border-r border-slate-800/80 bg-[#0b101d] z-20">
+    <!-- Sidebar Header -->
+    <div class="p-3.5 border-b border-slate-800/80 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 20 8 17 20 7 20 4 8 12 2"></polygon>
+            <line x1="12" y1="2" x2="12" y2="20"></line>
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-bold text-white leading-tight truncate">47 форм кристаллов</h1>
+          <p class="text-[11px] text-slate-400 truncate">Интерактивный 3D-атлас</p>
+        </div>
+      </div>
+      <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" aria-label="Закрыть каталог">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="p-3 space-y-2.5 border-b border-slate-800/80">
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" type="text" placeholder="Поиск формы или минерала (алмаз, кварц)..."
+          class="w-full pl-9 pr-3 py-2 text-xs rounded-lg bg-slate-900/90 border border-slate-700/70 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
+      </div>
+
+      <!-- Category tabs -->
+      <div class="grid grid-cols-4 gap-1" id="cat-filters">
+        <button type="button" data-cat="all" class="cat-btn px-1.5 py-1.5 text-[11px] font-medium rounded-md border border-sky-400/50 bg-sky-500/20 text-sky-200 transition">Все 47</button>
+        <button type="button" data-cat="low" class="cat-btn px-1.5 py-1.5 text-[11px] font-medium rounded-md border border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Низш. 7</button>
+        <button type="button" data-cat="mid" class="cat-btn px-1.5 py-1.5 text-[11px] font-medium rounded-md border border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Сред. 25</button>
+        <button type="button" data-cat="high" class="cat-btn px-1.5 py-1.5 text-[11px] font-medium rounded-md border border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Высш. 15</button>
+      </div>
+
+      <!-- Open / Closed filter -->
+      <div class="grid grid-cols-3 gap-1" id="type-filters">
+        <button type="button" data-type="all" class="type-btn px-2 py-1 text-[11px] font-medium rounded-md border border-sky-400/50 bg-sky-500/20 text-sky-200 transition">Все типы</button>
+        <button type="button" data-type="open" class="type-btn px-2 py-1 text-[11px] font-medium rounded-md border border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Открытые</button>
+        <button type="button" data-type="closed" class="type-btn px-2 py-1 text-[11px] font-medium rounded-md border border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Закрытые</button>
+      </div>
+    </div>
+
+    <!-- Form list -->
+    <div id="form-list" class="flex-1 overflow-y-auto custom-scroll p-2 space-y-1"></div>
+
+    <!-- Footer count -->
+    <div class="px-3.5 py-2 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
+      <span id="list-count">Показано 47 из 47</span>
+      <span class="text-slate-500">← / → смена</span>
+    </div>
+  </aside>
+
+  <!-- Main 3D Stage -->
+  <main class="relative flex-1 h-full flex flex-col overflow-hidden">
+    <!-- 3D Canvas Container (isolated from HUD buttons for reliable clicks/taps) -->
+    <div id="canvas-wrap" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0">
+      <canvas id="three-canvas" class="block w-full h-full"></canvas>
+    </div>
+
+      <!-- Top-Left: Active Crystal Label Card -->
+      <div class="absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md z-10 pointer-events-none flex items-start gap-2">
+        <button id="btn-open-sidebar" type="button" class="pointer-events-auto lg:hidden glass-panel p-2.5 rounded-xl text-slate-200 hover:text-white shrink-0 shadow-lg" aria-label="Открыть список 47 форм">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="pointer-events-auto glass-panel rounded-2xl px-4 py-3 shadow-2xl min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="label-num" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">№ 38 / 47</span>
+            <span id="label-cat" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">Высшая категория</span>
+            <span id="label-open" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Закрытая</span>
+            <span id="label-faces" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">8 граней</span>
+          </div>
+          <h2 id="label-name" class="text-lg sm:text-xl font-bold text-white leading-snug tracking-tight">Октаэдр</h2>
+          <div class="mt-1 flex items-baseline gap-1.5 text-xs">
+            <span class="text-sky-300/90 font-semibold shrink-0">Примеры:</span>
+            <span id="label-examples" class="text-amber-200/95 font-medium">Алмаз, шпинель, магнетит, флюорит</span>
+          </div>
+          <p id="label-desc" class="text-[11px] text-slate-300/85 mt-1 leading-relaxed">Восемь наклонных граней по четыре пересекающихся в каждой вершине.</p>
+          <div id="label-extra" class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+            <span id="label-subgroup">Группа: Октаэдры</span>
+            <span id="label-symmetry">Симметрия: m3̄m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right: Camera Presets & Interaction Hint -->
+      <div class="hidden sm:flex flex-col items-end gap-2 absolute top-3 right-3 z-10">
+        <div class="glass-panel rounded-xl p-1.5 flex items-center gap-1 shadow-xl">
+          <button type="button" data-cam="iso" class="cam-btn px-2.5 py-1.5 text-[11px] font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 transition" title="Изометрический вид">Изометрия</button>
+          <button type="button" data-cam="top" class="cam-btn px-2.5 py-1.5 text-[11px] font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 transition" title="Вид сверху вдоль главной оси">Сверху</button>
+          <button type="button" data-cam="front" class="cam-btn px-2.5 py-1.5 text-[11px] font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 transition" title="Вид спереди">Спереди</button>
+          <button type="button" data-cam="side" class="cam-btn px-2.5 py-1.5 text-[11px] font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 transition" title="Вид сбоку">Сбоку</button>
+        </div>
+        <div class="glass-panel rounded-lg px-2.5 py-1 text-[11px] text-slate-400">
+          Вращайте мышью / пальцем • Колесо / щипок — зум
+        </div>
+      </div>
+
+      <!-- Left/Right Quick Nav Arrows -->
+      <button id="btn-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Предыдущая форма (←)">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button id="btn-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Следующая форма (→)">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Bottom Floating Control Dock -->
+      <div class="absolute bottom-3 left-3 right-3 z-10 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto glass-panel rounded-2xl p-2.5 sm:p-3 shadow-2xl w-full max-w-3xl space-y-2.5">
+          <!-- Row 1: Visual Modes -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5" id="mode-buttons">
+              <button type="button" data-mode="realistic" class="mode-btn mode-btn-active px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 transition">Реалистичный</button>
+              <button type="button" data-mode="hollow" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Полость</button>
+              <button type="button" data-mode="glass" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Стекло</button>
+              <button type="button" data-mode="wireframe" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Каркас</button>
+              <button type="button" data-mode="matte" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Матовый</button>
+            </div>
+
+            <!-- Mineral Color Swatches + Custom Color Picker -->
+            <div class="flex items-center gap-2">
+              <span id="mineral-name-label" class="hidden sm:inline text-[11px] font-medium text-slate-300">Аквамарин</span>
+              <div class="flex items-center gap-1.5" id="mineral-swatches" title="Окраска минерала"></div>
+              <label class="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-500/80 overflow-hidden cursor-pointer flex items-center justify-center bg-gradient-to-tr from-pink-500 via-amber-400 to-cyan-400 hover:scale-110 transition" title="Свой цвет">
+                <input id="custom-color-input" type="color" value="#22d3ee" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" aria-label="Выбрать свой цвет" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Row 2: Cutaway / Hollow depth slider + Feature Toggles -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1 border-t border-slate-800/80">
+            <!-- Cutaway / Hollow slider -->
+            <div class="flex items-center gap-2.5 flex-1 min-w-[180px] max-w-xs">
+              <label for="cut-slider" class="text-[11px] font-medium text-slate-300 whitespace-nowrap">Разрез:</label>
+              <input id="cut-slider" type="range" min="0" max="85" value="0" class="flex-1" />
+              <span id="cut-value" class="text-[11px] font-mono text-sky-300 w-8 text-right">0%</span>
+            </div>
+
+            <!-- Feature Toggles -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="toggle-edges" type="button" class="toggle-btn-active px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 transition">Рёбра</button>
+              <button id="toggle-axes" type="button" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Оси</button>
+              <button id="toggle-verts" type="button" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Вершины</button>
+              <button id="toggle-spin" type="button" class="toggle-btn-active px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 transition">Вращение</button>
+              <button id="btn-reset-mobile" type="button" class="sm:hidden px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white transition">Сброс</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. COMPLETE CATALOG OF ALL 47 SIMPLE CRYSTAL FORMS (ВГУ / Фёдоровская классификация)
+  // =========================================================================
+  const CRYSTAL_FORMS = [
+    // --- I. НИЗШАЯ КАТЕГОРИЯ (7) ---
+    { id: 1, examples: 'Турмалин, гемиморфит, сахароза, нефелин', name: 'Моноэдр', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: true, faces: 1, sym: '1, m, 2, mm2', desc: 'Одна открытая грань без симметричных повторений.', gen: { type: 'monohedron' } },
+    { id: 2, examples: 'Мусковит, биотит, гипс, ортоклаз, берилл', name: 'Пинакоид', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: true, faces: 2, sym: '1̄, 2/m, mmm', desc: 'Две параллельные грани, направленные в противоположные стороны.', gen: { type: 'pinacoid' } },
+    { id: 3, examples: 'Гипс, ортоклаз, эпидот, тростниковый сахар', name: 'Диэдр', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: true, faces: 2, sym: '2, m', desc: 'Две равные пересекающиеся под углом грани (осевой или плоскостной).', gen: { type: 'dihedron' } },
+    { id: 4, examples: 'Топаз, барит, арагонит, гипс, ортоклаз', name: 'Ромбическая призма', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: true, faces: 4, sym: '2/m, 222, mm2, mmm', desc: 'Четыре попарно (через одну) параллельные грани; в сечении ромб.', gen: { type: 'rhombic_prism' } },
+    { id: 5, examples: 'Эпсомит, госларит, сульфат магния', name: 'Ромбический тетраэдр', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: false, faces: 4, sym: '222', desc: 'Четыре непараллельные грани (разносторонние треугольники), по три в каждой вершине.', gen: { type: 'rhombic_tetrahedron' } },
+    { id: 6, examples: 'Гемиморфит, струвит, резорцин', name: 'Ромбическая пирамида', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: true, faces: 4, sym: 'mm2', desc: 'Четыре грани, пересекающиеся в одной вершине; в сечении ромб.', gen: { type: 'rhombic_pyramid' } },
+    { id: 7, examples: 'Сера, барит, топаз, оливин, целестин', name: 'Ромбическая дипирамида', cat: 'low', catLabel: 'Низшая категория', subgroup: 'Низшие формы', open: false, faces: 8, sym: 'mmm', desc: 'Восемь граней, располагающихся одна под другой и пересекающихся в двух вершинах.', gen: { type: 'rhombic_dipyramid' } },
+
+    // --- II. СРЕДНЯЯ КАТЕГОРИЯ (25) ---
+    // Призмы (6)
+    { id: 8, examples: 'Турмалин, кварц (редко), диоптаз', name: 'Тригональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 3, sym: '3, 3m, 32, 6̄, 6̄m2', desc: 'Три параллельные главной оси грани; в поперечном сечении правильный треугольник.', gen: { type: 'prism', n: 3 } },
+    { id: 9, examples: 'Циркон, рутил, везувиан, касситерит, апофиллит', name: 'Тетрагональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 4, sym: '4, 4̄, 4/m, 422, 4mm, 4̄2m, 4/mmm', desc: 'Четыре параллельные главной оси грани; в сечении квадрат.', gen: { type: 'prism', n: 4 } },
+    { id: 10, examples: 'Берилл, изумруд, кварц, апатит, корунд', name: 'Гексагональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 6, sym: '6, 6/m, 622, 6mm, 6/mmm', desc: 'Шесть параллельных главной оси граней; в сечении правильный шестиугольник.', gen: { type: 'prism', n: 6 } },
+    { id: 11, examples: 'Турмалин, кальцит, кварц', name: 'Дитригональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 6, sym: '3m, 6̄m2', desc: 'Шесть параллельных граней; в сечении дитригон (углы чередуются через один).', gen: { type: 'diprism', n: 3 } },
+    { id: 12, examples: 'Циркон, везувиан, рутил, касситерит', name: 'Дитетрагональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 8, sym: '4mm, 422, 4̄2m, 4/mmm', desc: 'Восемь параллельных граней; в сечении дитетрагон (углы чередуются через один).', gen: { type: 'diprism', n: 4 } },
+    { id: 13, examples: 'Берилл, корунд, апатит', name: 'Дигексагональная призма', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Призмы', open: true, faces: 12, sym: '6mm, 622, 6/mmm', desc: 'Двенадцать параллельных граней; в сечении дигексагон.', gen: { type: 'diprism', n: 6 } },
+
+    // Пирамиды (6)
+    { id: 14, examples: 'Турмалин, пираргирит, прустит', name: 'Тригональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 3, sym: '3, 3m', desc: 'Три равнонаклонные грани, пересекающиеся в одной точке на главной оси L3.', gen: { type: 'pyramid', n: 3 } },
+    { id: 15, examples: 'Вульфенит, фресноит, диаболеит', name: 'Тетрагональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 4, sym: '4, 4mm', desc: 'Четыре равнонаклонные грани, пересекающиеся в одной точке на главной оси L4.', gen: { type: 'pyramid', n: 4 } },
+    { id: 16, examples: 'Нефелин, цинкит, гринокит, вюрцит', name: 'Гексагональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 6, sym: '6, 6mm', desc: 'Шесть равнонаклонных граней, пересекающиеся в одной точке на главной оси L6.', gen: { type: 'pyramid', n: 6 } },
+    { id: 17, examples: 'Турмалин, пираргирит, прустит', name: 'Дитригональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 6, sym: '3m', desc: 'Шесть равнонаклонных граней, сходящихся на оси L3; в сечении дитригон.', gen: { type: 'dipyramid_open', n: 3 } },
+    { id: 18, examples: 'Диаболеит, фресноит', name: 'Дитетрагональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 8, sym: '4mm', desc: 'Восемь равнонаклонных граней, сходящихся на оси L4; в сечении дитетрагон.', gen: { type: 'dipyramid_open', n: 4 } },
+    { id: 19, examples: 'Цинкит, вюрцит, гринокит', name: 'Дигексагональная пирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Пирамиды', open: true, faces: 12, sym: '6mm', desc: 'Двенадцать равнонаклонных граней, сходящихся на оси L6; в сечении дигексагон.', gen: { type: 'dipyramid_open', n: 6 } },
+
+    // Дипирамиды (6)
+    { id: 20, examples: 'Бенитоит, кварц (в комбинациях)', name: 'Тригональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 6, sym: '6̄, 6̄m2', desc: 'Шесть равнонаклонных граней одна под другой (две тригональные пирамиды, сложенные основаниями).', gen: { type: 'bipyramid', n: 3 } },
+    { id: 21, examples: 'Циркон, анатаз, шеелит, рутил, везувиан', name: 'Тетрагональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 8, sym: '4/m, 422, 4̄2m, 4/mmm', desc: 'Восемь равнонаклонных граней, пересекающихся по четыре в двух вершинах на оси L4.', gen: { type: 'bipyramid', n: 4 } },
+    { id: 22, examples: 'Кварц (β-кварц), апатит, корунд, берилл', name: 'Гексагональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 12, sym: '6/m, 622, 6/mmm', desc: 'Двенадцать равнонаклонных граней, пересекающихся по шесть в двух вершинах на оси L6.', gen: { type: 'bipyramid', n: 6 } },
+    { id: 23, examples: 'Бенитоит, бастнезит', name: 'Дитригональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 12, sym: '6̄m2', desc: 'Двенадцать равнонаклонных граней (две дитригональные пирамиды, сложенные основаниями).', gen: { type: 'dibipyramid', n: 3 } },
+    { id: 24, examples: 'Циркон, везувиан, анатаз, рутил', name: 'Дитетрагональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 16, sym: '4/mmm', desc: 'Шестнадцать равнонаклонных граней, пересекающихся по восемь в двух вершинах на оси L4.', gen: { type: 'dibipyramid', n: 4 } },
+    { id: 25, examples: 'Берилл, корунд, молибденит', name: 'Дигексагональная дипирамида', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Дипирамиды', open: false, faces: 24, sym: '6/mmm', desc: 'Двадцать четыре равнонаклонных грани, пересекающихся по 12 в двух вершинах на оси L6.', gen: { type: 'dibipyramid', n: 6 } },
+
+    // Тетраэдр, ромбоэдр, скаленоэдры, трапецоэдры (7)
+    { id: 26, examples: 'Халькопирит, станин, канит', name: 'Тетрагональный тетраэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Тетраэдр (дисфеноид)', open: false, faces: 4, sym: '4̄, 4̄2m', desc: 'Четыре равнобедренные треугольные грани; нижняя грань расположена симметрично между двумя верхними.', gen: { type: 'tetragonal_tetrahedron' } },
+    { id: 27, examples: 'Кальцит, доломит, сидерит, магнезит, кварц', name: 'Тригональный ромбоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Ромбоэдр', open: false, faces: 6, sym: '3̄, 3̄m, 32', desc: 'Шесть граней в виде ромбов, по три сходящихся в каждой вершине (классическая форма кальцита).', gen: { type: 'rhombohedron' } },
+    { id: 28, examples: 'Кальцит («собачий зуб»), прустит', name: 'Тригональный скаленоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Скаленоэдры', open: false, faces: 12, sym: '3̄m', desc: 'Двенадцать наклонных граней (разносторонние треугольники), по шесть в двух вершинах на оси L3.', gen: { type: 'scalenohedron', n: 3 } },
+    { id: 29, examples: 'Халькопирит, станнин', name: 'Тетрагональный скаленоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Скаленоэдры', open: false, faces: 8, sym: '4̄2m', desc: 'Восемь наклонных граней, по четыре в двух вершинах на инверсионной оси Li4.', gen: { type: 'scalenohedron', n: 2 } },
+    { id: 30, examples: 'Кварц (α-кварц), киноварь', name: 'Тригональный трапецоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Трапецоэдры', open: false, faces: 6, sym: '32', desc: 'Шесть наклонных трапецоэдрических граней; нижние смещены несимметрично (энантиоморфная форма).', gen: { type: 'trapezohedron', n: 3 } },
+    { id: 31, examples: 'Фосгенит, кристобалит, ретгерсит', name: 'Тетрагональный трапецоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Трапецоэдры', open: false, faces: 8, sym: '422', desc: 'Восемь наклонных граней, по четыре в вершинах на оси L4; энантиоморфная форма.', gen: { type: 'trapezohedron', n: 4 } },
+    { id: 32, examples: 'Высокотемпературный кварц (β-кварц)', name: 'Гексагональный трапецоэдр', cat: 'mid', catLabel: 'Средняя категория', subgroup: 'Трапецоэдры', open: false, faces: 12, sym: '622', desc: 'Двенадцать наклонных граней, по шесть в вершинах на оси L6; энантиоморфная форма.', gen: { type: 'trapezohedron', n: 6 } },
+
+    // --- III. ВЫСШАЯ КАТЕГОРИЯ / КУБИЧЕСКАЯ СИНГОНИЯ (15) ---
+    // Тетраэдры (5)
+    { id: 33, examples: 'Сфалерит, тетраэдрит, гельвин, борацит', name: 'Кубический тетраэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Тетраэдры', open: false, faces: 4, sym: '4̄3m, 23', desc: 'Четыре равносторонние треугольные грани, по три пересекающиеся в каждой вершине.', gen: { type: 'cubic', group: 'Td', hkl: [1, 1, 1] } },
+    { id: 34, examples: 'Тетраэдрит, теннантит, сфалерит', name: 'Тригон-тритетраэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Тетраэдры', open: false, faces: 12, sym: '4̄3m, 23', desc: 'Двенадцать наклонных треугольных граней, по три усложняющих каждую грань тетраэдра.', gen: { type: 'cubic', group: 'Td', hkl: [2, 2, 1] } },
+    { id: 35, examples: 'Сфалерит, тетраэдрит, эвлитин', name: 'Тетрагон-тритетраэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Тетраэдры', open: false, faces: 12, sym: '4̄3m, 23', desc: 'Двенадцать четырёхугольных (дельтоидных) граней, по три на каждую грань тетраэдра.', gen: { type: 'cubic', group: 'Td', hkl: [2, 1, 1] } },
+    { id: 36, examples: 'Ульманнит, герсдорфит, лангбейнит (редк.)', name: 'Пентагон-тритетраэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Тетраэдры', open: false, faces: 12, sym: '23', desc: 'Двенадцать пятиугольных граней (тетартоид), по три на грань тетраэдра; энантиоморфная форма.', gen: { type: 'cubic', group: 'T', hkl: [3, 2, 1] } },
+    { id: 37, examples: 'Сфалерит, тетраэдрит, содалит', name: 'Гекстетраэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Тетраэдры', open: false, faces: 24, sym: '4̄3m', desc: 'Двадцать четыре треугольные грани, по шесть усложняющих каждую грань тетраэдра.', gen: { type: 'cubic', group: 'Td', hkl: [3, 2, 1] } },
+
+    // Октаэдры (5)
+    { id: 38, examples: 'Алмаз, шпинель, магнетит, флюорит, хромит', name: 'Октаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Октаэдры', open: false, faces: 8, sym: 'm3̄m, 432, m3̄', desc: 'Восемь равносторонних треугольных граней, по четыре пересекающихся в каждой вершине (алмаз, шпинель).', gen: { type: 'cubic', group: 'Oh', hkl: [1, 1, 1] } },
+    { id: 39, examples: 'Алмаз, галенит, гранат, флюорит', name: 'Тригон-триоктаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Октаэдры', open: false, faces: 24, sym: 'm3̄m, 432', desc: 'Двадцать четыре равнобедренные треугольные грани, по три усложняющие каждую грань октаэдра.', gen: { type: 'cubic', group: 'Oh', hkl: [2, 2, 1] } },
+    { id: 40, examples: 'Гранат, лейцит, анальцим, золото', name: 'Тетрагон-триоктаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Октаэдры', open: false, faces: 24, sym: 'm3̄m, 432', desc: 'Двадцать четыре дельтоидные грани (трапецоэдр граната), по три на каждую грань октаэдра.', gen: { type: 'cubic', group: 'Oh', hkl: [2, 1, 1] } },
+    { id: 41, examples: 'Куприт, нашатырь, петцит (редк.)', name: 'Пентагон-триоктаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Октаэдры', open: false, faces: 24, sym: '432', desc: 'Двадцать четыре пятиугольные грани (гироид), по три на грань октаэдра; энантиоморфная форма.', gen: { type: 'cubic', group: 'O', hkl: [3, 2, 1] } },
+    { id: 42, examples: 'Алмаз, гранат, флюорит, магнетит', name: 'Гексоктаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Октаэдры', open: false, faces: 48, sym: 'm3̄m', desc: 'Сорок восемь треугольных граней, по шесть усложняющих каждую грань октаэдра (общая форма m3̄m).', gen: { type: 'cubic', group: 'Oh', hkl: [3, 2, 1] } },
+
+    // Гексаэдры (2)
+    { id: 43, examples: 'Галит, флюорит, пирит, галенит, сильвин', name: 'Гексаэдр (куб)', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Гексаэдры', open: false, faces: 6, sym: 'm3̄m, 432, 4̄3m, m3̄, 23', desc: 'Шесть квадратных граней, взаимно перпендикулярных (галит, флюорит, пирит).', gen: { type: 'cubic', group: 'Oh', hkl: [1, 0, 0] } },
+    { id: 44, examples: 'Флюорит, самородная медь, золото, серебро', name: 'Тетрагексаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Гексаэдры', open: false, faces: 24, sym: 'm3̄m, 432, 4̄3m', desc: 'Двадцать четыре треугольные грани, по четыре усложняющих каждую грань куба.', gen: { type: 'cubic', group: 'Oh', hkl: [2, 1, 0] } },
+
+    // Додекаэдры (3)
+    { id: 45, examples: 'Гранат, магнетит, сфалерит, содалит, алмаз', name: 'Ромбододекаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Додекаэдры', open: false, faces: 12, sym: 'm3̄m, 432, 4̄3m, m3̄, 23', desc: 'Двенадцатигранник с ромбическими гранями (восемь наклонных и четыре вертикальные; гранат).', gen: { type: 'cubic', group: 'Oh', hkl: [1, 1, 0] } },
+    { id: 46, examples: 'Пирит, кобальтин, гауэрит', name: 'Пентагондодекаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Додекаэдры', open: false, faces: 12, sym: 'm3̄, 23', desc: 'Двенадцать пятиугольных граней, по три пересекающихся в каждой вершине (пиритоэдр).', gen: { type: 'cubic', group: 'Th', hkl: [2, 1, 0] } },
+    { id: 47, examples: 'Пирит, кобальтин, сперрилит, скуттерудит', name: 'Дидодекаэдр', cat: 'high', catLabel: 'Высшая категория', subgroup: 'Додекаэдры', open: false, faces: 24, sym: 'm3̄', desc: 'Двадцать четыре трапециевидные грани (диплоид), по две усложняющих каждую грань пентагондодекаэдра.', gen: { type: 'cubic', group: 'Th', hkl: [3, 2, 1] } }
+  ];
+
+  // =========================================================================
+  // 2. MINERAL MATERIAL PALETTES
+  // =========================================================================
+  const MINERALS = [
+    { id: 'aqua', name: 'Аквамарин', hex: '#22d3ee', color: 0x1fb6d4, inner: 0x0a3d52, edge: 0xbae6fd, metal: 0.08, rough: 0.09 },
+    { id: 'amethyst', name: 'Аметист', hex: '#a855f7', color: 0x9333ea, inner: 0x3b0764, edge: 0xe9d5ff, metal: 0.08, rough: 0.10 },
+    { id: 'emerald', name: 'Изумруд', hex: '#10b981', color: 0x059669, inner: 0x064e3b, edge: 0xa7f3d0, metal: 0.08, rough: 0.10 },
+    { id: 'ruby', name: 'Рубин', hex: '#f43f5e', color: 0xe11d48, inner: 0x4c0519, edge: 0xfecdd3, metal: 0.10, rough: 0.08 },
+    { id: 'citrine', name: 'Цитрин', hex: '#f59e0b', color: 0xd97706, inner: 0x451a03, edge: 0xfde68a, metal: 0.10, rough: 0.10 },
+    { id: 'quartz', name: 'Горный хрусталь', hex: '#e2e8f0', color: 0xcbd5e1, inner: 0x334155, edge: 0xffffff, metal: 0.05, rough: 0.06 },
+    { id: 'pyrite', name: 'Пирит (металл)', hex: '#eab308', color: 0xd4af37, inner: 0x5c4308, edge: 0xfef08a, metal: 0.88, rough: 0.18 }
+  ];
+
+  // =========================================================================
+  // 3. EXACT CRYSTALLOGRAPHIC HALF-SPACE INTERSECTION GEOMETRY ENGINE
+  // =========================================================================
+  const EPS = 1e-6;
+
+  function norm3(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+  function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function cross3(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  function dedupeNormals(list) {
+    const out = [];
+    for (const item of list) {
+      const n = norm3(item.n);
+      let dup = false;
+      for (const existing of out) {
+        if (Math.abs(dot3(n, existing.n) - 1) < 1e-4 && Math.abs(item.d - existing.d) < 1e-4) {
+          dup = true;
+          break;
+        }
+      }
+      if (!dup) out.push({ n, d: item.d, real: item.real !== false });
+    }
+    return out;
+  }
+
+  function generateCubicPlanes(group, hkl) {
+    const [h, k, l] = hkl;
+    const evenPerms = [[h, k, l], [k, l, h], [l, h, k]];
+    const oddPerms = [[k, h, l], [h, l, k], [l, k, h]];
+    const evenSigns = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
+    const oddSigns = [[-1, -1, -1], [-1, 1, 1], [1, -1, 1], [1, 1, -1]];
+    const allSigns = [...evenSigns, ...oddSigns];
+
+    const raw = [];
+    const pushCombo = (perms, signs) => {
+      for (const p of perms) {
+        for (const s of signs) {
+          raw.push({ n: [p[0] * s[0], p[1] * s[1], p[2] * s[2]], d: 1, real: true });
+        }
+      }
+    };
+
+    if (group === 'T') {
+      pushCombo(evenPerms, evenSigns);
+    } else if (group === 'Th') {
+      pushCombo(evenPerms, allSigns);
+    } else if (group === 'Td') {
+      pushCombo(evenPerms, evenSigns);
+      pushCombo(oddPerms, evenSigns);
+    } else if (group === 'O') {
+      pushCombo(evenPerms, evenSigns);
+      pushCombo(oddPerms, oddSigns);
+    } else if (group === 'Oh') {
+      pushCombo(evenPerms, allSigns);
+      pushCombo(oddPerms, allSigns);
+    }
+    return dedupeNormals(raw);
+  }
+
+  function getFormPlanes(gen) {
+    const planes = [];
+    const add = (n, d = 1, real = true) => planes.push({ n: norm3(n), d, real });
+
+    switch (gen.type) {
+      case 'monohedron': {
+        // Handled directly as a single crystal plate polygon
+        return { directPolygons: [[[-1.35, 0, -1.35], [-1.35, 0, 1.35], [1.35, 0, 1.35], [1.35, 0, -1.35]]] };
+      }
+      case 'pinacoid': {
+        const s = 1.25, h = 0.78;
+        return {
+          directPolygons: [
+            [[-s, h, -s], [-s, h, s], [s, h, s], [s, h, -s]],
+            [[-s, -h, -s], [s, -h, -s], [s, -h, s], [-s, -h, s]]
+          ]
+        };
+      }
+      case 'dihedron': {
+        const a = 50 * Math.PI / 180;
+        add([Math.sin(a), Math.cos(a), 0], 0.45, true);
+        add([-Math.sin(a), Math.cos(a), 0], 0.45, true);
+        add([0, -1, 0], 0.85, false);
+        add([0, 0, 1], 1.25, false);
+        add([0, 0, -1], 1.25, false);
+        return { planes };
+      }
+      case 'rhombic_prism': {
+        const ax = 1.0, az = 0.62;
+        add([ax, 0, az], 1, true);
+        add([ax, 0, -az], 1, true);
+        add([-ax, 0, az], 1, true);
+        add([-ax, 0, -az], 1, true);
+        add([0, 1, 0], 1.45, false);
+        add([0, -1, 0], 1.45, false);
+        return { planes };
+      }
+      case 'rhombic_tetrahedron': {
+        const a = 1.0, b = 0.74, c = 0.52;
+        add([a, b, c], 1, true);
+        add([a, -b, -c], 1, true);
+        add([-a, b, -c], 1, true);
+        add([-a, -b, c], 1, true);
+        return { planes };
+      }
+      case 'rhombic_pyramid': {
+        const ax = 1.0, ay = 0.62, az = 0.62;
+        add([ax, ay, az], 1, true);
+        add([ax, ay, -az], 1, true);
+        add([-ax, ay, az], 1, true);
+        add([-ax, ay, -az], 1, true);
+        add([0, -1, 0], 0.75, false);
+        return { planes };
+      }
+      case 'rhombic_dipyramid': {
+        const ax = 1.0, ay = 0.62, az = 0.62;
+        for (const sx of [1, -1]) {
+          for (const sy of [1, -1]) {
+            for (const sz of [1, -1]) {
+              add([sx * ax, sy * ay, sz * az], 1, true);
+            }
+          }
+        }
+        return { planes };
+      }
+      case 'prism': {
+        const n = gen.n;
+        for (let k = 0; k < n; k++) {
+          const th = (2 * Math.PI * k) / n;
+          add([Math.cos(th), 0, Math.sin(th)], 1, true);
+        }
+        add([0, 1, 0], 1.45, false);
+        add([0, -1, 0], 1.45, false);
+        return { planes };
+      }
+      case 'diprism': {
+        const n = gen.n;
+        const delta = 0.30 * (Math.PI / n);
+        for (let k = 0; k < n; k++) {
+          const base = (2 * Math.PI * k) / n;
+          add([Math.cos(base - delta), 0, Math.sin(base - delta)], 1, true);
+          add([Math.cos(base + delta), 0, Math.sin(base + delta)], 1, true);
+        }
+        add([0, 1, 0], 1.45, false);
+        add([0, -1, 0], 1.45, false);
+        return { planes };
+      }
+      case 'pyramid': {
+        const n = gen.n;
+        const ny = 0.62;
+        for (let k = 0; k < n; k++) {
+          const th = (2 * Math.PI * k) / n;
+          add([Math.cos(th), ny, Math.sin(th)], 1, true);
+        }
+        add([0, -1, 0], 0.78, false);
+        return { planes };
+      }
+      case 'dipyramid_open': {
+        const n = gen.n;
+        const ny = 0.62;
+        const delta = 0.30 * (Math.PI / n);
+        for (let k = 0; k < n; k++) {
+          const base = (2 * Math.PI * k) / n;
+          add([Math.cos(base - delta), ny, Math.sin(base - delta)], 1, true);
+          add([Math.cos(base + delta), ny, Math.sin(base + delta)], 1, true);
+        }
+        add([0, -1, 0], 0.78, false);
+        return { planes };
+      }
+      case 'bipyramid': {
+        const n = gen.n;
+        const ny = 0.64;
+        for (let k = 0; k < n; k++) {
+          const th = (2 * Math.PI * k) / n;
+          add([Math.cos(th), ny, Math.sin(th)], 1, true);
+          add([Math.cos(th), -ny, Math.sin(th)], 1, true);
+        }
+        return { planes };
+      }
+      case 'dibipyramid': {
+        const n = gen.n;
+        const ny = 0.62;
+        const delta = 0.30 * (Math.PI / n);
+        for (let k = 0; k < n; k++) {
+          const base = (2 * Math.PI * k) / n;
+          for (const sign of [1, -1]) {
+            add([Math.cos(base - delta), sign * ny, Math.sin(base - delta)], 1, true);
+            add([Math.cos(base + delta), sign * ny, Math.sin(base + delta)], 1, true);
+          }
+        }
+        return { planes };
+      }
+      case 'tetragonal_tetrahedron': {
+        const ny = 0.68;
+        add([1, ny, 0], 1, true);
+        add([-1, ny, 0], 1, true);
+        add([0, -ny, 1], 1, true);
+        add([0, -ny, -1], 1, true);
+        return { planes };
+      }
+      case 'rhombohedron': {
+        const ny = 0.68;
+        for (let k = 0; k < 3; k++) {
+          const thUp = (2 * Math.PI * k) / 3;
+          const thDn = thUp + Math.PI / 3;
+          add([Math.cos(thUp), ny, Math.sin(thUp)], 1, true);
+          add([Math.cos(thDn), -ny, Math.sin(thDn)], 1, true);
+        }
+        return { planes };
+      }
+      case 'scalenohedron': {
+        const n = gen.n; // 3 for trigonal (12 faces), 2 for tetragonal (8 faces)
+        const ny = 0.44;
+        const delta = n === 3 ? (21 * Math.PI / 180) : (25 * Math.PI / 180);
+        for (let k = 0; k < n; k++) {
+          const baseUp = (2 * Math.PI * k) / n;
+          const baseDn = baseUp + Math.PI / n;
+          add([Math.cos(baseUp - delta), ny, Math.sin(baseUp - delta)], 1, true);
+          add([Math.cos(baseUp + delta), ny, Math.sin(baseUp + delta)], 1, true);
+          add([Math.cos(baseDn - delta), -ny, Math.sin(baseDn - delta)], 1, true);
+          add([Math.cos(baseDn + delta), -ny, Math.sin(baseDn + delta)], 1, true);
+        }
+        return { planes };
+      }
+      case 'trapezohedron': {
+        const n = gen.n;
+        const ny = 0.56;
+        const delta = 0.28 * (Math.PI / n);
+        for (let k = 0; k < n; k++) {
+          const base = (2 * Math.PI * k) / n;
+          add([Math.cos(base + delta), ny, Math.sin(base + delta)], 1, true);
+          add([Math.cos(base - delta), -ny, Math.sin(base - delta)], 1, true);
+        }
+        return { planes };
+      }
+      case 'cubic': {
+        return { planes: generateCubicPlanes(gen.group, gen.hkl) };
+      }
+    }
+    return { planes };
+  }
+
+  function clipPolygonByPlane(poly, plane) {
+    if (!poly.length) return [];
+    const out = [];
+    const { n, d } = plane;
+    const len = poly.length;
+    for (let i = 0; i < len; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % len];
+      const da = dot3(n, a) - d;
+      const db = dot3(n, b) - d;
+      const inA = da <= EPS;
+      const inB = db <= EPS;
+      if (inA && inB) {
+        out.push(b);
+      } else if (inA && !inB) {
+        const t = da / (da - db);
+        out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])]);
+      } else if (!inA && inB) {
+        const t = da / (da - db);
+        out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])]);
+        out.push(b);
+      }
+    }
+    // Deduplicate adjacent tiny edges
+    const clean = [];
+    for (let i = 0; i < out.length; i++) {
+      const p = out[i];
+      const prev = clean[clean.length - 1];
+      if (!prev || Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]) > 1e-4) {
+        clean.push(p);
+      }
+    }
+    if (clean.length > 1) {
+      const first = clean[0], last = clean[clean.length - 1];
+      if (Math.hypot(first[0] - last[0], first[1] - last[1], first[2] - last[2]) <= 1e-4) {
+        clean.pop();
+      }
+    }
+    return clean;
+  }
+
+  function buildPolyhedronData(form) {
+    const spec = getFormPlanes(form.gen);
+    let polygons = [];
+
+    if (spec.directPolygons) {
+      polygons = spec.directPolygons.map(poly => poly.map(v => [...v]));
+    } else {
+      const planes = spec.planes;
+      const R = 30;
+      for (let i = 0; i < planes.length; i++) {
+        if (!planes[i].real) continue;
+        const { n, d } = planes[i];
+        const ref = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+        const u = norm3(cross3(ref, n));
+        const v = norm3(cross3(n, u));
+        const c = [n[0] * d, n[1] * d, n[2] * d];
+
+        let poly = [
+          [c[0] + (-u[0] - v[0]) * R, c[1] + (-u[1] - v[1]) * R, c[2] + (-u[2] - v[2]) * R],
+          [c[0] + ( u[0] - v[0]) * R, c[1] + ( u[1] - v[1]) * R, c[2] + ( u[2] - v[2]) * R],
+          [c[0] + ( u[0] + v[0]) * R, c[1] + ( u[1] + v[1]) * R, c[2] + ( u[2] + v[2]) * R],
+          [c[0] + (-u[0] + v[0]) * R, c[1] + (-u[1] + v[1]) * R, c[2] + (-u[2] + v[2]) * R]
+        ];
+
+        for (let j = 0; j < planes.length; j++) {
+          if (i === j) continue;
+          poly = clipPolygonByPlane(poly, planes[j]);
+          if (poly.length < 3) break;
+        }
+        if (poly.length >= 3) {
+          polygons.push(poly);
+        }
+      }
+    }
+
+    // Center & normalize scale to radius ~1.62
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    for (const poly of polygons) {
+      for (const p of poly) {
+        if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+        if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+        if (p[2] < minZ) minZ = p[2]; if (p[2] > maxZ) maxZ = p[2];
+      }
+    }
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+
+    let maxR = 0;
+    for (const poly of polygons) {
+      for (const p of poly) {
+        p[0] -= cx; p[1] -= cy; p[2] -= cz;
+        const r = Math.hypot(p[0], p[1], p[2]);
+        if (r > maxR) maxR = r;
+      }
+    }
+    const scale = maxR > 1e-5 ? (1.62 / maxR) : 1;
+    const uniqueVerts = [];
+    for (const poly of polygons) {
+      for (const p of poly) {
+        p[0] *= scale; p[1] *= scale; p[2] *= scale;
+        let found = false;
+        for (const uv of uniqueVerts) {
+          if (Math.hypot(p[0] - uv[0], p[1] - uv[1], p[2] - uv[2]) < 1e-3) {
+            found = true; break;
+          }
+        }
+        if (!found) uniqueVerts.push([p[0], p[1], p[2]]);
+      }
+    }
+
+    // Build Three.js BufferGeometries (triangles + crisp polygon boundary edges)
+    const positions = [];
+    const normals = [];
+    const edgePositions = [];
+
+    for (const poly of polygons) {
+      // Face normal via Newell / cross
+      const p0 = poly[0], p1 = poly[1], p2 = poly[2];
+      const fn = norm3(cross3(
+        [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]],
+        [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]]
+      ));
+      // Triangulate convex polygon as fan
+      for (let i = 1; i < poly.length - 1; i++) {
+        const a = poly[0], b = poly[i], c = poly[i + 1];
+        positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+        normals.push(fn[0], fn[1], fn[2], fn[0], fn[1], fn[2], fn[0], fn[1], fn[2]);
+      }
+      // Exact polygon edges (no internal triangle diagonals!)
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length];
+        edgePositions.push(a[0], a[1], a[2], b[0], b[1], b[2]);
+      }
+    }
+
+    const meshGeo = new THREE.BufferGeometry();
+    meshGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    meshGeo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+
+    const edgeGeo = new THREE.BufferGeometry();
+    edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePositions, 3));
+
+    return { meshGeo, edgeGeo, uniqueVerts, faceCount: polygons.length };
+  }
+
+  // =========================================================================
+  // 4. PROCEDURAL STUDIO ENVIRONMENT MAP (for Realistic Crystal Reflections)
+  // =========================================================================
+  function createStudioEnvMap() {
+    const size = 256;
+    const faces = [];
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, size);
+      if (i === 2) { // +Y top studio softbox
+        grad.addColorStop(0, '#f8fafc');
+        grad.addColorStop(0.5, '#cbd5e1');
+        grad.addColorStop(1, '#334155');
+      } else if (i === 3) { // -Y dark floor
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#020617');
+      } else {
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(0.45, '#475569');
+        grad.addColorStop(0.52, '#e2e8f0');
+        grad.addColorStop(0.62, '#1e293b');
+        grad.addColorStop(1, '#090d16');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Add crisp studio light panels for gemstone specular glints
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      if (i === 0 || i === 4) {
+        ctx.fillRect(34, 28, 72, 110);
+      } else if (i === 1 || i === 5) {
+        ctx.fillStyle = 'rgba(125,211,252,0.75)';
+        ctx.fillRect(140, 40, 68, 95);
+      }
+      faces.push(c);
+    }
+    const cubeTex = new THREE.CubeTexture(faces);
+    cubeTex.needsUpdate = true;
+    return cubeTex;
+  }
+
+  // =========================================================================
+  // 5. THREE.JS SCENE SETUP & SMOOTH INERTIAL ORBIT CONTROLS
+  // =========================================================================
+  const canvasWrap = document.getElementById('canvas-wrap');
+  const canvas = document.getElementById('three-canvas');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.localClippingEnabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+
+  // Studio 3-point lighting
+  const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.75);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+  keyLight.position.set(5, 7, 6);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.9);
+  rimLight.position.set(-6, 4, -5);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.DirectionalLight(0xfde68a, 0.45);
+  fillLight.position.set(3, -5, -4);
+  scene.add(fillLight);
+
+  const envMap = createStudioEnvMap();
+  const crystalGroup = new THREE.Group();
+  scene.add(crystalGroup);
+
+  // Crystallographic Axes helper (X, Y/L, Z)
+  const axesGroup = new THREE.Group();
+  axesGroup.visible = false;
+  scene.add(axesGroup);
+
+  function buildAxes() {
+    const axisSpecs = [
+      { dir: [1, 0, 0], color: 0xf43f5e, label: 'X' },
+      { dir: [0, 1, 0], color: 0x38bdf8, label: 'L (Z)' },
+      { dir: [0, 0, 1], color: 0x34d399, label: 'Y' }
+    ];
+    for (const ax of axisSpecs) {
+      const mat = new THREE.LineBasicMaterial({ color: ax.color, transparent: true, opacity: 0.85 });
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-ax.dir[0] * 2.25, -ax.dir[1] * 2.25, -ax.dir[2] * 2.25),
+        new THREE.Vector3( ax.dir[0] * 2.25,  ax.dir[1] * 2.25,  ax.dir[2] * 2.25)
+      ]);
+      axesGroup.add(new THREE.Line(geo, mat));
+
+      // Tip cone
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.055, 0.16, 12),
+        new THREE.MeshBasicMaterial({ color: ax.color })
+      );
+      cone.position.set(ax.dir[0] * 2.28, ax.dir[1] * 2.28, ax.dir[2] * 2.28);
+      if (ax.dir[0] === 1) cone.rotation.z = -Math.PI / 2;
+      if (ax.dir[2] === 1) cone.rotation.x = Math.PI / 2;
+      axesGroup.add(cone);
+
+      // Axis sprite label
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#' + ax.color.toString(16).padStart(6, '0');
+      ctx.fillText(ax.label, 64, 32);
+      const tex = new THREE.CanvasTexture(c);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sp.position.set(ax.dir[0] * 2.58, ax.dir[1] * 2.58, ax.dir[2] * 2.58);
+      sp.scale.set(0.65, 0.32, 1);
+      axesGroup.add(sp);
+    }
+  }
+  buildAxes();
+
+  // Clipping plane for Hollow / Cutaway inspection
+  const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0.35).normalize(), 10);
+
+  // =========================================================================
+  // 6. APP STATE
+  // =========================================================================
+  const state = {
+    activeId: 38, // Start on classic Octahedron (Октаэдр)
+    mode: 'realistic', // realistic | hollow | glass | wireframe | matte
+    mineralId: 'aqua',
+    customColor: null,
+    cutPercent: 0,
+    showEdges: true,
+    showAxes: false,
+    showVerts: false,
+    autoSpin: true,
+    catFilter: 'all',
+    typeFilter: 'all',
+    searchQuery: ''
+  };
+
+  // Smooth inertial spherical orbit camera
+  const orbit = {
+    theta: 0.65,
+    phi: 1.15,
+    radius: 6.3,
+    targetTheta: 0.65,
+    targetPhi: 1.15,
+    targetRadius: 6.3,
+    isDragging: false,
+    lastX: 0,
+    lastY: 0,
+    pinchDist: 0
+  };
+
+  function updateCameraPosition() {
+    orbit.phi = Math.max(0.08, Math.min(Math.PI - 0.08, orbit.phi));
+    orbit.targetPhi = Math.max(0.08, Math.min(Math.PI - 0.08, orbit.targetPhi));
+    orbit.targetRadius = Math.max(2.6, Math.min(11.0, orbit.targetRadius));
+
+    orbit.theta += (orbit.targetTheta - orbit.theta) * 0.14;
+    orbit.phi += (orbit.targetPhi - orbit.phi) * 0.14;
+    orbit.radius += (orbit.targetRadius - orbit.radius) * 0.14;
+
+    const sinPhi = Math.sin(orbit.phi);
+    camera.position.set(
+      orbit.radius * sinPhi * Math.sin(orbit.theta),
+      orbit.radius * Math.cos(orbit.phi),
+      orbit.radius * sinPhi * Math.cos(orbit.theta)
+    );
+    camera.lookAt(0, 0, 0);
+  }
+
+  // Pointer & touch rotation/zoom handlers
+  canvasWrap.addEventListener('pointerdown', (e) => {
+    if (e.target !== canvas) return;
+    orbit.isDragging = true;
+    orbit.lastX = e.clientX;
+    orbit.lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvasWrap.addEventListener('pointermove', (e) => {
+    if (!orbit.isDragging) return;
+    const dx = e.clientX - orbit.lastX;
+    const dy = e.clientY - orbit.lastY;
+    orbit.lastX = e.clientX;
+    orbit.lastY = e.clientY;
+    orbit.targetTheta -= dx * 0.0085;
+    orbit.targetPhi -= dy * 0.0085;
+  });
+
+  const endDrag = () => { orbit.isDragging = false; };
+  canvasWrap.addEventListener('pointerup', endDrag);
+  canvasWrap.addEventListener('pointercancel', endDrag);
+
+  canvasWrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    orbit.targetRadius += e.deltaY * 0.004;
+  }, { passive: false });
+
+  // Two-finger pinch zoom for touchscreens
+  canvasWrap.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      orbit.isDragging = false;
+      orbit.pinchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+    }
+  }, { passive: true });
+
+  canvasWrap.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (orbit.pinchDist > 0) {
+        orbit.targetRadius -= (dist - orbit.pinchDist) * 0.015;
+      }
+      orbit.pinchDist = dist;
+    }
+  }, { passive: true });
+
+  // =========================================================================
+  // 7. BUILD & STYLE ACTIVE CRYSTAL MESH
+  // =========================================================================
+  let currentData = null;
+  let outerMesh = null;
+  let innerMesh = null;
+  let edgeLines = null;
+  let vertPoints = null;
+
+  function disposeGroup() {
+    while (crystalGroup.children.length > 0) {
+      const obj = crystalGroup.children[0];
+      crystalGroup.remove(obj);
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+        else obj.material.dispose();
+      }
+    }
+    outerMesh = null; innerMesh = null; edgeLines = null; vertPoints = null;
+  }
+
+  function updateClipPlane() {
+    if (state.cutPercent <= 0) {
+      clipPlane.constant = 10; // disabled effectively
+    } else {
+      // Map 1..85% -> +1.55 down to -1.15 across the normalized crystal
+      clipPlane.constant = 1.55 - (state.cutPercent / 85) * 2.65;
+    }
+  }
+
+  function rebuildCrystal() {
+    const form = CRYSTAL_FORMS.find(f => f.id === state.activeId) || CRYSTAL_FORMS[0];
+    const baseMin = MINERALS.find(m => m.id === state.mineralId) || MINERALS[0];
+    const min = state.customColor ? {
+      id: 'custom',
+      name: 'Свой цвет',
+      hex: state.customColor,
+      color: new THREE.Color(state.customColor).getHex(),
+      inner: new THREE.Color(state.customColor).multiplyScalar(0.32).getHex(),
+      edge: new THREE.Color(state.customColor).lerp(new THREE.Color(0xffffff), 0.65).getHex(),
+      metal: 0.12,
+      rough: 0.10
+    } : baseMin;
+
+    disposeGroup();
+    currentData = buildPolyhedronData(form);
+    updateClipPlane();
+
+    const activeClip = state.cutPercent > 0 ? [clipPlane] : [];
+
+    // Outer & Inner material configuration by mode
+    if (state.mode === 'realistic') {
+      const outerMat = new THREE.MeshPhysicalMaterial({
+        color: min.color,
+        metalness: min.metal,
+        roughness: min.rough,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        reflectivity: 1.0,
+        envMap,
+        envMapIntensity: 1.35,
+        flatShading: true,
+        transparent: min.id === 'quartz',
+        opacity: min.id === 'quartz' ? 0.86 : 0.96,
+        side: form.open ? THREE.FrontSide : THREE.FrontSide,
+        clippingPlanes: activeClip,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1
+      });
+      outerMesh = new THREE.Mesh(currentData.meshGeo, outerMat);
+      crystalGroup.add(outerMesh);
+
+      // Inner wall visible for open forms or when cut slider > 0
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: min.inner,
+        metalness: min.metal * 0.6,
+        roughness: 0.35,
+        envMap,
+        envMapIntensity: 0.65,
+        flatShading: true,
+        side: THREE.BackSide,
+        clippingPlanes: activeClip
+      });
+      innerMesh = new THREE.Mesh(currentData.meshGeo, innerMat);
+      crystalGroup.add(innerMesh);
+
+    } else if (state.mode === 'hollow') {
+      // True hollow cavity mode: crisp semi-translucent shell + shaded hollow interior wall
+      const outerMat = new THREE.MeshPhysicalMaterial({
+        color: min.color,
+        metalness: 0.06,
+        roughness: 0.14,
+        clearcoat: 0.9,
+        envMap,
+        envMapIntensity: 1.1,
+        flatShading: true,
+        transparent: true,
+        opacity: 0.68,
+        side: THREE.FrontSide,
+        clippingPlanes: activeClip,
+        depthWrite: true,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1
+      });
+      outerMesh = new THREE.Mesh(currentData.meshGeo, outerMat);
+      crystalGroup.add(outerMesh);
+
+      // Distinct darker/warm interior cavity wall so hollow depth is unmistakable
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: min.inner,
+        emissive: min.color,
+        emissiveIntensity: 0.14,
+        roughness: 0.45,
+        metalness: 0.15,
+        flatShading: true,
+        side: THREE.BackSide,
+        clippingPlanes: activeClip
+      });
+      innerMesh = new THREE.Mesh(currentData.meshGeo, innerMat);
+      crystalGroup.add(innerMesh);
+
+    } else if (state.mode === 'glass') {
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: min.color,
+        metalness: 0.05,
+        roughness: 0.05,
+        clearcoat: 1.0,
+        envMap,
+        envMapIntensity: 1.5,
+        flatShading: true,
+        transparent: true,
+        opacity: 0.30,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        clippingPlanes: activeClip
+      });
+      outerMesh = new THREE.Mesh(currentData.meshGeo, glassMat);
+      crystalGroup.add(outerMesh);
+
+    } else if (state.mode === 'wireframe') {
+      const ghostMat = new THREE.MeshBasicMaterial({
+        color: min.color,
+        transparent: true,
+        opacity: 0.07,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        clippingPlanes: activeClip
+      });
+      outerMesh = new THREE.Mesh(currentData.meshGeo, ghostMat);
+      crystalGroup.add(outerMesh);
+
+    } else if (state.mode === 'matte') {
+      // Classic plaster / educational mineralogy model
+      const matteColor = new THREE.Color(min.color).lerp(new THREE.Color(0xf1f5f9), 0.38);
+      const matteInnerColor = new THREE.Color(min.inner).lerp(new THREE.Color(0x475569), 0.35);
+      const matteMat = new THREE.MeshStandardMaterial({
+        color: matteColor,
+        roughness: 0.76,
+        metalness: 0.04,
+        flatShading: true,
+        side: THREE.FrontSide,
+        clippingPlanes: activeClip,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1
+      });
+      outerMesh = new THREE.Mesh(currentData.meshGeo, matteMat);
+      crystalGroup.add(outerMesh);
+
+      const matteInner = new THREE.MeshStandardMaterial({
+        color: matteInnerColor,
+        roughness: 0.85,
+        metalness: 0.04,
+        flatShading: true,
+        side: THREE.BackSide,
+        clippingPlanes: activeClip
+      });
+      innerMesh = new THREE.Mesh(currentData.meshGeo, matteInner);
+      crystalGroup.add(innerMesh);
+    }
+
+    // Crisp crystallographic polygon edges
+    const edgeColor = state.mode === 'matte' ? 0x1e293b : (state.mode === 'wireframe' ? min.color : min.edge);
+    const edgeOpacity = state.mode === 'wireframe' ? 0.98 : (state.mode === 'glass' || state.mode === 'hollow' ? 0.88 : 0.65);
+    const edgeMat = new THREE.LineBasicMaterial({
+      color: edgeColor,
+      transparent: true,
+      opacity: edgeOpacity,
+      clippingPlanes: activeClip
+    });
+    edgeLines = new THREE.LineSegments(currentData.edgeGeo, edgeMat);
+    edgeLines.visible = state.showEdges || state.mode === 'wireframe';
+    crystalGroup.add(edgeLines);
+
+    // Glowing vertices (optional toggle)
+    const vPos = [];
+    for (const v of currentData.uniqueVerts) vPos.push(v[0], v[1], v[2]);
+    const vGeo = new THREE.BufferGeometry();
+    vGeo.setAttribute('position', new THREE.Float32BufferAttribute(vPos, 3));
+    const vMat = new THREE.PointsMaterial({
+      color: 0x38bdf8,
+      size: 0.11,
+      sizeAttenuation: true,
+      clippingPlanes: activeClip
+    });
+    vertPoints = new THREE.Points(vGeo, vMat);
+    vertPoints.visible = state.showVerts;
+    crystalGroup.add(vertPoints);
+
+    updateLabelCard(form);
+  }
+
+  // =========================================================================
+  // 8. UI RENDERING & INTERACTIONS
+  // =========================================================================
+  function updateLabelCard(form) {
+    document.getElementById('label-num').textContent = `№ ${form.id} / 47`;
+    document.getElementById('label-cat').textContent = form.catLabel;
+
+    const openEl = document.getElementById('label-open');
+    if (form.open) {
+      openEl.textContent = 'Открытая';
+      openEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30';
+    } else {
+      openEl.textContent = 'Закрытая';
+      openEl.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+    }
+
+    const faceWord = form.faces === 1 ? 'грань' : (form.faces >= 2 && form.faces <= 4 ? 'грани' : 'граней');
+    document.getElementById('label-faces').textContent = `${form.faces} ${faceWord}`;
+    document.getElementById('label-name').textContent = form.name;
+    document.getElementById('label-examples').textContent = form.examples;
+    document.getElementById('label-desc').textContent = form.desc;
+    document.getElementById('label-subgroup').textContent = `Группа: ${form.subgroup}`;
+    document.getElementById('label-symmetry').textContent = `Классы: ${form.sym}`;
+  }
+
+  function getFilteredForms() {
+    const q = state.searchQuery.trim().toLowerCase();
+    return CRYSTAL_FORMS.filter(f => {
+      if (state.catFilter !== 'all' && f.cat !== state.catFilter) return false;
+      if (state.typeFilter === 'open' && !f.open) return false;
+      if (state.typeFilter === 'closed' && f.open) return false;
+      if (q && !f.name.toLowerCase().includes(q) && !f.subgroup.toLowerCase().includes(q) && !f.examples.toLowerCase().includes(q) && !String(f.id).includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFormList() {
+    const listEl = document.getElementById('form-list');
+    const filtered = getFilteredForms();
+    document.getElementById('list-count').textContent = `Показано ${filtered.length} из 47`;
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Ничего не найдено по запросу</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(f => {
+      const active = f.id === state.activeId ? 'form-item-active' : 'border-transparent hover:bg-slate-800/60';
+      const dotColor = f.open ? 'bg-amber-400' : 'bg-emerald-400';
+      const numStr = String(f.id).padStart(2, '0');
+      return `
+        <button type="button" data-id="${f.id}" class="form-item w-full text-left px-2.5 py-2 rounded-xl border transition flex items-center gap-2.5 ${active}">
+          <span class="text-[11px] font-mono text-slate-500 w-5 shrink-0">${numStr}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-semibold text-slate-100 truncate">${f.name}</div>
+            <div class="text-[10px] text-slate-400 truncate">${f.examples}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300">${f.faces}г</span>
+            <span class="w-2 h-2 rounded-full ${dotColor}" title="${f.open ? 'Открытая форма' : 'Закрытая форма'}"></span>
+          </div>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function selectForm(id, closeMobile = false) {
+    state.activeId = id;
+    rebuildCrystal();
+    renderFormList();
+    // Scroll active item into view smoothly
+    const activeBtn = document.querySelector(`#form-list button[data-id="${id}"]`);
+    if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (closeMobile) toggleSidebar(false);
+  }
+
+  function stepForm(dir) {
+    const list = getFilteredForms();
+    const pool = list.length ? list : CRYSTAL_FORMS;
+    const idx = pool.findIndex(f => f.id === state.activeId);
+    const nextIdx = idx === -1 ? 0 : (idx + dir + pool.length) % pool.length;
+    selectForm(pool[nextIdx].id, false);
+  }
+
+  // Build mineral swatches
+  function renderSwatches() {
+    const wrap = document.getElementById('mineral-swatches');
+    const nameLabel = document.getElementById('mineral-name-label');
+    const activeMin = MINERALS.find(m => m.id === state.mineralId) || MINERALS[0];
+    if (nameLabel) {
+      nameLabel.textContent = state.customColor ? 'Свой цвет' : activeMin.name;
+    }
+    wrap.innerHTML = MINERALS.map(m => {
+      const isAct = !state.customColor && m.id === state.mineralId;
+      return `
+      <button type="button" data-mineral="${m.id}" title="${m.name}" aria-label="${m.name}"
+        class="mineral-swatch-btn w-6 h-6 sm:w-7 sm:h-7 rounded-full cursor-pointer transition border border-white/25 ${isAct ? 'swatch-active' : 'opacity-85 hover:opacity-100 hover:scale-105'}"
+        style="background: radial-gradient(circle at 30% 30%, #ffffff 0%, ${m.hex} 55%, #0f172a 100%);">
+      </button>`;
+    }).join('');
+
+    wrap.querySelectorAll('.mineral-swatch-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.mineralId = btn.dataset.mineral;
+        state.customColor = null;
+        const picked = MINERALS.find(m => m.id === state.mineralId);
+        if (picked) {
+          document.getElementById('custom-color-input').value = picked.hex;
+        }
+        renderSwatches();
+        rebuildCrystal();
+      });
+    });
+  }
+
+  // Mobile sidebar drawer toggle
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('mobile-backdrop');
+  function toggleSidebar(open) {
+    if (open) {
+      sidebar.classList.add('open');
+      backdrop.classList.remove('hidden');
+    } else {
+      sidebar.classList.remove('open');
+      backdrop.classList.add('hidden');
+    }
+  }
+
+  // Event listeners
+  document.getElementById('btn-open-sidebar').addEventListener('click', () => toggleSidebar(true));
+  document.getElementById('btn-close-sidebar').addEventListener('click', () => toggleSidebar(false));
+  backdrop.addEventListener('click', () => toggleSidebar(false));
+
+  document.getElementById('form-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-id]');
+    if (!btn) return;
+    selectForm(Number(btn.dataset.id), true);
+  });
+
+  document.getElementById('search-input').addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    renderFormList();
+  });
+
+  document.getElementById('cat-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    state.catFilter = btn.dataset.cat;
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      const on = b.dataset.cat === state.catFilter;
+      b.className = `cat-btn px-1.5 py-1.5 text-[11px] font-medium rounded-md border transition ${
+        on ? 'border-sky-400/50 bg-sky-500/20 text-sky-200' : 'border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+      }`;
+    });
+    renderFormList();
+  });
+
+  document.getElementById('type-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.type-btn');
+    if (!btn) return;
+    state.typeFilter = btn.dataset.type;
+    document.querySelectorAll('.type-btn').forEach(b => {
+      const on = b.dataset.type === state.typeFilter;
+      b.className = `type-btn px-2 py-1 text-[11px] font-medium rounded-md border transition ${
+        on ? 'border-sky-400/50 bg-sky-500/20 text-sky-200' : 'border-slate-700/70 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+      }`;
+    });
+    renderFormList();
+  });
+
+  // Visual mode buttons
+  const cutSlider = document.getElementById('cut-slider');
+  const cutValue = document.getElementById('cut-value');
+
+  function setCutPercent(val) {
+    state.cutPercent = val;
+    cutSlider.value = val;
+    cutValue.textContent = `${val}%`;
+  }
+
+  document.getElementById('mode-buttons').addEventListener('click', (e) => {
+    const btn = e.target.closest('.mode-btn');
+    if (!btn) return;
+    const prevMode = state.mode;
+    state.mode = btn.dataset.mode;
+
+    // Smart hollow cutaway default: auto-open cavity when entering "Полость"
+    if (state.mode === 'hollow' && state.cutPercent === 0) {
+      setCutPercent(44);
+    } else if (prevMode === 'hollow' && state.mode !== 'hollow' && state.cutPercent === 44) {
+      setCutPercent(0);
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      const on = b.dataset.mode === state.mode;
+      b.className = `mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border transition ${
+        on ? 'mode-btn-active' : 'border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white'
+      }`;
+    });
+    rebuildCrystal();
+  });
+
+  document.getElementById('custom-color-input').addEventListener('input', (e) => {
+    state.customColor = e.target.value;
+    renderSwatches();
+    rebuildCrystal();
+  });
+
+  cutSlider.addEventListener('input', (e) => {
+    const v = Number(e.target.value);
+    const wasZero = state.cutPercent === 0;
+    const isZero = v === 0;
+    setCutPercent(v);
+    updateClipPlane();
+    if (wasZero !== isZero) {
+      rebuildCrystal();
+    }
+  });
+
+  // Feature toggles
+  function syncToggleBtn(id, active) {
+    const el = document.getElementById(id);
+    el.className = `px-2.5 py-1 text-[11px] font-medium rounded-lg border transition ${
+      active ? 'toggle-btn-active' : 'border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+    }`;
+  }
+
+  document.getElementById('toggle-edges').addEventListener('click', () => {
+    state.showEdges = !state.showEdges;
+    syncToggleBtn('toggle-edges', state.showEdges);
+    if (edgeLines) edgeLines.visible = state.showEdges || state.mode === 'wireframe';
+  });
+
+  document.getElementById('toggle-axes').addEventListener('click', () => {
+    state.showAxes = !state.showAxes;
+    syncToggleBtn('toggle-axes', state.showAxes);
+    axesGroup.visible = state.showAxes;
+  });
+
+  document.getElementById('toggle-verts').addEventListener('click', () => {
+    state.showVerts = !state.showVerts;
+    syncToggleBtn('toggle-verts', state.showVerts);
+    if (vertPoints) vertPoints.visible = state.showVerts;
+  });
+
+  document.getElementById('toggle-spin').addEventListener('click', () => {
+    state.autoSpin = !state.autoSpin;
+    syncToggleBtn('toggle-spin', state.autoSpin);
+  });
+
+  // Camera presets
+  function setCameraPreset(preset) {
+    orbit.targetRadius = 6.3;
+    if (preset === 'iso') { orbit.targetTheta = 0.65; orbit.targetPhi = 1.15; }
+    else if (preset === 'top') { orbit.targetTheta = 0.0; orbit.targetPhi = 0.12; }
+    else if (preset === 'front') { orbit.targetTheta = 0.0; orbit.targetPhi = Math.PI / 2; }
+    else if (preset === 'side') { orbit.targetTheta = Math.PI / 2; orbit.targetPhi = Math.PI / 2; }
+  }
+
+  document.querySelectorAll('.cam-btn').forEach(btn => {
+    btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+  });
+  document.getElementById('btn-reset-mobile').addEventListener('click', () => setCameraPreset('iso'));
+
+  // Prev / Next buttons & Keyboard arrows
+  document.getElementById('btn-prev').addEventListener('click', () => stepForm(-1));
+  document.getElementById('btn-next').addEventListener('click', () => stepForm(1));
+
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepForm(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepForm(1); }
+  });
+
+  // Resize handler
+  function handleResize() {
+    const w = canvasWrap.clientWidth || window.innerWidth;
+    const h = canvasWrap.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  window.addEventListener('resize', handleResize);
+
+  // =========================================================================
+  // 9. INIT & ANIMATION LOOP
+  // =========================================================================
+  renderSwatches();
+  renderFormList();
+  rebuildCrystal();
+  const initBtn = document.querySelector(`#form-list button[data-id="${state.activeId}"]`);
+  if (initBtn) initBtn.scrollIntoView({ block: "center" });
+  handleResize();
+
+  let lastTime = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (state.autoSpin && !orbit.isDragging) {
+      orbit.targetTheta += dt * 0.38;
+    }
+    updateCameraPosition();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
