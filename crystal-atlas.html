@@ -35,6 +35,13 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(148, 163, 184, 0.16);
     }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -179,29 +186,29 @@
     </div>
 
       <!-- Top-Left: Active Crystal Label Card -->
-      <div class="absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md z-10 pointer-events-none flex items-start gap-2">
-        <button id="btn-open-sidebar" type="button" class="pointer-events-auto lg:hidden glass-panel p-2.5 rounded-xl text-slate-200 hover:text-white shrink-0 shadow-lg" aria-label="Открыть список 47 форм">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-auto sm:max-w-md z-10 pointer-events-none flex items-start gap-1.5 sm:gap-2">
+        <button id="btn-open-sidebar" type="button" class="pointer-events-auto lg:hidden glass-panel p-2 sm:p-2.5 rounded-xl text-slate-200 hover:text-white shrink-0 shadow-lg" aria-label="Открыть список 47 форм">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
 
-        <div class="pointer-events-auto glass-panel rounded-2xl px-4 py-3 shadow-2xl min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1">
-            <span id="label-num" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">№ 38 / 47</span>
-            <span id="label-cat" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">Высшая категория</span>
-            <span id="label-open" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Закрытая</span>
-            <span id="label-faces" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">8 граней</span>
+        <div class="pointer-events-auto glass-panel rounded-xl sm:rounded-2xl px-2.5 py-2 sm:px-4 sm:py-3 shadow-2xl min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 mb-0.5 sm:mb-1">
+            <span id="label-num" class="text-[9px] sm:text-[11px] font-bold px-1 sm:px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">№ 38 / 47</span>
+            <span id="label-cat" class="text-[9px] sm:text-[11px] font-medium px-1 sm:px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/80">Высшая категория</span>
+            <span id="label-open" class="text-[9px] sm:text-[11px] font-medium px-1 sm:px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Закрытая</span>
+            <span id="label-faces" class="text-[9px] sm:text-[11px] font-semibold px-1 sm:px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">8 граней</span>
           </div>
-          <h2 id="label-name" class="text-lg sm:text-xl font-bold text-white leading-snug tracking-tight">Октаэдр</h2>
-          <div class="mt-1 flex items-baseline gap-1.5 text-xs">
+          <h2 id="label-name" class="text-base sm:text-xl font-bold text-white leading-snug tracking-tight">Октаэдр</h2>
+          <div class="mt-0.5 sm:mt-1 flex items-baseline gap-1 sm:gap-1.5 text-[11px] sm:text-xs">
             <span class="text-sky-300/90 font-semibold shrink-0">Примеры:</span>
             <span id="label-examples" class="text-amber-200/95 font-medium">Алмаз, шпинель, магнетит, флюорит</span>
           </div>
-          <p id="label-desc" class="text-[11px] text-slate-300/85 mt-1 leading-relaxed">Восемь наклонных граней по четыре пересекающихся в каждой вершине.</p>
-          <div id="label-extra" class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
+          <p id="label-desc" class="text-[10px] sm:text-[11px] text-slate-300/85 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Восемь наклонных граней по четыре пересекающихся в каждой вершине.</p>
+          <div id="label-extra" class="mt-1 sm:mt-1.5 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 gap-y-1 text-[10px] sm:text-[11px] text-slate-400">
             <span id="label-subgroup">Группа: Октаэдры</span>
             <span id="label-symmetry">Симметрия: m3̄m</span>
           </div>
@@ -222,56 +229,68 @@
       </div>
 
       <!-- Left/Right Quick Nav Arrows -->
-      <button id="btn-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Предыдущая форма (←)">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <button id="btn-prev" type="button" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-8 h-8 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Предыдущая форма (←)">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <button id="btn-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Следующая форма (→)">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <button id="btn-next" type="button" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 glass-panel w-8 h-8 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 hover:bg-sky-500/20 transition shadow-xl" title="Следующая форма (→)">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
       <!-- Bottom Floating Control Dock -->
-      <div class="absolute bottom-3 left-3 right-3 z-10 flex justify-center pointer-events-none">
-        <div class="pointer-events-auto glass-panel rounded-2xl p-2.5 sm:p-3 shadow-2xl w-full max-w-3xl space-y-2.5">
+      <div class="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 z-10 flex justify-center pointer-events-none">
+        <div class="pointer-events-auto glass-panel relative rounded-xl sm:rounded-2xl p-1.5 sm:p-3 shadow-2xl w-full max-w-4xl space-y-1.5 sm:space-y-2.5">
           <!-- Row 1: Visual Modes -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5" id="mode-buttons">
-              <button type="button" data-mode="realistic" class="mode-btn mode-btn-active px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 transition">Реалистичный</button>
-              <button type="button" data-mode="hollow" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Полость</button>
-              <button type="button" data-mode="glass" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Стекло</button>
-              <button type="button" data-mode="wireframe" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Каркас</button>
-              <button type="button" data-mode="matte" class="mode-btn px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition">Матовый</button>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-between sm:overflow-visible">
+            <div class="flex flex-none items-center gap-1 sm:flex-wrap sm:gap-1.5" id="mode-buttons">
+              <button type="button" data-mode="realistic" class="mode-btn mode-btn-active px-2 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold rounded-lg sm:rounded-xl border border-slate-700/70 transition whitespace-nowrap">Реалистичный</button>
+              <button type="button" data-mode="hollow" class="mode-btn px-2 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold rounded-lg sm:rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition whitespace-nowrap">Полость</button>
+              <button type="button" data-mode="glass" class="mode-btn px-2 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold rounded-lg sm:rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition whitespace-nowrap">Стекло</button>
+              <button type="button" data-mode="wireframe" class="mode-btn px-2 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold rounded-lg sm:rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition whitespace-nowrap">Каркас</button>
+              <button type="button" data-mode="matte" class="mode-btn px-2 py-1 text-[10px] sm:px-3 sm:py-1.5 sm:text-xs font-semibold rounded-lg sm:rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-300 hover:text-white transition whitespace-nowrap">Матовый</button>
             </div>
 
-            <!-- Mineral Color Swatches + Custom Color Picker -->
-            <div class="flex items-center gap-2">
-              <span id="mineral-name-label" class="hidden sm:inline text-[11px] font-medium text-slate-300">Аквамарин</span>
-              <div class="flex items-center gap-1.5" id="mineral-swatches" title="Окраска минерала"></div>
-              <label class="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-500/80 overflow-hidden cursor-pointer flex items-center justify-center bg-gradient-to-tr from-pink-500 via-amber-400 to-cyan-400 hover:scale-110 transition" title="Свой цвет">
-                <input id="custom-color-input" type="color" value="#22d3ee" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" aria-label="Выбрать свой цвет" />
-              </label>
-            </div>
+            <!-- Desktop: Mineral Color Swatches + Custom Color Picker (on mobile these live in the palette popover) -->
+            <div id="palette-slot" class="hidden sm:flex flex-none items-center gap-2"></div>
           </div>
 
           <!-- Row 2: Cutaway / Hollow depth slider + Feature Toggles -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2.5 pt-1 border-t border-slate-800/80">
+            <!-- Mobile: palette trigger -->
+            <button id="btn-palette" type="button" class="sm:hidden flex-none flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 transition" aria-label="Окраска минерала" aria-expanded="false">
+              <span id="palette-dot" class="w-3.5 h-3.5 rounded-full border border-white/40" style="background:#22d3ee"></span>
+              Цвет
+            </button>
+
             <!-- Cutaway / Hollow slider -->
-            <div class="flex items-center gap-2.5 flex-1 min-w-[180px] max-w-xs">
-              <label for="cut-slider" class="text-[11px] font-medium text-slate-300 whitespace-nowrap">Разрез:</label>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-[150px] sm:min-w-[180px] max-w-xs">
+              <label for="cut-slider" class="text-[10px] sm:text-[11px] font-medium text-slate-300 whitespace-nowrap">Разрез:</label>
               <input id="cut-slider" type="range" min="0" max="85" value="0" class="flex-1" />
-              <span id="cut-value" class="text-[11px] font-mono text-sky-300 w-8 text-right">0%</span>
+              <span id="cut-value" class="text-[10px] sm:text-[11px] font-mono text-sky-300 w-7 sm:w-8 text-right">0%</span>
             </div>
 
             <!-- Feature Toggles -->
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="toggle-edges" type="button" class="toggle-btn-active px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 transition">Рёбра</button>
-              <button id="toggle-axes" type="button" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Оси</button>
-              <button id="toggle-verts" type="button" class="px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition">Вершины</button>
-              <button id="toggle-spin" type="button" class="toggle-btn-active px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 transition">Вращение</button>
-              <button id="btn-reset-mobile" type="button" class="sm:hidden px-2.5 py-1 text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white transition">Сброс</button>
+            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
+              <button id="toggle-edges" type="button" class="toggle-btn-active px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px] font-medium rounded-lg border border-slate-700/80 transition whitespace-nowrap">Рёбра</button>
+              <button id="toggle-axes" type="button" class="px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition whitespace-nowrap">Оси</button>
+              <button id="toggle-verts" type="button" class="px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-400 hover:text-slate-200 transition whitespace-nowrap">Вершины</button>
+              <button id="toggle-spin" type="button" class="toggle-btn-active px-2 py-0.5 text-[10px] sm:px-2.5 sm:py-1 sm:text-[11px] font-medium rounded-lg border border-slate-700/80 transition whitespace-nowrap">Вращение</button>
+              <button id="btn-reset-mobile" type="button" class="sm:hidden px-2 py-0.5 text-[10px] font-medium rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white transition whitespace-nowrap">Сброс</button>
+            </div>
+          </div>
+
+          <!-- Mobile palette popover -->
+          <div id="palette-pop" class="hidden absolute bottom-full right-0 mb-2 z-30 glass-panel rounded-xl px-2.5 py-2 shadow-2xl sm:hidden">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400 mb-1.5">Окраска минерала</div>
+            <div id="palette-body" class="flex items-center gap-1.5 sm:gap-2">
+              <span id="mineral-name-label" class="hidden sm:inline text-[11px] font-medium text-slate-300">Аквамарин</span>
+              <div class="flex items-center gap-1 sm:gap-1.5" id="mineral-swatches" title="Окраска минерала"></div>
+              <label class="relative w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-slate-500/80 overflow-hidden cursor-pointer flex items-center justify-center bg-gradient-to-tr from-pink-500 via-amber-400 to-cyan-400 hover:scale-110 transition" title="Свой цвет">
+                <input id="custom-color-input" type="color" value="#22d3ee" class="opacity-0 absolute inset-0 w-full h-full cursor-pointer" aria-label="Выбрать свой цвет" />
+              </label>
             </div>
           </div>
         </div>
@@ -1304,6 +1323,8 @@
     if (nameLabel) {
       nameLabel.textContent = state.customColor ? 'Свой цвет' : activeMin.name;
     }
+    const dot = document.getElementById('palette-dot');
+    if (dot) dot.style.background = state.customColor || activeMin.hex;
     wrap.innerHTML = MINERALS.map(m => {
       const isAct = !state.customColor && m.id === state.mineralId;
       return `
@@ -1324,9 +1345,52 @@
         }
         renderSwatches();
         rebuildCrystal();
+        closePalette();
       });
     });
   }
+
+  // Compact mobile palette: on phones the swatches live in a popover,
+  // on desktop the same nodes sit inline in the dock.
+  function closePalette() {
+    const pop = document.getElementById('palette-pop');
+    const btn = document.getElementById('btn-palette');
+    if (pop) pop.classList.add('hidden');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function syncPalettePlacement() {
+    const body = document.getElementById('palette-body');
+    const slot = document.getElementById('palette-slot');
+    const pop = document.getElementById('palette-pop');
+    if (!body || !slot || !pop) return;
+    if (window.matchMedia('(min-width: 640px)').matches) {
+      if (body.parentElement !== slot) slot.appendChild(body);
+      closePalette();
+    } else if (body.parentElement !== pop) {
+      pop.appendChild(body);
+    }
+  }
+
+  syncPalettePlacement();
+  window.addEventListener('resize', syncPalettePlacement);
+
+  const paletteBtn = document.getElementById('btn-palette');
+  if (paletteBtn) {
+    paletteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pop = document.getElementById('palette-pop');
+      if (!pop) return;
+      const opening = pop.classList.contains('hidden');
+      pop.classList.toggle('hidden', !opening);
+      paletteBtn.setAttribute('aria-expanded', String(opening));
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const pop = document.getElementById('palette-pop');
+    if (!pop || pop.classList.contains('hidden')) return;
+    if (!pop.contains(e.target) && !(paletteBtn && paletteBtn.contains(e.target))) closePalette();
+  });
 
   // Mobile sidebar drawer toggle
   const sidebar = document.getElementById('sidebar');
