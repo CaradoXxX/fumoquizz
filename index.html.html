@@ -284,6 +284,21 @@
       font-size: 11px;
       opacity: 0.75;
       margin-left: auto;
+      white-space: nowrap;
+    }
+    .subject-btn .subject-price {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.6;
+      vertical-align: 1px;
+      white-space: nowrap;
     }
     .subject-btn.active {
       border: 2px solid #ef4444;
@@ -864,12 +879,12 @@
           </button>
           <button type="button" data-subject="english" class="subject-btn">
             <span class="subject-emoji">🔤</span>
-            <span class="subject-name">Английский язык</span>
+            <span class="subject-name">Английский язык <span class="subject-price">5р</span></span>
             <span class="subject-sub">1–291</span>
           </button>
           <button type="button" data-subject="kazakh" class="subject-btn">
             <span class="subject-emoji">🗣️</span>
-            <span class="subject-name">Кәсіби қазақ тілі</span>
+            <span class="subject-name">Кәсіби қазақ тілі <span class="subject-price">5р</span></span>
             <span class="subject-sub">1–300</span>
           </button>
           <button type="button" data-subject="mech" class="subject-btn">
