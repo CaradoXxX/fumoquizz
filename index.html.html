@@ -2087,15 +2087,24 @@
         <button id="themeToggleBtn" type="button" class="btn-ghost theme-toggle" title="Светлая тема" aria-label="Переключить тему" aria-pressed="false">☀️</button>
         <!--FQ-SOUND-UI-START-->
         <div id="sound-controls" class="sfx-controls">
-          <button id="soundToggleBtn" type="button" class="sfx-btn" title="Звуковые эффекты: ВКЛ">🔊</button>
-          <button id="bgMusicToggleBtn" type="button" class="sfx-btn" title="Фоновая музыка: ВКЛ">🎵</button>
-          <button id="volumePanelToggleBtn" type="button" class="sfx-btn" title="Пульт громкости">🎚️</button>
+          <button id="soundToggleBtn" type="button" class="sfx-btn" title="Новогодние эффекты: ВКЛ">🔊</button>
+          <button id="bgMusicToggleBtn" type="button" class="sfx-btn" title="Новогодняя музыка: ВКЛ">🎵</button>
+          <button id="volumePanelToggleBtn" type="button" class="sfx-btn" title="Пульт громкости">🎚️ <span class="sfx-btn-lbl">Звук</span></button>
           <div id="volumePanel" class="sfx-panel hidden">
-            <div class="sfx-head"><span>Пульт громкости</span><button id="closeVolumePanelBtn" type="button" class="sfx-close">✕</button></div>
-            <div class="sfx-row"><label for="musicVolumeSlider">🎵 Фоновая музыка</label><span id="musicVolumeValue">35%</span></div>
-            <input id="musicVolumeSlider" type="range" min="0" max="100" value="35" />
-            <div class="sfx-row"><label for="sfxVolumeSlider">🔊 Звуковые эффекты</label><span id="sfxVolumeValue">75%</span></div>
-            <input id="sfxVolumeSlider" type="range" min="0" max="100" value="75" />
+            <div class="sfx-head"><span>🎄 Пульт громкости</span><button id="closeVolumePanelBtn" type="button" class="sfx-close">✕</button></div>
+            <div class="sfx-track-name">We Wish You a Merry Christmas</div>
+            <div class="sfx-row"><label for="musicVolumeSlider">🎵 Музыка</label><span id="musicVolumeValue">35%</span></div>
+            <div class="sfx-slider-wrap">
+              <button type="button" class="sfx-step" data-vol-step="music:-10" aria-label="Тише музыку">−</button>
+              <input id="musicVolumeSlider" type="range" min="0" max="100" step="1" value="35" />
+              <button type="button" class="sfx-step" data-vol-step="music:10" aria-label="Громче музыку">+</button>
+            </div>
+            <div class="sfx-row"><label for="sfxVolumeSlider">🔊 Эффекты</label><span id="sfxVolumeValue">75%</span></div>
+            <div class="sfx-slider-wrap">
+              <button type="button" class="sfx-step" data-vol-step="sfx:-10" aria-label="Тише эффекты">−</button>
+              <input id="sfxVolumeSlider" type="range" min="0" max="100" step="1" value="75" />
+              <button type="button" class="sfx-step" data-vol-step="sfx:10" aria-label="Громче эффекты">+</button>
+            </div>
           </div>
         </div>
         <!--FQ-SOUND-UI-END-->
@@ -17024,17 +17033,22 @@ const CULTURE_BANKS = {
     .sfx-btn { min-height: 36px; padding: 6px 10px; font-size: 14px; line-height: 1; border-radius: 10px; border: 1px solid #27272a; background: rgba(9,9,11,.78); color: #d4d4d8; cursor: pointer; transition: background .15s ease, opacity .15s ease; }
     .sfx-btn:hover { background: #27272a; }
     .sfx-btn.sfx-off { opacity: .45; }
-    .sfx-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 240px; padding: 14px 16px; background: #18181b; border: 1px solid #3f3f46; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.55); z-index: 80; }
+    .sfx-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 268px; padding: 14px 16px; background: #18181b; border: 1px solid #3f3f46; border-radius: 16px; box-shadow: 0 18px 42px rgba(0,0,0,.62); z-index: 120; }
     .sfx-panel.hidden { display: none; }
-    .sfx-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(245,158,11,.25); padding-bottom: 8px; margin-bottom: 10px; }
+    .sfx-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(245,158,11,.25); padding-bottom: 8px; margin-bottom: 8px; }
     .sfx-head span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fbbf24; }
-    .sfx-close { font-size: 11px; font-weight: 700; color: #a1a1aa; background: transparent; border: 1px solid #3f3f46; border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+    .sfx-track-name { font-size: 10.5px; color: #c89fa9; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sfx-close { font-size: 11px; font-weight: 700; color: #a1a1aa; background: transparent; border: 1px solid #3f3f46; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
     .sfx-close:hover { color: #f4f4f5; }
-    .sfx-row { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 4px; }
+    .sfx-row { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 6px; }
     .sfx-row label { font-size: 12px; font-weight: 600; color: #d4d4d8; }
-    .sfx-row span { font-size: 12px; font-weight: 700; color: #fbbf24; }
-    .sfx-panel input[type="range"] { width: 100%; accent-color: #f59e0b; cursor: pointer; }
-    @media (max-width: 560px) { .sfx-btn { min-height: 32px; padding: 5px 8px; font-size: 13px; } .sfx-panel { width: 210px; } }
+    .sfx-row span { font-size: 12px; font-weight: 700; color: #fbbf24; font-variant-numeric: tabular-nums; }
+    .sfx-slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .sfx-step { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; border: 1px solid rgba(255,160,180,.22); background: rgba(255,255,255,.06); color: inherit; font-size: 16px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .sfx-step:active { transform: scale(0.92); }
+    .sfx-btn-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-left: 4px; }
+    .sfx-panel input[type="range"] { width: 100%; height: 28px; accent-color: #ff5c78; cursor: pointer; touch-action: pan-y; }
+    @media (max-width: 560px) { .sfx-btn { min-height: 34px; padding: 5px 9px; font-size: 13px; } .sfx-panel { width: 256px; right: 0; } }
 
     /* New Year festive tap bursts (pure transform + opacity on GPU) */
     .fq-ny-spark {
@@ -17113,7 +17127,7 @@ const CULTURE_BANKS = {
       function $(id) { return document.getElementById(id); }
 
       /* Studio-quality open-source CC BY 4.0 New Year instrumental tracks:
-         - Main BGM: "Wish Background" by Kevin MacLeod (incompetech.com), CC BY 4.0
+         - Main BGM: "We Wish You a Merry Christmas" (ISRC USUAN1100369) by Kevin MacLeod (incompetech.com), CC BY 4.0
          - Redemption BGM: "Dance of the Sugar Plum Fairy" by Kevin MacLeod (incompetech.com), CC BY 4.0 */
       var nyBgmAudio = new Audio('ny-bgm.mp3');
       nyBgmAudio.loop = true;
@@ -17134,7 +17148,9 @@ const CULTURE_BANKS = {
       var sfxVolumeValue = $('sfxVolumeValue');
 
       var audioCtx = null;
+      var musicGain = null;
       var sfxGain = null;
+      var mediaGraphReady = false;
       var noiseBuf = null;
       var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -17144,9 +17160,23 @@ const CULTURE_BANKS = {
           var Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
           audioCtx = new Ctx();
+          musicGain = audioCtx.createGain();
           sfxGain = audioCtx.createGain();
+          musicGain.gain.value = st.musicVolume;
           sfxGain.gain.value = st.sfxVolume;
+          musicGain.connect(audioCtx.destination);
           sfxGain.connect(audioCtx.destination);
+        }
+        if (!mediaGraphReady && audioCtx && musicGain && audioCtx.createMediaElementSource) {
+          try {
+            var s1 = audioCtx.createMediaElementSource(nyBgmAudio);
+            var s2 = audioCtx.createMediaElementSource(nyRedemptionAudio);
+            s1.connect(musicGain);
+            s2.connect(musicGain);
+            nyBgmAudio.volume = 1;
+            nyRedemptionAudio.volume = 1;
+            mediaGraphReady = true;
+          } catch (e) {}
         }
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(function () {});
@@ -17242,10 +17272,11 @@ const CULTURE_BANKS = {
       var bgmMode = null; // 'cozy' | 'redemption' | null
 
       function startBgm(mode) {
-        if (!st.bgMusicEnabled || document.hidden) {
+        if (!st.bgMusicEnabled || st.musicVolume <= 0 || document.hidden) {
           stopBgm();
           return;
         }
+        ensureAudioCtx(true);
         var target = mode === 'redemption' ? nyRedemptionAudio : nyBgmAudio;
         var other = mode === 'redemption' ? nyBgmAudio : nyRedemptionAudio;
         if (other && !other.paused) {
@@ -17253,7 +17284,11 @@ const CULTURE_BANKS = {
           if (other === nyRedemptionAudio) other.currentTime = 0;
         }
         bgmMode = mode;
-        target.volume = st.musicVolume;
+        if (mediaGraphReady && musicGain && audioCtx) {
+          musicGain.gain.setTargetAtTime(st.musicVolume, audioCtx.currentTime, 0.02);
+        } else {
+          target.volume = st.musicVolume;
+        }
         if (target.paused) {
           target.play().catch(function () {});
         }
@@ -17422,8 +17457,12 @@ const CULTURE_BANKS = {
       }
 
       function applyVolumes() {
-        if (nyBgmAudio) nyBgmAudio.volume = st.musicVolume;
-        if (nyRedemptionAudio) nyRedemptionAudio.volume = Math.min(1, st.musicVolume * 1.1);
+        if (mediaGraphReady && musicGain && audioCtx) {
+          musicGain.gain.setTargetAtTime(st.musicVolume, audioCtx.currentTime, 0.02);
+        } else {
+          if (nyBgmAudio) nyBgmAudio.volume = st.musicVolume;
+          if (nyRedemptionAudio) nyRedemptionAudio.volume = Math.min(1, st.musicVolume * 1.05);
+        }
         if (sfxGain && audioCtx) {
           sfxGain.gain.setTargetAtTime(st.sfxVolume, audioCtx.currentTime, 0.02);
         }
@@ -17469,16 +17508,45 @@ const CULTURE_BANKS = {
           volumePanel.classList.add('hidden');
         }
       });
-      if (musicVolumeSlider) musicVolumeSlider.addEventListener('input', function () {
-        st.musicVolume = Number(musicVolumeSlider.value) / 100;
+      function setMusicVol(pct) {
+        st.musicVolume = Math.max(0, Math.min(1, pct / 100));
+        if (st.musicVolume > 0 && !st.bgMusicEnabled) {
+          st.bgMusicEnabled = true;
+          refreshToggles();
+        }
         applyVolumes();
         save();
-      });
-      if (sfxVolumeSlider) sfxVolumeSlider.addEventListener('input', function () {
-        st.sfxVolume = Number(sfxVolumeSlider.value) / 100;
+        syncBackgroundMusic();
+      }
+      function setSfxVol(pct, preview) {
+        st.sfxVolume = Math.max(0, Math.min(1, pct / 100));
+        if (st.sfxVolume > 0 && !st.soundEnabled) {
+          st.soundEnabled = true;
+          refreshToggles();
+        }
         applyVolumes();
         save();
-      });
+        if (preview && st.sfxVolume > 0) playSnowTap();
+      }
+      if (musicVolumeSlider) {
+        musicVolumeSlider.addEventListener('input', function () { setMusicVol(Number(musicVolumeSlider.value)); });
+        musicVolumeSlider.addEventListener('change', function () { setMusicVol(Number(musicVolumeSlider.value)); });
+      }
+      if (sfxVolumeSlider) {
+        sfxVolumeSlider.addEventListener('input', function () { setSfxVol(Number(sfxVolumeSlider.value), false); });
+        sfxVolumeSlider.addEventListener('change', function () { setSfxVol(Number(sfxVolumeSlider.value), true); });
+      }
+      if (volumePanel) {
+        volumePanel.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var stepBtn = e.target && e.target.closest ? e.target.closest('[data-vol-step]') : null;
+          if (!stepBtn) return;
+          var parts = stepBtn.getAttribute('data-vol-step').split(':');
+          var delta = Number(parts[1]) || 0;
+          if (parts[0] === 'music') setMusicVol(Math.round(st.musicVolume * 100) + delta);
+          else if (parts[0] === 'sfx') setSfxVol(Math.round(st.sfxVolume * 100) + delta, true);
+        });
+      }
 
       /* Unlock Web Audio on first user gesture + sync New Year BGM */
       document.addEventListener('click', function () {
@@ -17826,6 +17894,7 @@ html[data-theme] [style*="Georgia"] {
    ========================================================================== */
 html[data-theme] .header {
   position: relative;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: stretch;
