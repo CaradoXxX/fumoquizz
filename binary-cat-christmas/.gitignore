@@ -1,0 +1,5 @@
+__pycache__/
+_build_tmp/
+*.pyc
+preview_frame.png
+smoke.mp4

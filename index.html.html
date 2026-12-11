@@ -17300,14 +17300,14 @@ const CULTURE_BANKS = {
       }
 
       /* ============================================================
-         NEW YEAR STUDIO ACOUSTIC SFX (CC0 OpenGameArt samples)
+         PLEASANT TACTILE UI SFX (warm marimba/kalimba & soft pop)
          Preloaded into Web Audio buffers for 0ms latency & polyphony
          ============================================================ */
       var SFX_URLS = {
-        correct: 'sfx-correct.mp3',
-        wrong: 'sfx-wrong.mp3',
-        tap: 'sfx-tap.mp3',
-        bonus: 'sfx-bonus.mp3'
+        correct: 'sfx-correct.mp3?v=2',
+        wrong: 'sfx-wrong.mp3?v=2',
+        tap: 'sfx-tap.mp3?v=2',
+        bonus: 'sfx-bonus.mp3?v=2'
       };
       var sfxBuffers = {};
       var sfxLoading = false;
@@ -17356,7 +17356,7 @@ const CULTURE_BANKS = {
 
       function playNewYearCorrect() { playSample('correct', 0.95); }
       function playNewYearWrong() { playSample('wrong', 0.92); }
-      function playSnowTap() { playSample('tap', 0.62); }
+      function playSnowTap() { playSample('tap', 0.78); }
       function playBonusJingle() { playSample('bonus', 0.95); }
       function playVictoryFanfare() { playSample('bonus', 1.0); }
 
@@ -17562,7 +17562,7 @@ const CULTURE_BANKS = {
           return;
         }
 
-        if (t.closest('.subject-btn, .block-btn, .mode-card, .count-btn, .btn-primary, .btn-next')) {
+        if (t.closest('.subject-btn, .block-btn, .mode-card, .count-btn, .btn-primary, .btn-next, .btn-ghost, .btn-crimson-sm, .btn-amber, .map-btn, .filter-btn, .atlas-link, .toggle-row, #btn-finish-early, #themeToggleBtn, .fq-vol-step')) {
           playSnowTap();
         }
       });
