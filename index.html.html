@@ -17367,7 +17367,8 @@ const CULTURE_BANKS = {
       /* ============================================================
          100% PERFECT SCORE EASTER EGG ("FUMOROSSO" 50/50 + Epic Fanfare)
          ============================================================ */
-      var EASTER_TRACKS = ['easter-fumorosso.mp3?v=4', 'easter-fumorosso-2.mp3?v=2'];
+      var EASTER_TRACKS = ['easter-fumorosso.mp3?v=4', 'easter-fumorosso-2.mp3?v=3', 'easter-fumorosso-3.mp3?v=1'];
+      var lastEasterIdx = -1;
       var easterAudio = new Audio();
       easterAudio.preload = 'none';
       var easterPlaying = false;
@@ -17393,7 +17394,10 @@ const CULTURE_BANKS = {
         easterPlaying = true;
         try {
           easterAudio.pause();
-          var chosen = EASTER_TRACKS[Math.random() < 0.5 ? 0 : 1];
+          var idx = Math.floor(Math.random() * EASTER_TRACKS.length);
+          if (idx === lastEasterIdx) idx = (idx + 1 + Math.floor(Math.random() * (EASTER_TRACKS.length - 1))) % EASTER_TRACKS.length;
+          lastEasterIdx = idx;
+          var chosen = EASTER_TRACKS[idx];
           easterAudio.src = chosen;
           easterAudio.currentTime = 0;
           easterAudio.volume = Math.max(0.1, Math.min(1, vol));
