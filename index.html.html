@@ -17300,95 +17300,65 @@ const CULTURE_BANKS = {
       }
 
       /* ============================================================
-         NEW YEAR SOUND EFFECTS
+         NEW YEAR STUDIO ACOUSTIC SFX (CC0 OpenGameArt samples)
+         Preloaded into Web Audio buffers for 0ms latency & polyphony
          ============================================================ */
-      /* 1. Correct Answer: Sparkling Holiday Celesta + Sleigh Bells */
-      function playNewYearCorrect() {
-        var ctx = ensureAudioCtx(false);
-        if (!ctx || !sfxGain) return;
-        var now = ctx.currentTime;
-        var notes = [
-          { f: 523.25, t: 0.00, d: 0.28 },
-          { f: 659.25, t: 0.06, d: 0.30 },
-          { f: 783.99, t: 0.12, d: 0.34 },
-          { f: 1046.50, t: 0.19, d: 0.52 },
-          { f: 1318.51, t: 0.24, d: 0.46 }
-        ];
-        notes.forEach(function (n) {
-          playBellNote(ctx, sfxGain, n.f, now + n.t, n.d, 0.26, true);
+      var SFX_URLS = {
+        correct: 'sfx-correct.mp3',
+        wrong: 'sfx-wrong.mp3',
+        tap: 'sfx-tap.mp3',
+        bonus: 'sfx-bonus.mp3'
+      };
+      var sfxBuffers = {};
+      var sfxLoading = false;
+
+      function preloadSfxBuffers(ctx) {
+        if (sfxLoading || !ctx || typeof fetch !== 'function') return;
+        sfxLoading = true;
+        Object.keys(SFX_URLS).forEach(function (key) {
+          fetch(SFX_URLS[key])
+            .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+            .then(function (buf) {
+              if (!buf || !ctx) return;
+              ctx.decodeAudioData(buf, function (decoded) {
+                sfxBuffers[key] = decoded;
+              }, function () {});
+            })
+            .catch(function () {});
         });
-        playSleighShake(ctx, sfxGain, now + 0.05, 0.16, 0.12);
-        playSleighShake(ctx, sfxGain, now + 0.17, 0.20, 0.10);
       }
 
-      /* 2. Wrong Answer: Frosty Downward Music-Box Chime + Soft Nutcracker Bonk */
-      function playNewYearWrong() {
+      function playSample(key, gainMul) {
+        if (!st.soundEnabled || st.sfxVolume <= 0) return;
         var ctx = ensureAudioCtx(false);
-        if (!ctx || !sfxGain) return;
-        var now = ctx.currentTime;
-        var steps = [
-          { f: 466.16, t: 0.00, d: 0.22 },
-          { f: 415.30, t: 0.11, d: 0.24 },
-          { f: 349.23, t: 0.23, d: 0.42 }
-        ];
-        steps.forEach(function (s) {
-          playBellNote(ctx, sfxGain, s.f, now + s.t, s.d, 0.22, false);
-        });
-        // Soft low wooden snow-thud
-        var thud = ctx.createOscillator();
-        var tg = ctx.createGain();
-        thud.type = 'triangle';
-        thud.frequency.setValueAtTime(165, now + 0.18);
-        thud.frequency.exponentialRampToValueAtTime(72, now + 0.46);
-        tg.gain.setValueAtTime(0.001, now + 0.18);
-        tg.gain.linearRampToValueAtTime(0.24, now + 0.20);
-        tg.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        thud.connect(tg);
-        tg.connect(sfxGain);
-        thud.start(now + 0.18);
-        thud.stop(now + 0.50);
+        if (ctx) preloadSfxBuffers(ctx);
+        if (ctx && sfxGain && sfxBuffers[key]) {
+          var src = ctx.createBufferSource();
+          src.buffer = sfxBuffers[key];
+          if (gainMul && gainMul !== 1) {
+            var g = ctx.createGain();
+            g.gain.value = gainMul;
+            src.connect(g);
+            g.connect(sfxGain);
+          } else {
+            src.connect(sfxGain);
+          }
+          src.start(0);
+          return;
+        }
+        // Fallback while buffer decodes or on file://
+        try {
+          var a = new Audio(SFX_URLS[key]);
+          a.volume = Math.max(0, Math.min(1, st.sfxVolume * (gainMul || 1)));
+          a.play().catch(function () {});
+        } catch (e) {}
       }
 
-      /* 3. Crisp Ice-Crystal Tap (for Exam selection / UI clicks) */
-      function playSnowTap() {
-        var ctx = ensureAudioCtx(false);
-        if (!ctx || !sfxGain) return;
-        var now = ctx.currentTime;
-        playBellNote(ctx, sfxGain, 1174.66, now, 0.11, 0.12, true);
-      }
-
-      /* 4. Bonus / Mystery Card / Toggle ON: Fairy Winter Glissando */
-      function playBonusJingle() {
-        var ctx = ensureAudioCtx(false);
-        if (!ctx || !sfxGain) return;
-        var now = ctx.currentTime;
-        var notes = [587.33, 698.46, 880.00, 1046.50, 1396.91];
-        notes.forEach(function (f, i) {
-          playBellNote(ctx, sfxGain, f, now + i * 0.055, 0.34, 0.20, true);
-        });
-        playSleighShake(ctx, sfxGain, now + 0.06, 0.18, 0.10);
-      }
-
-      /* 5. Results Victory Fanfare */
-      function playVictoryFanfare() {
-        var ctx = ensureAudioCtx(false);
-        if (!ctx || !sfxGain) return;
-        var now = ctx.currentTime;
-        playWarmPad(ctx, sfxGain, [261.63, 329.63, 392.00, 523.25], now, 0.95, 0.16);
-        var notes = [
-          { f: 523.25, t: 0.00, d: 0.26 },
-          { f: 659.25, t: 0.09, d: 0.28 },
-          { f: 783.99, t: 0.18, d: 0.30 },
-          { f: 1046.50, t: 0.28, d: 0.65 },
-          { f: 1318.51, t: 0.36, d: 0.60 },
-          { f: 1567.98, t: 0.44, d: 0.65 }
-        ];
-        notes.forEach(function (n) {
-          playBellNote(ctx, sfxGain, n.f, now + n.t, n.d, 0.24, true);
-        });
-        playSleighShake(ctx, sfxGain, now + 0.04, 0.22, 0.14);
-        playSleighShake(ctx, sfxGain, now + 0.26, 0.24, 0.12);
-      }
+      function playNewYearCorrect() { playSample('correct', 0.95); }
+      function playNewYearWrong() { playSample('wrong', 0.92); }
+      function playSnowTap() { playSample('tap', 0.62); }
+      function playBonusJingle() { playSample('bonus', 0.95); }
+      function playVictoryFanfare() { playSample('bonus', 1.0); }
 
       /* ============================================================
          VISUAL NEW YEAR TAP BURSTS (GPU Transform + Opacity)
