@@ -17112,10 +17112,17 @@ const CULTURE_BANKS = {
       function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
       function $(id) { return document.getElementById(id); }
 
-      var bgMusicAudio = $('bgMusicAudio');
-      var superBgAudio = $('superBgAudio');
-      var superStartAudio = $('superStartAudio');
-      var superWrongAudio = $('superWrongAudio');
+      /* Studio-quality open-source CC BY 4.0 New Year instrumental tracks:
+         - Main BGM: "Wish Background" by Kevin MacLeod (incompetech.com), CC BY 4.0
+         - Redemption BGM: "Dance of the Sugar Plum Fairy" by Kevin MacLeod (incompetech.com), CC BY 4.0 */
+      var nyBgmAudio = new Audio('ny-bgm.mp3');
+      nyBgmAudio.loop = true;
+      nyBgmAudio.preload = 'none';
+
+      var nyRedemptionAudio = new Audio('ny-redemption.mp3');
+      nyRedemptionAudio.loop = true;
+      nyRedemptionAudio.preload = 'none';
+
       var soundToggleBtn = $('soundToggleBtn');
       var bgMusicToggleBtn = $('bgMusicToggleBtn');
       var volumePanel = $('volumePanel');
@@ -17126,13 +17133,7 @@ const CULTURE_BANKS = {
       var musicVolumeValue = $('musicVolumeValue');
       var sfxVolumeValue = $('sfxVolumeValue');
 
-      // Ensure legacy default MP3 audio tags stay silent (replaced by New Year BGM)
-      [bgMusicAudio, superBgAudio, superStartAudio, superWrongAudio].forEach(function (a) {
-        if (a && !a.paused) { try { a.pause(); a.currentTime = 0; } catch (e) {} }
-      });
-
       var audioCtx = null;
-      var musicGain = null;
       var sfxGain = null;
       var noiseBuf = null;
       var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -17143,11 +17144,8 @@ const CULTURE_BANKS = {
           var Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
           audioCtx = new Ctx();
-          musicGain = audioCtx.createGain();
           sfxGain = audioCtx.createGain();
-          musicGain.gain.value = st.musicVolume * 0.42;
           sfxGain.gain.value = st.sfxVolume;
-          musicGain.connect(audioCtx.destination);
           sfxGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
@@ -17239,132 +17237,34 @@ const CULTURE_BANKS = {
       }
 
       /* ============================================================
-         NEW YEAR BACKGROUND MUSIC SCHEDULER (Zero-lag Web Audio)
-         Mode 'cozy': Jingle Bells + Winter Celesta Waltz (F major)
-         Mode 'redemption': Carol of the Bells ("Щедрик") holiday tension
+         NEW YEAR ORCHESTRAL MP3 PLAYER (CC BY 4.0 studio audio)
          ============================================================ */
-      var N = {
-        F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63, D4: 293.66, E4: 329.63,
-        F4: 349.23, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
-        C5: 523.25, D5: 587.33, Eb5: 622.25, E5: 659.25, F5: 698.46, G5: 783.99, Gs5: 830.61, A5: 880.00, Bb5: 932.33, C6: 1046.50
-      };
-
-      // 64 eighth-note steps (8 bars of 4/4 @ ~108 BPM): Jingle Bells chorus + cozy winter cadence
-      var COZY_MELODY = [
-        // Bar 1: Jingle bells (A-A-A-)
-        N.A4, 0, N.A4, 0, N.A4, 0, 0, 0,
-        // Bar 2: Jingle bells (A-A-A-)
-        N.A4, 0, N.A4, 0, N.A4, 0, 0, 0,
-        // Bar 3: Jingle all the way (A-C5-F4-G4-A4)
-        N.A4, 0, N.C5, 0, N.F4, 0, N.G4, 0,
-        // Bar 4: A4--- (sparkle echo)
-        N.A4, 0, 0, 0, N.C5, 0, N.F5, 0,
-        // Bar 5: Oh what fun it is (Bb-Bb-Bb-Bb)
-        N.Bb4, 0, N.Bb4, 0, N.Bb4, 0, N.Bb4, 0,
-        // Bar 6: to ride in a one-horse (Bb-A-A-A-A)
-        N.Bb4, 0, N.A4, 0, N.A4, 0, N.A4, N.A4,
-        // Bar 7: open sleigh (A-G-G-A-G-C5)
-        N.A4, 0, N.G4, 0, N.G4, 0, N.A4, 0,
-        // Bar 8: G4--- C5--- (warm turnaround)
-        N.G4, 0, 0, 0, N.C5, 0, 0, 0,
-        // Bar 9-10: Cozy winter music-box bridge (F5-E5-D5-C5 / D5-C5-Bb4-A4)
-        N.F5, 0, N.E5, 0, N.D5, 0, N.C5, 0,
-        N.D5, 0, N.C5, 0, N.Bb4, 0, N.A4, 0,
-        // Bar 11: G4-A4-Bb4-D5
-        N.G4, 0, N.A4, 0, N.Bb4, 0, N.D5, 0,
-        // Bar 12: C5--- (bells resolve)
-        N.C5, 0, N.G4, 0, N.A4, 0, N.C5, 0
-      ];
-
-      var COZY_CHORDS = {
-        0:  [N.F3, N.A3, N.C4],
-        8:  [N.F3, N.A3, N.C4],
-        16: [N.F3, N.A3, N.C4],
-        24: [N.D4, N.F4, N.A4],
-        32: [N.Bb3, N.D4, N.F4],
-        40: [N.F3, N.A3, N.C4],
-        48: [N.G3, N.Bb3, N.D4],
-        56: [N.C4, N.E4, N.G4],
-        64: [N.F3, N.A3, N.C4],
-        72: [N.D4, N.F4, N.A4],
-        80: [N.Bb3, N.D4, N.F4],
-        88: [N.C4, N.E4, N.G4]
-      };
-
-      // Carol of the Bells ("Щедрик") ostinato for Redemption bonus round (12/8 feel)
-      var REDEMPTION_MELODY = [
-        N.A5, 0, N.Gs5, N.A5, N.F5, 0,
-        N.A5, 0, N.Gs5, N.A5, N.F5, 0,
-        N.A5, 0, N.Gs5, N.A5, N.F5, 0,
-        N.C6, 0, N.Bb5, N.A5, N.G5, 0
-      ];
-      var REDEMPTION_BASS = {
-        0:  [N.D4 * 0.5, N.A3],
-        6:  [N.C4 * 0.5, N.A3],
-        12: [N.Bb3 * 0.5, N.F3],
-        18: [N.A3 * 0.5, N.E4 * 0.5]
-      };
-
-      var bgmTimer = null;
       var bgmMode = null; // 'cozy' | 'redemption' | null
-      var bgmStep = 0;
-      var bgmNextTime = 0;
-
-      function scheduleBgm() {
-        if (!bgmMode || !st.bgMusicEnabled || document.hidden) return;
-        var ctx = ensureAudioCtx(true);
-        if (!ctx || ctx.state !== 'running') return;
-
-        var stepDur = bgmMode === 'redemption' ? 0.165 : 0.275;
-        while (bgmNextTime < ctx.currentTime + 0.25) {
-          if (bgmMode === 'cozy') {
-            var idx = bgmStep % COZY_MELODY.length;
-            var freq = COZY_MELODY[idx];
-            if (freq) {
-              playBellNote(ctx, musicGain, freq, bgmNextTime, 0.72, 0.22, false);
-            }
-            if (COZY_CHORDS[idx]) {
-              playWarmPad(ctx, musicGain, COZY_CHORDS[idx], bgmNextTime, stepDur * 7.6, 0.085);
-            }
-            if (idx % 4 === 2) {
-              playSleighShake(ctx, musicGain, bgmNextTime, 0.075, 0.045);
-            }
-          } else if (bgmMode === 'redemption') {
-            var rIdx = bgmStep % REDEMPTION_MELODY.length;
-            var rFreq = REDEMPTION_MELODY[rIdx];
-            if (rFreq) {
-              playBellNote(ctx, musicGain, rFreq, bgmNextTime, 0.42, 0.24, true);
-            }
-            if (REDEMPTION_BASS[rIdx]) {
-              playWarmPad(ctx, musicGain, REDEMPTION_BASS[rIdx], bgmNextTime, stepDur * 5.6, 0.12);
-            }
-            if (rIdx % 6 === 0) {
-              playSleighShake(ctx, musicGain, bgmNextTime, 0.09, 0.06);
-            }
-          }
-          bgmStep++;
-          bgmNextTime += stepDur;
-        }
-      }
 
       function startBgm(mode) {
-        if (bgmMode === mode && bgmTimer) return;
-        stopBgm();
-        if (!st.bgMusicEnabled || document.hidden) return;
-        var ctx = ensureAudioCtx(true);
-        if (!ctx) return;
+        if (!st.bgMusicEnabled || document.hidden) {
+          stopBgm();
+          return;
+        }
+        var target = mode === 'redemption' ? nyRedemptionAudio : nyBgmAudio;
+        var other = mode === 'redemption' ? nyBgmAudio : nyRedemptionAudio;
+        if (other && !other.paused) {
+          other.pause();
+          if (other === nyRedemptionAudio) other.currentTime = 0;
+        }
         bgmMode = mode;
-        bgmStep = 0;
-        bgmNextTime = ctx.currentTime + 0.08;
-        bgmTimer = setInterval(scheduleBgm, 110);
-        scheduleBgm();
+        target.volume = st.musicVolume;
+        if (target.paused) {
+          target.play().catch(function () {});
+        }
       }
 
       function stopBgm() {
         bgmMode = null;
-        if (bgmTimer) {
-          clearInterval(bgmTimer);
-          bgmTimer = null;
+        if (nyBgmAudio && !nyBgmAudio.paused) nyBgmAudio.pause();
+        if (nyRedemptionAudio && !nyRedemptionAudio.paused) {
+          nyRedemptionAudio.pause();
+          nyRedemptionAudio.currentTime = 0;
         }
       }
 
@@ -17522,9 +17422,8 @@ const CULTURE_BANKS = {
       }
 
       function applyVolumes() {
-        if (musicGain && audioCtx) {
-          musicGain.gain.setTargetAtTime(st.musicVolume * 0.42, audioCtx.currentTime, 0.03);
-        }
+        if (nyBgmAudio) nyBgmAudio.volume = st.musicVolume;
+        if (nyRedemptionAudio) nyRedemptionAudio.volume = Math.min(1, st.musicVolume * 1.1);
         if (sfxGain && audioCtx) {
           sfxGain.gain.setTargetAtTime(st.sfxVolume, audioCtx.currentTime, 0.02);
         }
