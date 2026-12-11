@@ -17126,16 +17126,11 @@ const CULTURE_BANKS = {
       function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
       function $(id) { return document.getElementById(id); }
 
-      /* Studio-quality open-source CC BY 4.0 New Year instrumental tracks:
-         - Main BGM: "We Wish You a Merry Christmas" (ISRC USUAN1100369) by Kevin MacLeod (incompetech.com), CC BY 4.0
-         - Redemption BGM: "Dance of the Sugar Plum Fairy" by Kevin MacLeod (incompetech.com), CC BY 4.0 */
+      /* Studio-quality open-source CC BY 4.0 New Year instrumental track:
+         "We Wish You a Merry Christmas" (ISRC USUAN1100369) by Kevin MacLeod (incompetech.com), CC BY 4.0 */
       var nyBgmAudio = new Audio('ny-bgm.mp3');
       nyBgmAudio.loop = true;
       nyBgmAudio.preload = 'none';
-
-      var nyRedemptionAudio = new Audio('ny-redemption.mp3');
-      nyRedemptionAudio.loop = true;
-      nyRedemptionAudio.preload = 'none';
 
       var soundToggleBtn = $('soundToggleBtn');
       var bgMusicToggleBtn = $('bgMusicToggleBtn');
@@ -17151,6 +17146,8 @@ const CULTURE_BANKS = {
       var musicGain = null;
       var sfxGain = null;
       var mediaGraphReady = false;
+      var duckTimer = null;
+      var duckFactor = 1;
       var noiseBuf = null;
       var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -17162,7 +17159,7 @@ const CULTURE_BANKS = {
           audioCtx = new Ctx();
           musicGain = audioCtx.createGain();
           sfxGain = audioCtx.createGain();
-          musicGain.gain.value = st.musicVolume;
+          musicGain.gain.value = st.musicVolume * duckFactor;
           sfxGain.gain.value = st.sfxVolume;
           musicGain.connect(audioCtx.destination);
           sfxGain.connect(audioCtx.destination);
@@ -17170,11 +17167,8 @@ const CULTURE_BANKS = {
         if (!mediaGraphReady && audioCtx && musicGain && audioCtx.createMediaElementSource) {
           try {
             var s1 = audioCtx.createMediaElementSource(nyBgmAudio);
-            var s2 = audioCtx.createMediaElementSource(nyRedemptionAudio);
             s1.connect(musicGain);
-            s2.connect(musicGain);
             nyBgmAudio.volume = 1;
-            nyRedemptionAudio.volume = 1;
             mediaGraphReady = true;
           } catch (e) {}
         }
@@ -17267,40 +17261,42 @@ const CULTURE_BANKS = {
       }
 
       /* ============================================================
-         NEW YEAR ORCHESTRAL MP3 PLAYER (CC BY 4.0 studio audio)
+         NEW YEAR ORCHESTRAL MP3 PLAYER + SMOOTH DUCKING (Never cuts off!)
          ============================================================ */
-      var bgmMode = null; // 'cozy' | 'redemption' | null
+      function setEffectiveMusicGain(tc) {
+        var targetVol = Math.max(0, Math.min(1, st.musicVolume * duckFactor));
+        if (mediaGraphReady && musicGain && audioCtx) {
+          musicGain.gain.setTargetAtTime(targetVol, audioCtx.currentTime, tc || 0.04);
+        } else if (nyBgmAudio) {
+          nyBgmAudio.volume = targetVol;
+        }
+      }
 
-      function startBgm(mode) {
+      function duckBgm(ms, factor) {
+        duckFactor = typeof factor === 'number' ? factor : 0.32;
+        setEffectiveMusicGain(0.06);
+        if (duckTimer) clearTimeout(duckTimer);
+        duckTimer = setTimeout(function () {
+          duckTimer = null;
+          duckFactor = 1;
+          setEffectiveMusicGain(0.22);
+        }, ms || 1200);
+      }
+
+      function startBgm() {
         if (!st.bgMusicEnabled || st.musicVolume <= 0 || document.hidden) {
           stopBgm();
           return;
         }
         ensureAudioCtx(true);
-        var target = mode === 'redemption' ? nyRedemptionAudio : nyBgmAudio;
-        var other = mode === 'redemption' ? nyBgmAudio : nyRedemptionAudio;
-        if (other && !other.paused) {
-          other.pause();
-          if (other === nyRedemptionAudio) other.currentTime = 0;
-        }
-        bgmMode = mode;
-        if (mediaGraphReady && musicGain && audioCtx) {
-          musicGain.gain.setTargetAtTime(st.musicVolume, audioCtx.currentTime, 0.02);
-        } else {
-          target.volume = st.musicVolume;
-        }
-        if (target.paused) {
-          target.play().catch(function () {});
+        setEffectiveMusicGain(0.04);
+        if (nyBgmAudio.paused) {
+          nyBgmAudio.play().catch(function () {});
         }
       }
 
       function stopBgm() {
-        bgmMode = null;
         if (nyBgmAudio && !nyBgmAudio.paused) nyBgmAudio.pause();
-        if (nyRedemptionAudio && !nyRedemptionAudio.paused) {
-          nyRedemptionAudio.pause();
-          nyRedemptionAudio.currentTime = 0;
-        }
       }
 
       /* ============================================================
@@ -17441,28 +17437,15 @@ const CULTURE_BANKS = {
       }
 
       function syncBackgroundMusic() {
-        if (!st.bgMusicEnabled || document.hidden) {
+        if (!st.bgMusicEnabled || st.musicVolume <= 0 || document.hidden) {
           stopBgm();
           return;
         }
-        if (isScreenVisible('screen-results')) {
-          stopBgm();
-          return;
-        }
-        if (isScreenVisible('screen-redemption')) {
-          startBgm('redemption');
-        } else {
-          startBgm('cozy');
-        }
+        startBgm();
       }
 
       function applyVolumes() {
-        if (mediaGraphReady && musicGain && audioCtx) {
-          musicGain.gain.setTargetAtTime(st.musicVolume, audioCtx.currentTime, 0.02);
-        } else {
-          if (nyBgmAudio) nyBgmAudio.volume = st.musicVolume;
-          if (nyRedemptionAudio) nyRedemptionAudio.volume = Math.min(1, st.musicVolume * 1.05);
-        }
+        setEffectiveMusicGain(0.02);
         if (sfxGain && audioCtx) {
           sfxGain.gain.setTargetAtTime(st.sfxVolume, audioCtx.currentTime, 0.02);
         }
@@ -17624,9 +17607,12 @@ const CULTURE_BANKS = {
         var quiz = isScreenVisible('screen-quiz');
         var results = isScreenVisible('screen-results');
         var redemption = isScreenVisible('screen-redemption');
-        if (redemption && !prev.redemption) playBonusJingle();
+        if (redemption && !prev.redemption) {
+          duckBgm(1200, 0.30);
+          playBonusJingle();
+        }
         if (results && !prev.results) {
-          stopBgm();
+          duckBgm(1500, 0.28);
           var pct = parseInt((($('res-percent') || {}).textContent || ''), 10) || 0;
           if (pct >= 60) playVictoryFanfare(); else playNewYearWrong();
         }
