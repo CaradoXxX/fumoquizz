@@ -17365,9 +17365,10 @@ const CULTURE_BANKS = {
       function playVictoryFanfare() { playSample('bonus', 1.0); }
 
       /* ============================================================
-         100% PERFECT SCORE EASTER EGG ("FUMOROSSO" + Epic Fanfare)
+         100% PERFECT SCORE EASTER EGG ("FUMOROSSO" 50/50 + Epic Fanfare)
          ============================================================ */
-      var easterAudio = new Audio('easter-fumorosso.mp3?v=3');
+      var EASTER_TRACKS = ['easter-fumorosso.mp3?v=3', 'easter-fumorosso-2.mp3?v=1'];
+      var easterAudio = new Audio();
       easterAudio.preload = 'none';
       var easterPlaying = false;
 
@@ -17392,6 +17393,8 @@ const CULTURE_BANKS = {
         easterPlaying = true;
         try {
           easterAudio.pause();
+          var chosen = EASTER_TRACKS[Math.random() < 0.5 ? 0 : 1];
+          easterAudio.src = chosen;
           easterAudio.currentTime = 0;
           easterAudio.volume = Math.max(0.1, Math.min(1, vol));
           var p = easterAudio.play();
