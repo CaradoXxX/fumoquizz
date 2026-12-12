@@ -1651,6 +1651,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <!--FQ-FONTS-END-->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -17382,7 +17384,29 @@ const CULTURE_BANKS = {
       easterAudio.addEventListener('ended', restoreBgmAfterEaster);
       easterAudio.addEventListener('error', restoreBgmAfterEaster);
 
-      function playFumorossoEaster() {
+      var SHAME_TRACK = 'easter-shame.mp3?v=1';
+      var easterMode = 'perfect';
+
+      function styleEasterBadge(mode) {
+        var badge = $('res-easter-badge');
+        if (!badge) return;
+        var label = badge.querySelector('span');
+        if (mode === 'shame') {
+          if (label) label.textContent = '\ud83d\udc80 IL FUMO \u00c8 DELUSO \u2022 <50%';
+          badge.style.borderColor = 'rgba(161,161,170,0.55)';
+          badge.style.background = 'linear-gradient(135deg,rgba(63,63,70,0.55),rgba(24,24,27,0.45))';
+          badge.style.color = '#d4d4d8';
+        } else {
+          if (label) label.textContent = '\ud83d\udd25 IL FUMO NON MUORE \u2022 100%';
+          badge.style.borderColor = 'rgba(255,209,102,0.55)';
+          badge.style.background = 'linear-gradient(135deg,rgba(185,28,28,0.38),rgba(217,119,6,0.22))';
+          badge.style.color = '#fde68a';
+        }
+      }
+
+      function playFumorossoEaster(mode) {
+        if (mode) easterMode = mode;
+        styleEasterBadge(easterMode);
         var badge = $('res-easter-badge');
         if (badge) badge.classList.remove('hidden');
         if (!st.soundEnabled && !st.bgMusicEnabled) return;
@@ -17394,10 +17418,15 @@ const CULTURE_BANKS = {
         easterPlaying = true;
         try {
           easterAudio.pause();
-          var idx = Math.floor(Math.random() * EASTER_TRACKS.length);
-          if (idx === lastEasterIdx) idx = (idx + 1 + Math.floor(Math.random() * (EASTER_TRACKS.length - 1))) % EASTER_TRACKS.length;
-          lastEasterIdx = idx;
-          var chosen = EASTER_TRACKS[idx];
+          var chosen;
+          if (easterMode === 'shame') {
+            chosen = SHAME_TRACK;
+          } else {
+            var idx = Math.floor(Math.random() * EASTER_TRACKS.length);
+            if (idx === lastEasterIdx) idx = (idx + 1 + Math.floor(Math.random() * (EASTER_TRACKS.length - 1))) % EASTER_TRACKS.length;
+            lastEasterIdx = idx;
+            chosen = EASTER_TRACKS[idx];
+          }
           easterAudio.src = chosen;
           easterAudio.currentTime = 0;
           easterAudio.volume = Math.max(0.1, Math.min(1, vol));
@@ -17659,8 +17688,11 @@ const CULTURE_BANKS = {
           var wrng = parseInt((($('res-wrong') || {}).textContent || ''), 10) || 0;
           var skip = parseInt((($('res-skipped') || {}).textContent || ''), 10) || 0;
           var isPerfect = corr > 0 && wrng === 0 && skip === 0;
-          if (isPerfect) {
-            playFumorossoEaster();
+          var pctNow = parseInt((($('res-percent') || {}).textContent || ''), 10) || 0;
+          if (!isPerfect && pctNow < 50) {
+            playFumorossoEaster('shame');
+          } else if (isPerfect) {
+            playFumorossoEaster('perfect');
             var circ = $('res-percent');
             if (circ) {
               var rc = circ.getBoundingClientRect();
