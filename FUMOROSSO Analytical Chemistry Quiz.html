@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FUMOROSSO • Analytical Chemistry — ХТ-25-14тр (1–300)</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #09090b;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(185, 28, 28, 0.24), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(217, 119, 6, 0.12), transparent);
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .app-wrap {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 18px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .app-wrap {
+        padding: 32px 20px calc(40px + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(127, 29, 29, 0.45);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .crest-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #450a0a, #18181b, #09090b);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(69, 10, 10, 0.5);
+      flex-shrink: 0;
+    }
+    .crest-svg {
+      width: 28px;
+      height: 28px;
+    }
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #fcd34d, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .clan-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(69, 10, 10, 0.85);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .header-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-ghost {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 10px;
+      border: 1px solid #3f3f46;
+      background: #18181b;
+      color: #e4e4e7;
+    }
+    .btn-ghost:hover {
+      background: #27272a;
+    }
+    .btn-crimson-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Panels */
+    .panel {
+      background: rgba(24, 24, 27, 0.94);
+      border: 1px solid rgba(127, 29, 29, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    @media (min-width: 640px) {
+      .panel {
+        padding: 26px;
+      }
+    }
+    .stack-md > * + * {
+      margin-top: 18px;
+    }
+    .stack-sm > * + * {
+      margin-top: 12px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .stat-card {
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #f4f4f5;
+    }
+    .stat-val.red { color: #f87171; }
+    .stat-val.gold { color: #fbbf24; }
+
+    /* Section labels */
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e4e4e7;
+      margin-bottom: 8px;
+    }
+
+    /* Block Selector */
+    .block-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .block-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .block-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: rgba(9, 9, 11, 0.78);
+      color: #d4d4d8;
+      text-align: left;
+      min-height: 54px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .block-btn.span-2 {
+      grid-column: span 2;
+    }
+    .block-btn.active {
+      border: 2px solid #f59e0b;
+      background: rgba(69, 10, 10, 0.55);
+      color: #fafafa;
+    }
+    .block-title, .block-sub, .mode-title, .mode-desc {
+      pointer-events: none;
+    }
+    .block-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .block-sub {
+      font-size: 11px;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+    .quick-select {
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: #18181b;
+      color: #fcd34d;
+      font-family: inherit;
+    }
+
+    /* Mode Selector */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .mode-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .mode-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: rgba(9, 9, 11, 0.78);
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-card.active {
+      border: 2px solid #dc2626;
+      background: rgba(69, 10, 10, 0.45);
+    }
+    .mode-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+    .mode-desc {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-top: 3px;
+    }
+
+    /* Count Buttons */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .count-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #27272a;
+      color: #d4d4d8;
+      min-height: 40px;
+    }
+    .count-btn.active {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Toggles */
+    .toggles-box {
+      padding-top: 14px;
+      border-top: 1px solid #27272a;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #dc2626;
+      flex-shrink: 0;
+    }
+
+    /* Primary Actions */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .btn-primary {
+      padding: 13px 24px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #d97706);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 48px;
+      box-shadow: 0 8px 22px rgba(127, 29, 29, 0.45);
+    }
+    @media (max-width: 639px) {
+      .btn-primary {
+        flex: 1 1 100%;
+      }
+    }
+    .btn-amber {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(120, 53, 15, 0.35);
+      color: #fcd34d;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .btn-link-muted {
+      margin-left: auto;
+      font-size: 12px;
+      color: #71717a;
+      text-decoration: underline;
+      padding: 6px 4px;
+    }
+
+    /* Quiz Progress */
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #27272a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626, #fbbf24);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Question & Options */
+    .q-title {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+    @media (min-width: 640px) {
+      .q-title {
+        font-size: 19px;
+      }
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: rgba(9, 9, 11, 0.78);
+      color: #e4e4e7;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .option-btn.selected {
+      border-color: #f59e0b;
+      background: rgba(69, 10, 10, 0.55);
+      color: #fafafa;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+    }
+    .option-btn.correct {
+      border-color: rgba(16, 185, 129, 0.85);
+      background: rgba(6, 78, 59, 0.48);
+      color: #ecfdf5;
+    }
+    .option-btn.wrong {
+      border-color: rgba(244, 63, 94, 0.85);
+      background: rgba(136, 19, 55, 0.45);
+      color: #fff1f2;
+    }
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+    .opt-badge {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: #27272a;
+      color: #d4d4d8;
+    }
+    .option-btn.selected .opt-badge {
+      background: #f59e0b;
+      color: #09090b;
+    }
+    .option-btn.correct .opt-badge {
+      background: #059669;
+      color: #ffffff;
+    }
+    .option-btn.wrong .opt-badge {
+      background: #e11d48;
+      color: #ffffff;
+    }
+    .opt-text {
+      font-size: 15px;
+      line-height: 1.4;
+      padding-top: 2px;
+    }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .feedback-banner.ok {
+      background: rgba(6, 78, 59, 0.55);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .feedback-banner.err {
+      background: rgba(136, 19, 55, 0.55);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #27272a;
+    }
+    .btn-next {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      min-height: 42px;
+    }
+
+    /* Question Map */
+    .map-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .map-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .map-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #27272a;
+      color: #a1a1aa;
+    }
+    .map-btn.current {
+      outline: 2px solid #fbbf24;
+      outline-offset: 1px;
+    }
+    .map-btn.ans-ok { background: #059669; color: #ffffff; }
+    .map-btn.ans-err { background: #e11d48; color: #ffffff; }
+    .map-btn.ans-exam { background: #dc2626; color: #ffffff; }
+
+    /* Redemption */
+    .redemption-panel {
+      border: 2px solid rgba(245, 158, 11, 0.55);
+    }
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .mystery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .mystery-card {
+      height: 128px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #450a0a, #09090b, #18181b);
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .mystery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+    }
+
+    /* Results */
+    .res-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #450a0a, #09090b);
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      color: #fbbf24;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .res-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 420px;
+      margin: 12px auto 0;
+    }
+    .res-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: rgba(9, 9, 11, 0.8);
+    }
+    .res-box.ok { border-color: rgba(16, 185, 129, 0.45); background: rgba(6, 78, 59, 0.35); }
+    .res-box.err { border-color: rgba(244, 63, 94, 0.45); background: rgba(136, 19, 55, 0.35); }
+
+    .review-card {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: rgba(9, 9, 11, 0.65);
+    }
+    .review-card.ok { border-color: rgba(6, 95, 70, 0.7); background: rgba(6, 78, 59, 0.22); }
+    .review-card.err { border-color: rgba(159, 18, 57, 0.7); background: rgba(136, 19, 55, 0.22); }
+
+    /* Soft eye-comfortable animations */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(10px) scale(0.992); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-10px) scale(0.992); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-slide-right {
+      animation: slideInRight 0.38s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+    .anim-slide-left {
+      animation: slideInLeft 0.38s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+    .anim-fade-up {
+      animation: fadeUp 0.34s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-wrap">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-row">
+        <div class="crest-box">
+          <svg viewBox="0 0 40 40" class="crest-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 4C15 9 13 13 15 17C16.5 20 22 20 23 24C24 28 19 32 14 34C22 35 30 29 30 21C30 15 24 14 22 10C21 8 20.5 6 20 4Z" fill="url(#fumoRed)" />
+            <path d="M18 11C13 14 10 19 11 25C12 29 15 32 20 34C17 30 16 26 18 23C20 20 24 19 24 15C24 13 21 11.5 18 11Z" fill="url(#fumoGold)" opacity="0.92" />
+            <circle cx="20" cy="20" r="17" stroke="url(#fumoGold)" stroke-width="1.2" stroke-opacity="0.45" />
+            <defs>
+              <linearGradient id="fumoRed" x1="14" y1="4" x2="28" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ef4444" />
+                <stop offset="1" stop-color="#991b1b" />
+              </linearGradient>
+              <linearGradient id="fumoGold" x1="11" y1="11" x2="24" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fde68a" />
+                <stop offset="0.5" stop-color="#f59e0b" />
+                <stop offset="1" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-wrap">
+            <span class="brand-name">FUMOROSSO</span>
+            <span class="clan-badge">Clan Edition</span>
+          </div>
+          <p id="header-subtitle" class="header-sub">Analytical Chemistry (ХТ-25-14тр, 6В05330) • Блок 1–50 • Безлимитные попытки</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select id="quick-block-select" class="quick-select hidden" aria-label="Выбор блока">
+          <option value="1-50">Блок 1–50</option>
+          <option value="51-100">Блок 51–100</option>
+          <option value="101-150">Блок 101–150</option>
+          <option value="151-200">Блок 151–200</option>
+          <option value="201-250">Блок 201–250</option>
+          <option value="251-300">Блок 251–300</option>
+          <option value="all">Все (1–300)</option>
+        </select>
+        <button id="btn-home" type="button" class="btn-ghost hidden">Блоки / Настройки</button>
+        <button id="btn-restart-top" type="button" class="btn-crimson-sm hidden">Новый раунд</button>
+      </div>
+    </header>
+
+    <!-- Start / Settings Screen -->
+    <section id="screen-start" class="panel stack-md">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Вопросов в блоке</div>
+          <div id="stat-total-questions" class="stat-val">50</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Пройдено попыток</div>
+          <div id="stat-attempts" class="stat-val red">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Лучший результат</div>
+          <div id="stat-best" class="stat-val gold">—</div>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Выберите блок вопросов</label>
+        <div id="block-selector" class="block-grid">
+          <button type="button" data-block="1-50" class="block-btn active">
+            <div class="block-title">1–50</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="51-100" class="block-btn">
+            <div class="block-title">51–100</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="101-150" class="block-btn">
+            <div class="block-title">101–150</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="151-200" class="block-btn">
+            <div class="block-title">151–200</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="201-250" class="block-btn">
+            <div class="block-title">201–250</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="251-300" class="block-btn">
+            <div class="block-title">251–300</div>
+            <div class="block-sub">50 вопросов</div>
+          </button>
+          <button type="button" data-block="all" class="block-btn span-2">
+            <div class="block-title">Все вместе (1–300)</div>
+            <div class="block-sub">300 вопросов подряд или вперемешку</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="stack-md">
+        <div>
+          <label class="field-label">Режим проверки</label>
+          <div class="mode-grid">
+            <button type="button" data-mode="training" class="mode-card active">
+              <div class="mode-title">Обучение (сразу)</div>
+              <div class="mode-desc">Правильный ответ показывается сразу, затем автопереход</div>
+            </button>
+            <button type="button" data-mode="exam" class="mode-card">
+              <div class="mode-title">Экзамен (в конце)</div>
+              <div class="mode-desc">Сначала ответы на все вопросы, затем разбор ошибок</div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Количество вопросов</label>
+          <div class="count-row">
+            <button id="btn-count-all" type="button" data-count="all" class="count-btn active">Все (50)</button>
+            <button type="button" data-count="25" class="count-btn">25 случайных</button>
+            <button type="button" data-count="15" class="count-btn">15 случайных</button>
+            <button type="button" data-count="10" class="count-btn">10 случайных</button>
+          </div>
+        </div>
+
+        <div class="toggles-box">
+          <label class="toggle-row">
+            <span style="font-size:14px;color:#d4d4d8;">Перемешивать порядок вопросов</span>
+            <input id="toggle-shuffle-questions" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <div>
+              <div style="font-size:14px;color:#fcd34d;font-weight:500;">Шанс искупления (как в Wayground)</div>
+              <div style="font-size:12px;color:#a1a1aa;">После каждых 10 вопросов — 1 случайный из прошлых неправильных</div>
+            </div>
+            <input id="toggle-redemption" type="checkbox" checked />
+          </label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="btn-start" type="button" class="btn-primary">Начать квиз</button>
+        <button id="btn-practice-saved-mistakes" type="button" class="btn-amber hidden">
+          Отработать прошлые ошибки (<span id="saved-mistakes-count">0</span>)
+        </button>
+        <button id="btn-reset-stats" type="button" class="btn-link-muted">Сбросить статистику</button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="hidden stack-sm">
+      <div class="panel" style="padding:14px 16px;">
+        <div class="progress-meta">
+          <span>Вопрос <strong id="q-current" style="color:#f4f4f5;">1</strong> из <span id="q-total">50</span></span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="live-score-wrap" style="color:#fbbf24;font-weight:600;">Верно: <span id="live-score">0</span></span>
+            <span style="color:#71717a;">#<span id="q-orig-id">1</span></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div id="question-card" class="panel">
+        <h2 id="q-text" class="q-title"></h2>
+        <div id="options-container" class="options-list"></div>
+        <div id="feedback-banner" class="feedback-banner hidden"></div>
+
+        <div class="quiz-nav">
+          <button id="btn-prev" type="button" class="btn-ghost">← Назад</button>
+          <span style="font-size:12px;color:#71717a;">Автопереход после ответа</span>
+          <button id="btn-next" type="button" class="btn-next">Далее →</button>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:14px 16px;">
+        <div class="map-header">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#a1a1aa;">Навигация по вопросам</span>
+          <button id="btn-finish-early" type="button" style="font-size:12px;font-weight:600;color:#fbbf24;">Завершить тест</button>
+        </div>
+        <div id="question-map" class="map-grid"></div>
+      </div>
+    </section>
+
+    <!-- Wayground-style Redemption Screen -->
+    <section id="screen-redemption" class="panel redemption-panel stack-md hidden">
+      <div style="text-align:center;">
+        <span class="clan-badge" style="display:inline-block;margin-bottom:8px;">Бонус после 10 вопросов</span>
+        <h2 style="margin:0;font-family:Georgia,serif;font-size:22px;font-weight:700;color:#f4f4f5;">Искупление ошибки</h2>
+        <p id="redemption-subtitle" style="margin:6px 0 0;font-size:14px;color:#a1a1aa;">
+          Выберите одну карту наугад — выпадет случайный вопрос из ваших прошлых ошибок
+        </p>
+      </div>
+
+      <div id="redemption-cards-wrap" class="mystery-grid"></div>
+
+      <div id="redemption-question-wrap" class="hidden stack-sm">
+        <div class="stat-card" style="border-color:rgba(127,29,29,0.45);">
+          <div style="font-size:12px;color:#fbbf24;font-weight:600;margin-bottom:4px;">Случайная ошибка #<span id="redemption-orig-id"></span></div>
+          <h3 id="redemption-q-text" style="margin:0;font-size:17px;line-height:1.4;color:#f4f4f5;"></h3>
+        </div>
+        <div id="redemption-options" class="options-list"></div>
+        <div id="redemption-feedback" class="feedback-banner hidden"></div>
+        <div style="display:flex;justify-content:flex-end;padding-top:6px;">
+          <button id="btn-redemption-continue" type="button" class="btn-next hidden">Продолжить квиз →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="screen-results" class="hidden stack-md">
+      <div class="panel" style="text-align:center;">
+        <div id="res-percent" class="res-circle">0%</div>
+        <h2 id="res-title" style="margin:14px 0 4px;font-family:Georgia,serif;font-size:22px;font-weight:700;">Раунд завершён!</h2>
+        <p id="res-subtitle" style="margin:0;font-size:14px;color:#a1a1aa;"></p>
+        <p id="res-redeemed-note" class="hidden" style="margin:6px 0 0;font-size:12px;color:#fbbf24;font-weight:600;"></p>
+
+        <div class="res-stats">
+          <div class="res-box ok">
+            <div style="font-size:12px;color:#6ee7b7;">Верно</div>
+            <div id="res-correct" style="font-size:20px;font-weight:700;color:#a7f3d0;">0</div>
+          </div>
+          <div class="res-box err">
+            <div style="font-size:12px;color:#fda4af;">Ошибки</div>
+            <div id="res-wrong" style="font-size:20px;font-weight:700;color:#fecdd3;">0</div>
+          </div>
+          <div class="res-box">
+            <div style="font-size:12px;color:#a1a1aa;">Без ответа</div>
+            <div id="res-skipped" style="font-size:20px;font-weight:700;color:#d4d4d8;">0</div>
+          </div>
+        </div>
+
+        <div class="actions-row" style="justify-content:center;margin-top:18px;">
+          <button id="btn-retry-all" type="button" class="btn-next" style="padding:11px 18px;">Пройти ещё раз (перемешать)</button>
+          <button id="btn-retry-mistakes" type="button" class="btn-amber hidden">
+            Отработать ошибки (<span id="res-mistakes-btn-count">0</span>)
+          </button>
+          <button id="btn-back-settings" type="button" class="btn-ghost" style="padding:11px 16px;">К блокам и настройкам</button>
+        </div>
+      </div>
+
+      <div class="panel stack-sm">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <h3 style="margin:0;font-size:16px;font-weight:700;">Разбор ответов</h3>
+          <div style="display:flex;gap:6px;">
+            <button type="button" data-filter="all" class="filter-btn count-btn active" style="min-height:32px;padding:6px 12px;font-size:12px;">Все</button>
+            <button type="button" data-filter="wrong" class="filter-btn count-btn" style="min-height:32px;padding:6px 12px;font-size:12px;">Только ошибки</button>
+          </div>
+        </div>
+        <div id="review-list" class="stack-sm"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BANKS = {
+      "1-50": [{"id": 1, "q": "Classical classification of methods of the analysis", "correct": "chemical, physical and physical - chemical", "distractors": ["technical, toxicological, food, biochemical", "macro analysis, microanalysis", "molecular, phase, element, isotope", "fractional, regular"]}, {"id": 2, "q": "Classification of the qualitative chemical analysis", "correct": "fractional and systematic", "distractors": ["selective and group", "selective and specific", "functional and molecular", "gravimetry and titrimetry"]}, {"id": 3, "q": "Classification of the quantitative chemical analysis", "correct": "gravimetry and titrimetry", "distractors": ["functional and molecular", "microanalysis and ultra microanalysis", "fractional and systematic", "macro analysis and semi microanalysis"]}, {"id": 4, "q": "Depending on size dose by weight methods of the analysis are subdivided into:", "correct": "macro analysis, semi microanalysis, microanalysis, ultra microanalysis", "distractors": ["isotope, element, molecular, functional, phase", "physical, physical - chemical, chemical", "wet, drop, test-tube, dry", "qualitative and quantitative"]}, {"id": 5, "q": "Size dose by weight for the macro analysis is:", "correct": "It is more than 0.1.", "distractors": ["It is less than 0.1.", "0.01-0.001.", "It is more 1.", "It is less 1."]}, {"id": 6, "q": "Size dose by weight for semi microanalysis is:", "correct": "0.01-0.1.", "distractors": ["1.0-0.1.", "0.001-0.01.", "1-10", "0.0001-0.001."]}, {"id": 7, "q": "Size dose by weight for the microanalysis is:", "correct": "0.001-0.01.", "distractors": ["It is more than 0.1.", "0.01-0.1.", "It is less than 0.1.", "0.1-1.0."]}, {"id": 8, "q": "Size dose by weight for ultra microanalysis is:", "correct": "10⁻⁶-10⁻¹².", "distractors": ["10⁻⁴-10⁻⁶.", "10⁻³-10⁻⁵.", "10⁻²-10⁻⁴.", "10⁻¹-10⁻³."]}, {"id": 9, "q": "How to name the part of the analyzed object which representatively reflects its chemical compound?", "correct": "Sample", "distractors": ["Dose by weight", "Elementary object", "Amount of a substance", "Analyzed substance"]}, {"id": 10, "q": "How to name the chemical reaction accompanied by analytical effect (sediment, colouring of solutions, odour, etc.) and serves for identification of elementary objects?", "correct": "Analytical reaction", "distractors": ["Exchanging reaction", "Convertible reaction", "Reaction of precipitation", "Exothermic reaction"]}, {"id": 11, "q": "The way of expression of sensitivity of analytical reaction", "correct": "Opened minimum", "distractors": ["Analytical effect", "Accuracy", "Selectivity", "Degree of dissociation"]}, {"id": 12, "q": "Requirements to analytical reactions", "correct": "Analytical effect, high rate of a reaction, sensitivity", "distractors": ["Sensitivity, low rate of a reaction, analytical effect", "High rate of a reaction, temperature, concentration", "Sensitivity, acidity of environment, time of a reaction", "High concentration, temperature, rate of a reaction"]}, {"id": 13, "q": "Conditions of carrying out of analytical reaction", "correct": "acidity of environment, concentration, temperature, time", "distractors": ["contents of impurity, selectivity, sensitivity", "rate of a reaction, size of dose by weight, sensitivity", "analytical effect, selectivity, high rate of a reaction", "acidity of environment, sensitivity, temperature, selectivity"]}, {"id": 14, "q": "Types of chemical reactions according to the mechanism of interaction", "correct": "neutralizations, redox reactions, precipitations, complexations", "distractors": ["connections, decompositions, replacements, exchanges", "convertible and irreversible", "direct and return", "exothermic and endothermic"]}, {"id": 15, "q": "Reactants for the chemical analysis are:", "correct": "chemical pure, spectral pure, standard pure", "distractors": ["pure, chemical pure", "clean for analysis, chemical pure", "special clean, clean for analysis", "pure, clean for analysis"]}, {"id": 16, "q": "Reagent which reacts only with one ion in the presence of other ions is named:", "correct": "specific", "distractors": ["group", "selective", "common", "general"]}, {"id": 17, "q": "Reagent which reacts with several ions belonging to different analytical groups is named:", "correct": "selective", "distractors": ["group", "specific", "general", "private"]}, {"id": 18, "q": "Reagent which separates analytical group from ion mixture is named:", "correct": "group", "distractors": ["selective", "specific", "general", "private"]}, {"id": 19, "q": "Ways of carry out of qualitative analytical reactions are:", "correct": "wet, drop, pyrochemical", "distractors": ["specific, selective, group", "titrimetric, gravimetric", "regular, fractional", "functional, molecular, phase"]}, {"id": 20, "q": "If analytical reaction is carried out in solutions the way of performance of reaction is named:", "correct": "wet", "distractors": ["drop", "flame", "microcristalloscopic", "dry"]}, {"id": 21, "q": "If analytical reaction is carried out on a glass plate or a filtering paper interaction of a drop of an analyzed solution and a drop of a reagent, such a way of performance of reaction is named:", "correct": "drop", "distractors": ["wet", "pyrochemical", "dry", "test-tube"]}, {"id": 22, "q": "If to observe characteristic colored of the flame by volatile salts of some ions, such a way of performance of the analysis is named:", "correct": "pyrochemical", "distractors": ["wet", "flame", "microcristalloscopic", "dry"]}, {"id": 23, "q": "If to carry out solid phase analytical reactions with formation of typically painted products, such a way of performance of reaction is named:", "correct": "dry", "distractors": ["pyrochemical", "drop", "test-tube", "ardent"]}, {"id": 24, "q": "If products of analytical reaction are analyzed under the microscope, such a way of performance of reaction is named:", "correct": "microcristalloscopic", "distractors": ["test-tube", "ardent", "dry", "wet"]}, {"id": 25, "q": "The qualitative analysis of ions by specific reagents in any sequence is named:", "correct": "fractional analysis", "distractors": ["systematic analysis", "technical analysis", "physical analysis", "element analysis"]}, {"id": 26, "q": "A sequence separation of analytical groups out of the mix by a group reagent with their subsequent identification is named ... analysis.", "correct": "Systematic", "distractors": ["Fractional", "Technical", "Element", "Molecular"]}, {"id": 27, "q": "How many analytical groups exist according to the acid-base classification?", "correct": "6", "distractors": ["3", "5", "4", "3"]}, {"id": 28, "q": "Cations of 1-st analytical group according to the acid-base classification are:", "correct": "Ammonium, potassium, sodium", "distractors": ["Cobalt, nickel, copper", "Zinc, iron magnesium", "Calcium, barium", "Silver, lead"]}, {"id": 29, "q": "Cations of 2-nd analytical group according to the acid-base classification are:", "correct": "Lead, silver", "distractors": ["Calcium, barium, strontium", "Zinc, aluminium, chromium", "Sodium, potassium, ammonium", "Magnesium, manganese, iron"]}, {"id": 30, "q": "Cations of 3-d analytical group according to the acid-base classification are:", "correct": "Calcium, strontium, barium", "distractors": ["Zinc, aluminium, chromium", "Sodium, potassium, ammonium", "Magnesium, manganese, iron", "Lead, silver"]}, {"id": 31, "q": "Cations of 4-th analytical group according to the acid-base classification are:", "correct": "Zinc, aluminium, chromium", "distractors": ["Lead, silver", "Potassium, sodium, ammonium", "Magnesium, manganese, iron", "Sodium, potassium, ammonium"]}, {"id": 32, "q": "Cations of 5-th analytical group according to the acid-base classification are:", "correct": "Magnesium, manganese, iron", "distractors": ["Ammonium, sodium, potassium", "Lead, silver", "Copper, nickel, cobalt", "Lead, silver"]}, {"id": 33, "q": "Cations of 6-th analytical group according to the acid-base classification are:", "correct": "Nickel, copper, cobalt", "distractors": ["Lead, silver", "Magnesium, manganese, iron", "Zinc, aluminium, chromium", "Ammonium, sodium, potassium"]}, {"id": 34, "q": "Group reagent of 1-st analytical group according to the acid-base classification is:", "correct": "there is no group reagent", "distractors": ["HCl", "H₂SO₄", "NaOH", "NH₃"]}, {"id": 35, "q": "Group reagent of 2-nd analytical group according to the acid-base classification is:", "correct": "HCl", "distractors": ["H₂SO₄", "NaOH", "NH₃", "there is no group reagent"]}, {"id": 36, "q": "Group reagent of 3-d analytical group according to the acid-base classification is:", "correct": "H₂SO₄", "distractors": ["HCl", "NaOH", "KOH", "There is no group reagent"]}, {"id": 37, "q": "Group reagent of 4-th analytical group according to the acid-base classification is:", "correct": "NaOH", "distractors": ["HCl", "NaCl", "Cu(OH)₂", "There is no group reagent"]}, {"id": 38, "q": "Group reagent of 5-th analytical group according to the acid-base classification is:", "correct": "NaOH", "distractors": ["HCl", "KCl", "NH₃", "NaCl"]}, {"id": 39, "q": "Group reagent of 6-th analytical group according to the acid-base classification is:", "correct": "NH₃", "distractors": ["HCl", "KCl", "NaOH", "There is no group reagent"]}, {"id": 40, "q": "Cations of 2-nd analytical group with the group reagent form is:", "correct": "Chlorides", "distractors": ["Sulfates", "Hydroxides", "Ammoniates", "Soluble hydroxides"]}, {"id": 41, "q": "Cations of 3-rd analytical group with the group reagent form", "correct": "Sulfates", "distractors": ["Hydroxides", "Chlorides", "Ammoniates", "Soluble hydroxides"]}, {"id": 42, "q": "Cations of 4-th analytical group with the group reagent form", "correct": "Ions in a solution", "distractors": ["Insoluble hydroxides", "Chlorides", "Sulfates", "Ammoniates"]}, {"id": 43, "q": "Cations of 5-th analytical group with the group reagent form", "correct": "Insoluble hydroxides", "distractors": ["Ammoniates", "Chlorides", "Sulfates", "Form nothing"]}, {"id": 44, "q": "Cations of 6-th analytical group with the group reagent form", "correct": "Soluble ammoniates", "distractors": ["Chlorides", "Form nothing", "Sulfates", "Insoluble hydroxides"]}, {"id": 45, "q": "Reagent for the qualitative analysis of ammonium ions is:", "correct": "reactant of Nessler", "distractors": ["reactant of Chugaev", "brome water", "molybdenum liquid", "reactant of Faurgoldt"]}, {"id": 46, "q": "Reagent for the qualitative analysis of copper ions is:", "correct": "potassium ferro cyanide", "distractors": ["potassium ferry cyanide", "dithizon", "dimethylglyoxime", "aluminon"]}, {"id": 47, "q": "Reagent for the qualitative analysis of copper ions is:", "correct": "ammonia", "distractors": ["potassium iodide", "ammonium oxalic", "hydro phosphate of sodium", "sulfuric acid"]}, {"id": 48, "q": "Reagent for the qualitative analysis of magnesium ions is:", "correct": "hydro phosphate of sodium and ammonia", "distractors": ["hydro phosphate of sodium", "ammonium oxalic", "chloride of ammonium", "ammonia"]}, {"id": 49, "q": "Reagent for the qualitative analysis of calcium ions is:", "correct": "ammonium oxalic", "distractors": ["hydro phosphate of sodium", "hydro phosphate of sodium and ammonia", "ammonia", "potassium iodide"]}, {"id": 50, "q": "Reagent for the qualitative analysis of zinc ions is:", "correct": "potassium ferro cyanide", "distractors": ["potassium ferry cyanide", "dithizon", "dimethylglyoxime", "aluminon"]}],
+      "51-100": [{"id": 51, "q": "Reagent for the qualitative analysis of aluminium ions is:", "correct": "aluminon", "distractors": ["alizarin", "oxihynolyn", "benzidin", "dithizon"]}, {"id": 52, "q": "Reagent for the qualitative analysis of lead ions is:", "correct": "potassium iodide", "distractors": ["hydro phosphate of sodium", "ammonium oxalic", "ammonia", "sodium hydroxide"]}, {"id": 53, "q": "Reagent for the qualitative analysis of iron (II) ions is:", "correct": "potassium ferry cyanide", "distractors": ["dithizon", "dimethylglyoxime", "aluminon", "potassium ferro cyanide"]}, {"id": 54, "q": "Reagent for the qualitative analysis of iron (III) ions is:", "correct": "potassium ferro cyanide", "distractors": ["potassium ferry cyanide", "dithizon", "dimethylglyoxime", "aluminon"]}, {"id": 55, "q": "Reagent for the qualitative analysis of nickel ions is:", "correct": "reactant of Chugaev", "distractors": ["reactant of Nessler", "aluminon", "dithizon", "alizarin"]}, {"id": 56, "q": "At interaction of NH₄⁺ with K₂[HgI]₄ and KOH sediment is formed. Define the colour:", "correct": "brown", "distractors": ["yellow", "dark blue", "white", "red"]}, {"id": 57, "q": "At interaction of Cu²⁺ and K₄[Fe(CN)₆] sediment is formed. Define the colour:", "correct": "brown", "distractors": ["white", "blue", "red", "yellow"]}, {"id": 58, "q": "At interaction of Mg²⁺ with Na₂HPO₄ and NH₃ sediment is formed. Define the colour:", "correct": "white", "distractors": ["yellow", "red", "green", "dark blue"]}, {"id": 59, "q": "At interaction of Zn²⁺ with K₄[Fe(CN)₆] sediment is formed. Define the colour:", "correct": "white", "distractors": ["dark blue", "brown", "yellow", "red"]}, {"id": 60, "q": "At interaction of Fe³⁺ with K₄[Fe(CN)₆] sediment is formed. Define the colour:", "correct": "dark blue", "distractors": ["brown", "yellow", "white", "green"]}, {"id": 61, "q": "At interaction of Al³⁺ with aluminon sediment is formed. Define the colour:", "correct": "scarlet", "distractors": ["white", "crimson", "dark blue", "yellow"]}, {"id": 62, "q": "At interaction of Pb²⁺ with KI sediment is formed. Define the colour:", "correct": "yellow", "distractors": ["crimson", "scarlet", "white", "dark blue"]}, {"id": 63, "q": "At interaction of Fe²⁺ with K₃[Fe(CN)₆] sediment is formed. Define the colour:", "correct": "dark blue", "distractors": ["white", "yellow", "red", "brown"]}, {"id": 64, "q": "At interaction of Ni²⁺ with dimethylglyoxime sediment is formed. Define the colour:", "correct": "crimson", "distractors": ["white", "brown", "yellow", "dark blue"]}, {"id": 65, "q": "Reagent for the qualitative analysis of sulfate ions is:", "correct": "chloride of barium", "distractors": ["potassium permanganate", "chloride of calcium", "potassium dichromate", "potassium iodide"]}, {"id": 66, "q": "Reagent for the qualitative analysis of phosphate ions is:", "correct": "molybdenum liquid", "distractors": ["barite water", "plaster water", "brome water", "lime water"]}, {"id": 67, "q": "Reagent for the qualitative analysis of silicate ions is:", "correct": "chloride of ammonium", "distractors": ["sodium hydroxide", "sulfuric acid", "hydrochloric acid", "potassium chloride"]}, {"id": 68, "q": "Reagent for the qualitative analysis of chloride ions is:", "correct": "nitrate of silver", "distractors": ["potassium iodide", "chloride of sodium", "nitrate of ammonium", "sodium thiosulphate"]}, {"id": 69, "q": "Reagent for the qualitative analysis of nitrate ions is:", "correct": "diphenylamine", "distractors": ["dithizon", "alizarin", "oxihynolyn", "aluminon"]}, {"id": 70, "q": "Reagent for the qualitative analysis of acetate ions is:", "correct": "ethanol", "distractors": ["acetic acid", "potassium iodide", "бутанол", "methanol"]}, {"id": 71, "q": "Reactant of Chugaev is used for the qualitative analysis of ... ions.", "correct": "nickel", "distractors": ["ammonium", "zinc", "aluminium", "iron"]}, {"id": 72, "q": "Aluminon is used for the qualitative analysis of ... ions.", "correct": "aluminium", "distractors": ["nickel", "zinc", "copper", "ammonium"]}, {"id": 73, "q": "Molybdenum liquid is used for the qualitative analysis of ... ions.", "correct": "PO₄³⁻", "distractors": ["CO₃²⁻", "Cl⁻", "NO₃⁻", "CH₃COO⁻"]}, {"id": 74, "q": "Yellow prussiate of potash is used for identification of ... cations.", "correct": "Fe³⁺", "distractors": ["Zn²⁺", "Cu²⁺", "Fe²⁺", "Ni²⁺"]}, {"id": 75, "q": "Red prussiate of potash is used for identification of ... cations.", "correct": "Fe²⁺", "distractors": ["Fe³⁺", "Ni²⁺", "Cu²⁺", "Zn²⁺"]}, {"id": 76, "q": "The dark blue sediment of Prussian blue gives ... cations.", "correct": "Fe³⁺", "distractors": ["Cu²⁺", "Fe²⁺", "Zn²⁺", "Ni²⁺"]}, {"id": 77, "q": "The dark blue sediment of Turnbull's blue gives ... cations.", "correct": "Fe²⁺", "distractors": ["Ni²⁺", "Fe³⁺", "Zn²⁺", "Al³⁺"]}, {"id": 78, "q": "Sodium cations colour the flame of the burner into:", "correct": "yellow", "distractors": ["violet", "green", "red", "orange"]}, {"id": 79, "q": "Copper cations colour the flame of the burner into:", "correct": "green", "distractors": ["brown - red", "yellow", "violet", "orange"]}, {"id": 80, "q": "Lead cations colour the flame of the burner into:", "correct": "blue", "distractors": ["green", "dark blue", "orange", "violet"]}, {"id": 81, "q": "Potassium cations colour the flame of the burner into:", "correct": "violet", "distractors": ["blue", "green", "yellow", "orange"]}, {"id": 82, "q": "Accuracy of weighing (in gram) on analytical balance", "correct": "0.0001", "distractors": ["0.001", "0.01", "0.1", "0.0005"]}, {"id": 83, "q": "Accuracy of weighing (in gram) on technical balance", "correct": "0.01", "distractors": ["0.001", "0.0002", "0.05", "0.2"]}, {"id": 84, "q": "The analytical signal in gravimetry is:", "correct": "mass of gravimetric form", "distractors": ["volume", "mass of the precipitated form", "amount of a substance", "mass"]}, {"id": 85, "q": "The requirements to sediments in gravimetry", "correct": "small value Ks, high velocity of precipitation", "distractors": ["great value Ks, presence of coloration", "great value Ks, high velocity of precipitation", "fast sedimentation, absence of coloration", "absence of coloration, great value Ks"]}, {"id": 86, "q": "Slightly soluble compound which is received as a result of precipitate reaction is named ...", "correct": "precipitate form", "distractors": ["gravimetric form", "sediment", "mass of the solution", "precipitant"]}, {"id": 87, "q": "Slightly soluble compound obtained by heating of the precipitate form is named ...", "correct": "gravimetric form", "distractors": ["precipitant", "product of sedimentation", "mass of a sediment", "sediment form"]}, {"id": 88, "q": "The mass fraction of defined substance for reaction aAₚ + bBₚ → cCₜ → dDₜ in gravimetry is:", "correct": "ω(A) ≡ F · m(D) / mₙ", "distractors": ["m(A) = F m(D)", "F = (a/d) · M(A)/M(D)", "m(A) = (a/d) · (M(A)/M(D)) · m(D)", "n(A)/a = n(D)/d"]}, {"id": 89, "q": "The mass of defined substance for reaction aAₚ + bBₚ → cCₜ → dDₜ in gravimetry is:", "correct": "F · m(D)", "distractors": ["F · m(C)", "(a/d) · m(D)", "(M(A)/M(D)) · m(D)", "(M(D)/M(A)) · m(C)"]}, {"id": 90, "q": "The analytical factor (F) for precipitate reaction aAₚ + bBₚ → cCₜ → dDₜ is:", "correct": "(a/d) · M(A)/M(D)", "distractors": ["(a/d) · M(D)/M(A)", "(d/a) · M(A)/M(D)", "(d/a) · M(D)/M(A)", "(a/c) · M(A)/M(C)"]}, {"id": 91, "q": "Value of gravimetric factor must be small ...", "correct": "For decrease in a relative error.", "distractors": ["To calculate average arithmetic value.", "For estimation of reproducibility of results of the analysis.", "To estimate the confidential interval.", "To take into account random errors."]}, {"id": 92, "q": "Requirements to the precipitated form:", "correct": "low solubility, correct washing and easy filtering of a sediment", "distractors": ["low solubility, correct washing of a sediment", "high solubility and easy filtering of a sediment", "easy filtering of a sediment, solubility", "correct washing and easy filtering of a sediment a deposit"]}, {"id": 93, "q": "Requirements to the gravimetric form:", "correct": "stability to air, conformity of structure to its chemical formula", "distractors": ["conformity of structure to its chemical formula", "stability to oxygen of air", "does not absorb a moisture from air", "hygroscopic, structure should correspond to its chemical formula"]}, {"id": 94, "q": "Requirements to the precipitant in gravimetry:", "correct": "specificity, volatility, surplus of precipitant", "distractors": ["volatility, conformity to the chemical formula", "selectivity, volatility, surplus of precipitant", "specificity, no volatility", "surplus of precipitant, specificity"]}, {"id": 95, "q": "What the number of the precipitant is it necessary for full precipitation of analyzed substance?", "correct": "one-and-a-half the number of the precipitant", "distractors": ["double the number", "equivalent the number of the analyzed substance", "any the number", "it is less, than double the number"]}, {"id": 96, "q": "What gravimetric form has the sediment Fe(OH)₃?", "correct": "Fe₂O₃", "distractors": ["FeO", "Fe", "Fe(OH)₃", "Fe(OH)₂"]}, {"id": 97, "q": "The gravimetric form for CaC₂O₄ is:", "correct": "CaO", "distractors": ["Ca", "CaCO₃", "CaC₂O₄", "Ca(OH)₂"]}, {"id": 98, "q": "The gravimetric form for the sediment BaSO₄ is:", "correct": "BaSO₄", "distractors": ["BaS", "Ba", "BaO"]}, {"id": 99, "q": "The gravimetric form for the sediment CaCO₃ is:", "correct": "CaO", "distractors": ["Ca", "CO₂", "CaCO₃", "CaC₂"]}, {"id": 100, "q": "What reagent in gravimetry are chlorine ions precipitated by?", "correct": "AgNO₃", "distractors": ["Pb(NO₃)₂", "Ba(CH₃COO)₂", "Pb(CH₃COO)₂", "HNO₃"]}],
+      "101-150": [{"id": 101, "q": "In gravimetry ions of iron and aluminium are precipitated as hydroxides by the following reagent:", "correct": "NH₄OH", "distractors": ["NaOH", "KOH", "H₂O", "CH₃OH"]}, {"id": 102, "q": "Laboratory glasses for exact measurement of volumes are:", "correct": "Pipette, burette, volumetric flask", "distractors": ["Pipette, measured cylinder, conic flask", "Volumetric flask, conic flask, beaker", "Burette, beaker, measured flask", "Volumetric flask, measured cylinder, beaker"]}, {"id": 103, "q": "Laboratory glass for approximate measurement of volume is:", "correct": "measured cylinder", "distractors": ["measured flask", "burette", "pipette", "micro burette"]}, {"id": 104, "q": "Laboratory glass for approximate measurement of volume is:", "correct": "measured beaker", "distractors": ["micro burette", "pipette", "measured flask", "burette"]}, {"id": 105, "q": "Finish the definition: molar concentration of the substance A is ...", "correct": "number of substance A in 1 litre of solution", "distractors": ["mass of substance A in 1 ml of titrant B", "mass of substance A to the total mass", "mass of substance A in the unit of solution volume A", "number of equivalents of substance A in 1 litre of solution"]}, {"id": 106, "q": "Finish the definition: normal concentration of the substance A is ...", "correct": "number of equivalents of substance A in 1 litre of solution", "distractors": ["mass of substance A in unit of volume of solution of substance A", "number of substance A in 1 litre of solution", "mass of substance A in 1 ml of titrant B", "mass of substance A to the total mass"]}, {"id": 107, "q": "Finish the definition: mass concentration of the substance A is ...", "correct": "mass of substance A in volume unit of substance solution A", "distractors": ["amount of substance A in 1 litre of solution", "mass of substance A in 1 ml of titrant B", "mass of substance A to the total mass", "amount of equivalents of substance A in 1 litre of solution"]}, {"id": 108, "q": "Finish the definition: the titer of the substance A is ...", "correct": "special case of mass concentration (dimension is g/ml)", "distractors": ["mass of substance A in unit of volume of solution of substance A", "amount of substance A in litre of solution", "amount of equivalents of substance A in 1 litre of solution", "mass of substance A in 1 ml of titrant B"]}, {"id": 109, "q": "Finish the definition: the titer on determined substance A is ...", "correct": "mass of determined substance A in 1 ml of titrant B", "distractors": ["special case of mass concentration (dimension is g/ml)", "mass of substance A in unit of volume of solution of substance A", "amount of substance A in 1 litre of solution", "amount of equivalents of substance A in 1 litre of solution"]}, {"id": 110, "q": "Finish the definition: the mass fraction of the substance A is ...", "correct": "mass of substance A to the total mass", "distractors": ["amount of equivalents of substance A in 1 litre of solution", "mass of substance A in unit of volume of solution of substance A", "amount of substance A in 1 litre of solution", "mass of substance A in 1 ml of titrant B"]}, {"id": 111, "q": "Finish the definition: the density of solution A is ...", "correct": "mass of solution A to unit of volume of solution A", "distractors": ["mass of substance A to the total mass", "amount of equivalents of substance A in 1 litre of solution", "mass of substance A in unit of volume of solution of substance A", "mass of substance A in 1 ml of titrant B"]}, {"id": 112, "q": "Indicate the correct record of the titer of solution in analytical chemistry:", "correct": "0.004412", "distractors": ["0.0044", "0.004", "0.00412", "0.0044120"]}, {"id": 113, "q": "Solution with precisely known concentration of chemically active substance is named ...", "correct": "standard solution", "distractors": ["fixing solution", "titrate solution", "ideal solution", "real solution"]}, {"id": 114, "q": "Finish the definition: a standard solution is prepared ...", "correct": "from dose by weight the substances weighed on analytical balance.", "distractors": ["from a mix of substances", "mixture of two solutions", "from dose by weight weighed on technical balance", "diluting of solution of approximate concentration"]}, {"id": 115, "q": "Finish the definition: for a standard solution is prepared from ...", "correct": "fix anal", "distractors": ["mixes of substances", "mixture of two solutions", "dose by weight weighed on technical balance", "diluting of solution of approximate concentration"]}, {"id": 116, "q": "Precisely measured the number of substance prepared industrially, soldered in the ampoule and used for preparation of standard solutions is named ...", "correct": "fix anal", "distractors": ["titrant", "fixing substance", "secondary standard", "primary standard"]}, {"id": 117, "q": "The analytical signal in titrimetry is:", "correct": "volume", "distractors": ["mass", "change of colouring titrate solution", "pH solution", "concentration"]}, {"id": 118, "q": "Finish the definition: the point of equivalence is ...", "correct": "the moment of ending of reaction, it means 100 % chemical interaction", "distractors": ["process of definition of titrant concentration", "direct titration of determined substance", "the acid-basic titration", "standardization of titrant"]}, {"id": 119, "q": "The process of gradual addition of small portions of titrant to titrate solution is named ...", "correct": "titration", "distractors": ["standardization", "chemical reaction", "point of equivalence", "return titration"]}, {"id": 120, "q": "Chemical substances near the point of equivalence change colour of titrate solution and serve for fixing the point of equivalence are named ...", "correct": "indicators", "distractors": ["titrants", "fixing substances", "secondary standards", "primary standards"]}, {"id": 121, "q": "Level of titration in titrimetry is:", "correct": "> 0,001 M", "distractors": ["<0,001 M", "<0,0001 M", "> 0,0001 M", "<0,00001 M"]}, {"id": 122, "q": "The equilibrium constant of the chemical reaction in titrimetry is....", "correct": "K > 1", "distractors": ["K = 1", "K < 1", "K ≠ 1", "K = 0"]}, {"id": 123, "q": "Requirement to reactions in titrimetry is:", "correct": "high rate of reaction", "distractors": ["low constant of chemical balance", "opportunity of secondary processes", "absence of the indicator", "unstoichiometric reaction"]}, {"id": 124, "q": "Solution with precisely known concentration which is added to the solution of defined substance is named ...", "correct": "titrant", "distractors": ["standard solution", "fixing solution", "primary solution", "real solution"]}, {"id": 125, "q": "Solution with precisely known concentration which is added to the solution of defined substance is named ...", "correct": "working solution", "distractors": ["standard solution", "fixing solution", "real solution", "primary standard"]}, {"id": 126, "q": "The basis of the protolytometry is the reaction:", "correct": "H⁺ + OH⁻ → H₂O", "distractors": ["Ba²⁺ + CO₃²⁻ → BaCO₃", "Br₂ + 2e → 2Br⁻", "Cu²⁺ + 2OH⁻ → Cu(OH)₂", "Ag⁺ + Cl⁻ → AgCl"]}, {"id": 127, "q": "During the acid-basic titration the following occurs:", "correct": "Exchange of protons", "distractors": ["Formation slightly soluble of electrolyte", "Exchange by electrons", "Formation of complex connections", "Occurs nothing"]}, {"id": 128, "q": "What substances are used as titrant in acidimetry?", "correct": "solutions of strong acids", "distractors": ["solutions of strong oxidizers", "solutions of the strong bases", "solutions of weak reducers", "complex solutions"]}, {"id": 129, "q": "What substances are used as titrant in alkalimetry?", "correct": "solutions of the strong bases", "distractors": ["solutions of strong acids", "solutions of strong oxidizers", "solutions of weak reducers", "complex solutions"]}, {"id": 130, "q": "Substances to be defined in alkalimetry are ...", "correct": "acids", "distractors": ["reducers", "ions of metals", "haloids", "bases"]}, {"id": 131, "q": "Substances to be defined in acidimetry are ...", "correct": "bases", "distractors": ["acids", "oxidizers", "reducers", "ions of metals"]}, {"id": 132, "q": "What substances can be defined by acidimetry?", "correct": "NaOH, Na₂CO₃", "distractors": ["NaCl, H₂SO₄", "CH₃COOH, HCl", "CH₃COOH, H₂O", "HCOOH, HCl"]}, {"id": 133, "q": "Titrant for acidimetry is:", "correct": "HCl", "distractors": ["KMnO₄", "AgNO₃", "NaOH", "I₂"]}, {"id": 134, "q": "Titrant for alkalimetry is:", "correct": "NaOH", "distractors": ["HCl", "KMnO₄", "AgNO₃", "I₂"]}, {"id": 135, "q": "What from the listed solutions is the titrant in protolytometry?", "correct": "Sulfuric acid", "distractors": ["Sodium tetra borate", "Soda", "Oxalate acid", "Amber acid"]}, {"id": 136, "q": "What from the listed solutions is titrant for acidimetry?", "correct": "HCl", "distractors": ["KOH", "NaOH", "KCN", "KSCN"]}, {"id": 137, "q": "What from the listed solutions is the titrant for alkalimetry?", "correct": "NaOH", "distractors": ["HCl", "H₂SO₄", "AgNO₃", "CrCl₃"]}, {"id": 138, "q": "What titrant is used for definition of the wine acid?", "correct": "NaOH", "distractors": ["Na₂C₂O₄", "K₂CO₃", "NH₄OH", "H₂C₂O₄"]}, {"id": 139, "q": "The basis of the sedimentary is the reaction:", "correct": "precipitation", "distractors": ["red oxidation", "neutralization", "complexation", "oxidation"]}, {"id": 140, "q": "Defined substances in sedimentary are ...", "correct": "haloids", "distractors": ["oxidizers or reducers", "ions of metals", "acids", "bases"]}, {"id": 141, "q": "Indicate the titrant for sedimentary", "correct": "AgNO₃", "distractors": ["KMnO₄", "NaOH", "HCl", "NaCl"]}, {"id": 142, "q": "What solution from the listed solutions is the titrant in sedimetry?", "correct": "AgNO₃", "distractors": ["KI", "H₂SO₄", "I₂", "ZnSO₄"]}, {"id": 143, "q": "Titration of Ag⁺ by solution of KSCN in the presence of ions Fe(III) is carried out by method of ...", "correct": "Folgard", "distractors": ["More", "Faience", "Vincler", "Gey-Luyssak"]}, {"id": 144, "q": "The best way of iodine-ions definition is titration by the method of", "correct": "Faience", "distractors": ["More", "Gey-Luyssak", "Folgard", "Vincler"]}, {"id": 145, "q": "The best way of definition of chloride and bromide ions is titration by the method of", "correct": "More", "distractors": ["Vincler", "Folgard", "Gey-Luyssak", "Faience"]}, {"id": 146, "q": "Definition of oxygen in water is based on the method of ...", "correct": "Vincler", "distractors": ["Faience", "Folgard", "Gey-Luyssak", "More"]}, {"id": 147, "q": "The basis of the redoximetry is the reaction:", "correct": "red oxidation", "distractors": ["neutralization", "precipitation", "complexation", "oxidation"]}, {"id": 148, "q": "What solution from the listed solutions is the fixing solution in redoximetry?", "correct": "H₂C₂O₄", "distractors": ["KMnO₄", "I₂", "CrCl₃", "TiCl₃"]}, {"id": 149, "q": "Fixing substance for permanganatometry", "correct": "Oxalic acid", "distractors": ["Potassium dichromate", "Magnesium sulfate", "Borax", "Sodium carbonate"]}, {"id": 150, "q": "The basis of the complexometry is the reaction:", "correct": "complexation", "distractors": ["red oxidation", "neutralization", "precipitation", "oxidation"]}],
+      "151-200": [{"id": 151, "q": "Defining substances in complexonometry are", "correct": "ions of metals", "distractors": ["haloids", "acids", "bases", "oxidizers or reducers"]}, {"id": 152, "q": "What solutions in complexonometry are used as titrants?", "correct": "solutions of complexing agents", "distractors": ["solutions of strong oxidizers", "solutions of the strong bases", "solutions of strong acids", "solutions of weak reducers"]}, {"id": 153, "q": "What titrant from the listed solutions is the titrant for complexonometry?", "correct": "Na₂H₂Y", "distractors": ["ZnSO₄", "MgSO₄", "CaCO₃", "Na₂S₂O₃"]}, {"id": 154, "q": "The fixing substance for complexonometry is:", "correct": "sulfate of magnesium", "distractors": ["oxalic acid", "potassium dichromate", "borax", "sodium carbonate"]}, {"id": 155, "q": "What solution from the listed solutions is not the fixing substance for complexonometry?", "correct": "Na₂B₄O₇", "distractors": ["Zn", "ZnSO₄", "MgSO₄", "CaCO₃"]}, {"id": 156, "q": "Finish definition: direct titration is ...", "correct": "titration of analyzed substance by titrant", "distractors": ["titration titrant by titrant", "titration of the product of reaction by titrant", "titration titrant by analyzed substance", "titration of two and more components without preliminary separation"]}, {"id": 157, "q": "Finish definition: return titration is ...", "correct": "titration titrant by titrant", "distractors": ["titration of analyzed substance by titrant", "titration of the product of reaction by titrant", "titration titrant by analyzed substance", "titration of two and more components without preliminary separation"]}, {"id": 158, "q": "Finish definition: titration of the substituent is ...", "correct": "titration of the product of the reaction by titrant", "distractors": ["titration titrant by analyzed substance", "titration of two and more components without preliminary division", "titration titrant by titrant", "titration of analyzed substance by titrant"]}, {"id": 159, "q": "The formula for calculating the mass of a dose by weight is:", "correct": "m(A) = C(1/ZₐA) M(1/ZₐA) V(A) / 1000", "distractors": ["m(A) = T(A) V(A)", "m(A) = T(B/A) V(B)", "m(A) = n(A) M(A)", "m(A) = n(1/ZₐA) M(1/ZₐA)"]}, {"id": 160, "q": "Mathematical expression of the law of equivalents for reaction aA + bB → cC is:", "correct": "n(1/ZₐA) = n(1/ZᵦB)", "distractors": ["m(A) = C(1/ZₐA) M(1/ZₐA) V(A) / 1000", "T(B/A) = m(A)/V(B)", "n(1/ZₐA) = C(1/ZₐA) V(A)", "C(1/ZₐA) V(A) = C(1/ZᵦB) V(B)"]}, {"id": 161, "q": "Mathematical expression of essence of titrimetry for reaction aA + bB → cC is:", "correct": "C(1/ZₐA) V(A) = C(1/ZᵦB) V(B)", "distractors": ["n(1/ZₐA) = n(1/ZᵦB)", "m(A) = C(1/ZₐA) M(1/ZₐA) V(A) / 1000", "T(B/A) = m(A)/V(B)", "n(1/ZₐA) = C(1/ZₐA) V(A)"]}, {"id": 162, "q": "Determine the factor of recalculation of calcium (the gravimetric form is CaO).", "correct": "0.7143", "distractors": ["1.4297", "0.5285", "2.7482", "1.5143"]}, {"id": 163, "q": "Determine the factor of recalculation for barium (the gravimetric form is BaSO₄).", "correct": "0.5883", "distractors": ["0.7147", "1.6890", "1.2148", "0.3892"]}, {"id": 164, "q": "Determine the factor of recalculation for magnesium (the gravimetric form is Mg₂P₂O₇).", "correct": "0.2184", "distractors": ["0.1811", "2.8462", "0.3652", "1.4471"]}, {"id": 165, "q": "Determine the factor of recalculation for chromium (the gravimetric form is Cr₂O₃).", "correct": "0.6842", "distractors": ["1.3686", "0.3423", "0.5872", "1.2345"]}, {"id": 166, "q": "Determine the factor of recalculation for chlorine (the gravimetric form is AgCl).", "correct": "0.2473", "distractors": ["0.5346", "1.0236", "1.2891", "0.7856"]}, {"id": 167, "q": "Calculate the factor of recalculation of the gravimetric form Al₂O₃ to aluminium.", "correct": "0.5293", "distractors": ["0.2178", "1.0256", "1.5697", "0.8798"]}, {"id": 168, "q": "Calculate the gravimetric factor for Na₂S₂O₃ (the gravimetric form is BaSO₄).", "correct": "0.3387", "distractors": ["0.2540", "0.5510", "0.7126", "0.8811"]}, {"id": 169, "q": "Calculate the gravimetric factor for Na₂O (the gravimetric form is NaCl).", "correct": "0.5303", "distractors": ["0.1359", "0.2673", "0.8562", "0.3698"]}, {"id": 170, "q": "Calculate the gravimetric factor for CaO (the gravimetric form is CaCO₃).", "correct": "0.5603", "distractors": ["0.2536", "0.7812", "0.1947", "0.3178"]}, {"id": 171, "q": "Calculate the gravimetric factor for Pb₃O₄ (the gravimetric form is PbSO₄).", "correct": "0.7535", "distractors": ["0.1156", "0.4953", "0.6489", "0.1987"]}, {"id": 172, "q": "Calculate the mass of calcium in the dose by weight 0.3648 g of chemically pure Ca₃(PO₄)₂.", "correct": "0.1414", "distractors": ["0.1521", "0.4861", "0.2357", "0.1815"]}, {"id": 173, "q": "Calculate the mass of iodine in 0.1923 g of chemically pure AgI.", "correct": "0.1039", "distractors": ["0.4156", "0.2387", "0.5145", "0.3026"]}, {"id": 174, "q": "Calculate the mass of chromium in 0.5844 g of chemically pure BaCrO₄.", "correct": "0.1199", "distractors": ["0.3248", "0.3591", "0.2845", "0.2911"]}, {"id": 175, "q": "Define the number of equivalence of the phosphoric acid for the following reaction: H₃PO₄ + NaOH = NaH₂PO₄ + H₂O", "correct": "1", "distractors": ["1/2", "2", "1/3", "3"]}, {"id": 176, "q": "Determine the equivalent of soda for the reaction: Na₂CO₃ + 2 HCl = 2 NaCl + CO₂ + H₂O", "correct": "1/2 Na₂CO₃", "distractors": ["2", "1/2", "Na₂CO₃", "3"]}, {"id": 177, "q": "Determine the equivalent of soda for the reaction: Na₂CO₃ + HCl = NaHCO₃ + NaCl", "correct": "Na₂CO₃", "distractors": ["1/2 Na₂CO₃", "2", "1/2", "3"]}, {"id": 178, "q": "Determine the number of equivalence of soda for the reaction: Na₂CO₃ + 2 HCl = 2 NaCl + CO₂ + H₂O", "correct": "2", "distractors": ["HCl", "1/2", "1", "Na₂CO₃"]}, {"id": 179, "q": "Determine the factor of equivalence of soda for the reaction: Na₂CO₃ + 2 HCl = 2 NaCl + CO₂ + H₂O", "correct": "1/2", "distractors": ["1", "Na₂CO₃", "HCl", "2"]}, {"id": 180, "q": "Determine the number of equivalence of soda for the reaction: Na₂CO₃ + HCl = NaHCO₃ + NaCl", "correct": "1", "distractors": ["1/2", "1/3", "2", "3"]}, {"id": 181, "q": "Determine the factor of equivalence of soda for the reaction: Na₂CO₃ + HCl = NaHCO₃ + NaCl", "correct": "1", "distractors": ["1/2", "1/3", "2", "3"]}, {"id": 182, "q": "Determine the equivalent of permanganate ion for the reaction: MnO₄⁻ + 8 H⁺ + 5 e = Mn²⁺ + 4 H₂O", "correct": "1/5 MnO₄⁻", "distractors": ["MnO₄⁻", "1/2", "1/7", "1/2 Mn²⁺"]}, {"id": 183, "q": "Determine the equivalent of iron for the reaction: 5 Fe²⁺ + MnO₄⁻ + 8 H⁺ = 5 Fe³⁺ + Mn²⁺ + 4 H₂O", "correct": "Fe", "distractors": ["1/2 Fe", "1/2", "1/3 Fe", "1"]}, {"id": 184, "q": "Determine the equivalent of dichromate ion for the reaction: Cr₂O₇²⁻ + 14 H⁺ + 6 e = 2 Cr³⁺ + 7 H₂O", "correct": "1/6 Cr₂O₇²⁻", "distractors": ["1/6", "1/3", "Cr₂O₇²⁻", "1/3 Cr₂O₇²⁻"]}, {"id": 185, "q": "Determine the equivalent of calcium phosphate for the reaction: 3 Ca²⁺ + 2 PO₄³⁻ = Ca₃(PO₄)₂", "correct": "1/6 Ca₃(PO₄)₂", "distractors": ["1/3", "1/6", "1/3 Ca₃(PO₄)₂", "Ca₃(PO₄)₂"]}, {"id": 186, "q": "Determine the number of equivalence of permanganate ion for the reaction: MnO₄⁻ + 8 H⁺ + 5 e = Mn²⁺ + 4 H₂O", "correct": "5", "distractors": ["1/5 MnO₄⁻", "MnO₄⁻", "1/2", "2"]}, {"id": 187, "q": "Determine the factor of equivalence of permanganate ion for the reaction: MnO₄⁻ + 8 H⁺ + 5 e = Mn²⁺ + 4 H₂O", "correct": "1/5", "distractors": ["1/5 MnO₄⁻", "MnO₄⁻", "1/2", "1/7"]}, {"id": 188, "q": "Determine the number of equivalence of iron for the reaction: 5 Fe²⁺ + MnO₄⁻ + 8 H⁺ = 5 Fe³⁺ + Mn²⁺ + 4 H₂O", "correct": "1", "distractors": ["Fe", "1/2 Fe", "1/2", "3"]}, {"id": 189, "q": "Determine the factor of equivalence of iron for the reaction: 5 Fe²⁺ + MnO₄⁻ + 8 H⁺ = 5 Fe³⁺ + Mn²⁺ + 4 H₂O", "correct": "1", "distractors": ["Fe", "1/2 Fe", "1/2", "1/3 Fe"]}, {"id": 190, "q": "Determine the number of equivalence of dichromate ion for the reaction: Cr₂O₇²⁻ + 14 H⁺ + 6 e = 2 Cr³⁺ + 7 H₂O", "correct": "6", "distractors": ["1/6 Cr₂O₇²⁻", "3", "1/6", "1/3 Cr₂O₇²⁻"]}, {"id": 191, "q": "Determine the factor of equivalence of dichromate ion for the reaction: Cr₂O₇²⁻ + 14 H⁺ + 6 e = 2 Cr³⁺ + 7 H₂O", "correct": "1/6", "distractors": ["6", "1/3", "Cr₂O₇²⁻", "1/3 Cr₂O₇²⁻"]}, {"id": 192, "q": "Determine the number of equivalence of calcium phosphate for the reaction: 3 Ca²⁺ + 2 PO₄³⁻ = Ca₃(PO₄)₂", "correct": "6", "distractors": ["1/6 Ca₃(PO₄)₂", "1/3", "3", "1/3 Ca₃(PO₄)₂"]}, {"id": 193, "q": "Determine the factor of equivalence of calcium phosphate for the reaction: 3 Ca²⁺ + 2 PO₄³⁻ = Ca₃(PO₄)₂", "correct": "1/6", "distractors": ["1/3", "6", "1/3 Ca₃(PO₄)₂", "Ca₃(PO₄)₂"]}, {"id": 194, "q": "Define the way of titration for reaction NaOH + HCl = NaCl + H₂O if the analyzed substance is titrated by HCl solution.", "correct": "Direct titration", "distractors": ["Return titration", "Titration of the substituent", "Consecutive titration", "Riverside titration"]}, {"id": 195, "q": "Define the way of titration for reaction RNH₂ + HCl = RNH₃Cl if the analyzed substance is titrated by HCl solution.", "correct": "Direct titration", "distractors": ["Titration of the substituent", "Riverside titration", "Return titration", "Consecutive titration"]}, {"id": 196, "q": "Define the way of titration for the reaction NH₄Cl + NaOH (surplus) = NH₃ + NaCl + H₂O if the surplus of NaOH is titrated by HCl solution.", "correct": "Return titration", "distractors": ["Riverside titration", "Titration of the substituent", "Direct titration", "The inverted titration"]}, {"id": 197, "q": "Define the way of titration for the reaction Ca²⁺ + Na₂CO₃ (surplus) = CaCO₃ + 2Na⁺ if the surplus of Na₂CO₃ is titrated by HCl solution.", "correct": "Return titration", "distractors": ["Consecutive titration", "The inverted titration", "Direct titration", "Titration of the substituent"]}, {"id": 198, "q": "Define the way of titration for the reaction 2H₃PO₄ + 3CaCl₂ = Ca₃(PO₄)₂ + 6HCl if the formed HCl is titrated by NaOH.", "correct": "Titration of the substituent", "distractors": ["Consecutive titration", "Riverside titration", "Return titration", "Direct titration"]}, {"id": 199, "q": "Define the way of titration for the reaction CaCO₃ + HCl (surplus) = CaCl₂ + CO₂ + H₂O if the surplus of HCl is titrated by NaOH solution.", "correct": "Return titration", "distractors": ["Titration of the substituent", "Consecutive titration", "Direct titration", "The inverted titration"]}, {"id": 200, "q": "Define the way of titration for the reaction KBr + AgNO₃ (surplus) = AgBr + KNO₃ if the surplus of AgNO₃ is titrated by NH₄SCN.", "correct": "Return titration", "distractors": ["Riverside titration", "Direct titration", "Titration of the substituent", "Consecutive titration"]}],
+      "201-250": [{"id": 201, "q": "Define the way of titration for the reaction NaCl + AgNO₃ = AgCl + NaNO₃ if the analyzed substance is titrated by AgNO₃ solution.", "correct": "Direct titration", "distractors": ["Consecutive titration", "The inverted titration", "Return titration", "Titration of the substituent"]}, {"id": 202, "q": "Define the way of titration for the reaction Na₂SO₄ + BaCl₂ = BaSO₄ + 2NaCl if the analyzed substance is titrated by BaCl₂ solution.", "correct": "Direct titration", "distractors": ["The inverted titration", "Consecutive titration", "Return titration", "Riverside titration"]}, {"id": 203, "q": "Define the way of titration for the reaction NaCl + AgNO₃ (surplus) = AgCl + NaNO₃ if the surplus of AgNO₃ is titrated by KSCN solution.", "correct": "Return titration", "distractors": ["Direct titration", "Titration of the substituent", "Consecutive titration", "Riverside titration"]}, {"id": 204, "q": "Define the way of titration for the reaction Ca²⁺ + H₂Y²⁻ = CaY²⁻ + 2H⁺ if the analyzed substance is titrated by EDTA solution.", "correct": "Direct titration", "distractors": ["Titration of the substituent", "Return titration", "Consecutive titration", "The inverted titration"]}, {"id": 205, "q": "Define the way of titration for the reaction SO₄²⁻ + BaCl₂ (surplus) = BaSO₄ + 2Cl⁻ if the surplus of BaCl₂ is titrated by EDTA solution.", "correct": "Return titration", "distractors": ["Direct titration", "Riverside titration", "Titration of the substituent", "Consecutive titration"]}, {"id": 206, "q": "Define the way of titration for the reaction Al³⁺ + H₂Y²⁻ (surplus) = AlY⁻ + 2H⁺ if the surplus of EDTA is titrated by CuSO₄ solution.", "correct": "Return titration", "distractors": ["Direct titration", "Riverside titration", "Titration of the substituent", "The inverted titration"]}, {"id": 207, "q": "Define the way of titration for the reaction Ba²⁺ + MgY²⁻ = Mg²⁺ + BaY²⁻ if obtained ions of Mg²⁺ are titrated by EDTA solution.", "correct": "Titration of the substituent", "distractors": ["The inverted titration", "Direct titration", "Return titration", "Consecutive titration"]}, {"id": 208, "q": "Define the way of titration for the reaction Ca²⁺ + C₂O₄²⁻ = CaC₂O₄; CaC₂O₄ + H₂SO₄ = CaSO₄ + H₂C₂O₄ if the formed oxalate acid is titrated by KMnO₄ solution.", "correct": "Titration of the substituent", "distractors": ["Direct titration", "Return titration", "Consecutive titration", "Riverside titration"]}, {"id": 209, "q": "Define the way of titration for the reaction 5NO₂⁻ + 2MnO₄⁻ + 6H⁺ = 5NO₃⁻ + 2Mn²⁺ + 3H₂O if the analyzed substance is titrated by solution of KMnO₄.", "correct": "Direct titration", "distractors": ["Return titration", "Titration of the substituent", "Riverside titration", "Consecutive titration"]}, {"id": 210, "q": "Calculate the normal concentration of 12 % H₂SO₄ (density 1.080).", "correct": "2.6", "distractors": ["1.0", "3.5", "6.0", "5.0"]}, {"id": 211, "q": "Calculate the mass fraction (%) of the 6.5 M phosphoric acid (density 1.32).", "correct": "48.3", "distractors": ["53.1", "25.3", "17.8", "33.5"]}, {"id": 212, "q": "Calculate the mass fraction (%) of the sulfuric acid in its 10 n. solution (density 1.29).", "correct": "38", "distractors": ["30", "41", "29", "56"]}, {"id": 213, "q": "Calculate the mass fraction (%) of KOH in its 8.55 M solution (density 1.35).", "correct": "35.5", "distractors": ["42.1", "26.8", "30.7", "40.5"]}, {"id": 214, "q": "Calculate the mass fraction (%) of NaOH in its 0.7 M solution (density 1.03).", "correct": "2.7", "distractors": ["1.5", "1.0", "3.2", "2.0"]}, {"id": 215, "q": "Calculate the mass fraction (%) of Na₂CO₃ in its 3.07 n. solution (density 1.15).", "correct": "14", "distractors": ["24", "10", "12", "13"]}, {"id": 216, "q": "Calculate the mass fraction (%) of NH₃ in its 14.8 M solution (density of 0.9g/ml).", "correct": "28", "distractors": ["20", "17", "32", "15"]}, {"id": 217, "q": "Calculate the molar concentration of sodium hydroxide if its titer is equal 0.004020 g/ml.", "correct": "0.1005", "distractors": ["0.4563", "0.5619", "0.6721", "0.2968"]}, {"id": 218, "q": "Calculate the titer of the sulfuric acid, if its normal concentration is 0.1008 mol/l.", "correct": "0.004943", "distractors": ["0.001115", "0.007819", "0.003985", "0.006178"]}, {"id": 219, "q": "Calculate the titer of sodium hydroxide, if its molar concentration is 0.09981 mol/l.", "correct": "0.003992", "distractors": ["0.007881", "0.001078", "0.002354", "0.005541"]}, {"id": 220, "q": "Determine the titer of 0.1205 n. of the sulfuric acid solution.", "correct": "0.00590", "distractors": ["0.0180", "0.00245", "0.1205", "0.01216"]}, {"id": 221, "q": "Determine the titer of 1 M of the milk acid (CH₃CHOHCOOH) solution.", "correct": "9·10⁻²", "distractors": ["9·10⁻³", "9·10⁻⁴", "9·10⁻⁵", "9·10⁻⁶"]}, {"id": 222, "q": "Calculate the molar concentration of the acetic acid (C₂H₄O₂) with the titer 0.000016 g/ml.", "correct": "0.0002667", "distractors": ["0.001334", "0.002672", "0.02672", "0.01334"]}, {"id": 223, "q": "Calculate the titer of 0.21 M of the sodium hydroxide solution.", "correct": "0.008400", "distractors": ["0.004200", "0.21000", "0.05250", "0.003672"]}, {"id": 224, "q": "Calculate the titer of 1 M of the wine acid (CO₂H(CHOH)₂CO₂H) solution.", "correct": "0.1500", "distractors": ["0.0150", "0.0075", "0.0015", "0.0750"]}, {"id": 225, "q": "Determine the molar concentration of 35 % H₂SO₄ (density 1.26).", "correct": "4.5", "distractors": ["5.0", "3.0", "4.0", "3.5"]}, {"id": 226, "q": "Determine the normal concentration of the sulfuric acid if its titer is equal to 0.00590 g/ml.", "correct": "0.1204", "distractors": ["0.2410", "0.0100", "0.0180", "0.1518"]}, {"id": 227, "q": "Determine the titer of 0.12 n. of the sulfuric acid solution.", "correct": "0.005880", "distractors": ["0.017601", "0.002440", "0.001482", "0.03568"]}, {"id": 228, "q": "Calculate the titer of 0.12 n. of sodium tetra borate (Na₂B₄O₇) solution.", "correct": "0.01207", "distractors": ["22.8841", "0.0005203", "0.003485", "2.2884"]}, {"id": 229, "q": "Determine the molar concentration of nitric acid which titer is equal to 0.006300 g/ml?", "correct": "0.1", "distractors": ["6.3", "0.001", "0.6", "0.63"]}, {"id": 230, "q": "What is the number (mol) of formaldehyde (HCHO) contained in 5 litres 0.2 M solutions?", "correct": "1.0", "distractors": ["2.0", "3.0", "4.0", "5.0"]}, {"id": 231, "q": "What is the number (mol) of ascorbic acid (C₆H₈O₆) contained in 500 ml of 0.02 M solution?", "correct": "0.010", "distractors": ["0.176", "0.352", "0.020", "0.256"]}, {"id": 232, "q": "How many grams of benzaldehyde (C₆H₅CHO) are necessary for preparation 200 ml of 0.01 M solution?", "correct": "0.212", "distractors": ["0.021", "2.120", "0.424", "0.106"]}, {"id": 233, "q": "How many grams of furfural (C₄H₃OCHO) are necessary for preparation of 0.1 litre 0.002 M solution?", "correct": "0.0192", "distractors": ["0.0019", "1.9200", "0.1920"]}, {"id": 234, "q": "How many grams of the waterless sodium carbonate are necessary to receive 2 litres 0.1 n. solution?", "correct": "10.6", "distractors": ["15.3", "5.5", "21.4", "30.0"]}, {"id": 235, "q": "How many grams of potassium chloride are necessary to dissolve in 100 g of water to receive 5 % solution?", "correct": "5.26", "distractors": ["2.41", "7.15", "4.66", "3.18"]}, {"id": 236, "q": "How many grams of water should be added to 40 g of KBr to receive 4 % solution?", "correct": "960", "distractors": ["1000", "850", "500", "270"]}, {"id": 237, "q": "How many grams of the sulfuric acid are in 1 litre of 0.1 n. solutions?", "correct": "4.9", "distractors": ["8.5", "3.7", "6.8", "5.6"]}, {"id": 238, "q": "How many grams of soda are in 1 litre of 0.5 n. solutions?", "correct": "26.5", "distractors": ["30.1", "20.8", "23.6", "29.2"]}, {"id": 239, "q": "How many grams of the phosphoric acid are in 1 litre of 0.3 n. solutions?", "correct": "9.8", "distractors": ["5.5", "6.7", "11.9", "4.8"]}, {"id": 240, "q": "How many grams of magnesium sulfate are in 1 litre of 0.2 n. solutions?", "correct": "12", "distractors": ["20", "31", "15", "28"]}, {"id": 241, "q": "How many grams of aluminium sulfate are in 1 litre of 0.1 M solutions?", "correct": "34.2", "distractors": ["30.1", "25.0", "36.3", "28.4"]}, {"id": 242, "q": "How many grams of aluminium sulfate are in 1 litre of 1.8 n. solutions?", "correct": "102.6", "distractors": ["116.0", "125.3", "98.5", "73.9"]}, {"id": 243, "q": "How many grams of water should be added to 100 g of Na₂CO₃·10H₂O to receive 10 % salt solution?", "correct": "270.6", "distractors": ["300.1", "250.7", "425.1", "125.6"]}, {"id": 244, "q": "In a volumetric flask on 250.0 ml 2.500 g of Na₂CO₃ have been dissolved. Calculate the normal concentration of this solution.", "correct": "0.1887", "distractors": ["0.2000", "0.0200", "0.3115", "0.2913"]}, {"id": 245, "q": "400 ml of 1.2 M NaOH and 600 ml of 1.8 M NaOH are mixed; determine the molar concentration of the received solution.", "correct": "1.56", "distractors": ["2.25", "1.15", "1.96", "2.11"]}, {"id": 246, "q": "How many ml of 0.1 n. of phosphoric acid can be prepared from 80 ml of 0.75 n. solution of the same acid?", "correct": "600", "distractors": ["800", "700", "500", "900"]}, {"id": 247, "q": "Up to what volume (litre) is it necessary to evaporate 3.5 litres of 0.04 M KOH to receive 0.1 M solution?", "correct": "1.4", "distractors": ["0.9", "2.0", "3.2", "0.5"]}, {"id": 248, "q": "What volume (ml) 0.5 n. of sulfuric acid is necessary to add to 1 litre of 0.11 n. solution of the same acid to receive 0.2 n. solutions?", "correct": "300", "distractors": ["200", "100", "400", "500"]}, {"id": 249, "q": "How many litres of 8 M KOH are necessary to add to 5 litres of 3.2 M KOH to receive 4 M solutions?", "correct": "1", "distractors": ["2", "3", "4", "5"]}, {"id": 250, "q": "What volume of water (ml) should be added to 1 litre of 0.5300 M HCl to receive 0.5000 M solution?", "correct": "60", "distractors": ["100", "40", "120", "80"]}],
+      "251-300": [{"id": 251, "q": "What volume (ml) of 38.32 % solution HCl (density 1.19) is necessary for preparation 1 litre of 0.1 M solution?", "correct": "8.0", "distractors": ["10.0", "6.5", "5.5", "4.0"]}, {"id": 252, "q": "20.00 ml of 7.4 M HCl has been taken for preparation of 500 ml of solution HCl, calculate the molar concentration of the received solution.", "correct": "0.3", "distractors": ["0.8", "1.0", "0.1", "1.5"]}, {"id": 253, "q": "Up to what volume (ml) is it necessary to dilute 200 ml of 0.01 M solution to receive 0.005 M solution?", "correct": "400", "distractors": ["800", "500", "750", "1000"]}, {"id": 254, "q": "How many ml of 1 M solution HCl is it necessary to prepare 1 litre of 0.1 M solution of HCl?", "correct": "100.0", "distractors": ["50.0", "10.0", "500.0", "200.0"]}, {"id": 255, "q": "Up to what volume (ml) is it necessary to dilute 10 ml of 0.5 M solution to receive 0.05 M solution?", "correct": "100.0", "distractors": ["50.0", "1000.0", "500.0", "200.0"]}, {"id": 256, "q": "Up to what volume (ml) is it necessary to dilute 100 ml 0.01 M solution of formaldehyde to receive 0.005 M solution of formaldehyde (HCHO)?", "correct": "200.0", "distractors": ["500.0", "1000.0", "250.0", "750.0"]}, {"id": 257, "q": "How many ml of water are necessary to be added to 1.2 litres of 0.24 M HCl to receive 0.20 M solution?", "correct": "240", "distractors": ["500", "320", "150", "200"]}, {"id": 258, "q": "Up to what volume (ml) is it necessary to dilute 100 ml 0.2 M solution to receive 0.02 M solution?", "correct": "1000.0", "distractors": ["500.0", "250.0", "900.0", "750.0"]}, {"id": 259, "q": "1.5 M solution of CaCl₂ has been diluted in 18 times, determine its molar concentration.", "correct": "0.083", "distractors": ["0.125", "0.063", "0.045", "0.008"]}, {"id": 260, "q": "0.37 M solution of NaCl has been evaporated to 1/4 initial volume, calculate the molar concentration of the received solution.", "correct": "1.48", "distractors": ["2.31", "0.98", "3.45", "2.84"]}, {"id": 261, "q": "0.05 M solution of AgNO₃ has been evaporated to 1/7 initial volume, determine the molar concentration of the received solution.", "correct": "0.35", "distractors": ["0.55", "0.21", "0.53", "0.82"]}, {"id": 262, "q": "How many ml of 14.6 M of nitric acid are necessary to be taken to receive 4 litres of 0.1 M solution?", "correct": "27.40", "distractors": ["40.21", "1089", "33.75", "20.11"]}, {"id": 263, "q": "How many the ml of water is it necessary to add to 3753 ml solution of nitric acid with the titer 0.006316 to receive 0.1 M solution?", "correct": "9.5", "distractors": ["2.8", "5.5", "6.3", "1.9"]}, {"id": 264, "q": "How many litres of water must be added to 1 litre of HNO₃ solution with the titer 0.006396 to receive 0.01 M solution?", "correct": "9", "distractors": ["20", "35", "10", "30"]}, {"id": 265, "q": "How many litres of water must be added to 3.9 litres of KOH solution with the titer 0.02817 to receive 0.05 M solution?", "correct": "35", "distractors": ["20", "11", "25", "33"]}, {"id": 266, "q": "How many litres of water must be added to 3.9 litres of NaOH solution with the titer 0.02034 to receive 0.05 M solution?", "correct": "36", "distractors": ["99", "25", "67", "50"]}, {"id": 267, "q": "How many kg of water is it necessary to add to 1 kg of 40 % solution of the sulfuric acid to receive 25 % solution?", "correct": "0.6", "distractors": ["2.0", "1.0", "0.5", "1.5"]}, {"id": 268, "q": "300 g of 40 % solution of the sulfuric acid and 700 g of 10 % solution of the same acid are mixed, calculate the mass fraction (%) of the received solution.", "correct": "19", "distractors": ["25", "11", "38", "48"]}, {"id": 269, "q": "How many grams of 32 % solution of nitric acid are necessary to be added to 600 g of 80 % solution of the same acid to receive 64 % solution?", "correct": "300", "distractors": ["500", "100", "400", "200"]}, {"id": 270, "q": "300 kg of water was evaporated from 750 kg of 48 % solution of the sulfuric acid, determine the mass fraction (%) of sulfuric acid in the received solution.", "correct": "80", "distractors": ["100", "60", "50", "30"]}, {"id": 271, "q": "How many kg of water is it necessary to evaporate from 1 тон of 60 % sulfuric acid solution to receive 96 % solution?", "correct": "375", "distractors": ["450", "300", "200", "350"]}, {"id": 272, "q": "How many ml of 20 % HCl solution (density 1.1) should be added to 4 litres of 0.6 M HCl solution to receive 1 M solution?", "correct": "320", "distractors": ["450", "125", "350", "170"]}, {"id": 273, "q": "How many litres of 0.1 n. solution of the sulfuric acid is it possible to prepare from 70 ml of 50 % solution of the same acid (density 1.4)?", "correct": "10", "distractors": ["20", "30", "40", "50"]}, {"id": 274, "q": "Calculate amount of water in crystalline hydrate aluminium chloride. Dose by weight 0.3576 g, 0.5202 g of silver chloride is received.", "correct": "9", "distractors": ["12", "2", "0", "3"]}, {"id": 275, "q": "Calculate amount of water in crystalline hydrate aluminium chloride. Dose by weight 0.6382 g, 0.9284 g of silver chloride is received.", "correct": "9", "distractors": ["10", "0", "8", "5"]}, {"id": 276, "q": "Calculate amount of water in crystalline hydrate calcium nitrate. Dose by weight 0.5723 g, 0.1359 g of calcium oxide is received.", "correct": "4", "distractors": ["10", "0", "8", "5"]}, {"id": 277, "q": "Calculate amount of water in crystalline hydrate calcium nitrate. Dose by weight 0.6295 g, 0.1495 g of calcium oxide is received.", "correct": "4", "distractors": ["10", "5", "0", "8"]}, {"id": 278, "q": "Calculate amount of water in crystalline hydrate calcium nitrate. Dose by weight 0.6880 g, 0.1634 g of calcium oxide is received.", "correct": "4", "distractors": ["0", "12", "8", "5"]}, {"id": 279, "q": "Mass of the dose by weight after drying has decreased from 0.6416 g to 0.4930 g., calculate the mass fraction (%) of hygroscopic moisture in NaCl.", "correct": "23.2", "distractors": ["2.32", "10.4", "4.9", "13.2"]}, {"id": 280, "q": "Calculate the mass fraction (%) of hygroscopic moisture in the table salt according to the data: the mass of empty crucible is 5.1234 g, the mass of crucible with the dose by weight salts before drying is 5.4826 g, and the mass crucible with the dose by weight after drying is 5.4754 g.", "correct": "2", "distractors": ["5", "1", "9", "4"]}, {"id": 281, "q": "From 25.00 ml of AgNO₃ solution 0.1248 g of AgCl were precipitated, calculate the mass concentration (g/l) of AgNO₃ in the solution.", "correct": "5.9162", "distractors": ["0.5916", "3.2150", "1.2383", "0.7985"]}, {"id": 282, "q": "From the solution containing 0.2146 g of calcium, sediment of CaC₂O₄·H₂O is precipitated, calculate the mass of the sediment.", "correct": "0.7824", "distractors": ["0.2179", "0.4652", "0.5269", "0.9512"]}, {"id": 283, "q": "Mass of the dry sediment PbMoO₄ is equal 0.3624 g., calculate the mass of lead in the sediment.", "correct": "0.2045", "distractors": ["0.5684", "0.8216", "0.3278", "0.7156"]}, {"id": 284, "q": "From the dose by weight of manganese salt 0.3562 g calcined sediment Mn₂P₂O₇ were received, calculate the mass of manganese.", "correct": "0.1379", "distractors": ["0.3287", "0.7821", "0.2965", "0.5528"]}, {"id": 285, "q": "At burning 4.0 g of the coal 0.20 g ashes were remained, calculate the mass fraction of ashes (%) in the coal (ash content of fuel).", "correct": "5", "distractors": ["7", "3", "1", "4"]}, {"id": 286, "q": "25 ml of the titrant are spent for titration of 50 ml of 0.01 M solution; determine the molar concentration of the titrant.", "correct": "0.02", "distractors": ["0.01", "0.002", "0.001", "0.03"]}, {"id": 287, "q": "To titrate 20 ml of 0.1080 M solution of NaOH 20 ml of HCl solution are used, determine the molar concentration of the acid.", "correct": "0.1080", "distractors": ["0.2160", "0.0540", "0.0270", "0.2580"]}, {"id": 288, "q": "Define the volume (ml) of 0.2 M solution of the hydrochloric acid for which neutralization 100 ml of 0.02 M solution of NaOH is used.", "correct": "10.0", "distractors": ["8.0", "4.0", "5.0", "9.0"]}, {"id": 289, "q": "Calculate the molar concentration of NaOH solution if for the titration of 20.00 ml NaOH solution 19.20 ml of 0.1000 M HCl are used.", "correct": "0.09600", "distractors": ["0.05598", "0.03678", "0.08154", "0.06623"]}, {"id": 290, "q": "How many grams of the acetic acid are in the volumetric flask on 250.00 ml, if 22.50 ml of 0.08990 M sodium hydroxide are spent for titration of 25.00 ml solution of the acid?", "correct": "1.214", "distractors": ["121.5", "0.607", "6.070", "12.105"]}, {"id": 291, "q": "Define the volume of the solution (ml) containing 1.532 g NaOH if 14.70 ml HCl with T(HCl) = 0.003800 g/ml are spent 20.00 ml of the aliquot for titration.", "correct": "500", "distractors": ["250", "400", "325", "725"]}, {"id": 292, "q": "What mass (g) of waterless Na₂CO₃ should be taken for titration so as to spend for its titration 20.00 ml of 0.1 M solution of H₂SO₄?", "correct": "0.21", "distractors": ["0.55", "0.62", "0.38", "0.47"]}, {"id": 293, "q": "What mass (g) of H₂C₂O₄·2H₂O should be taken for titration to spend 20.00 ml of 0.1 M NaOH?", "correct": "0.13", "distractors": ["0.25", "0.55", "0.38", "0.31"]}, {"id": 294, "q": "19.55 ml of KMnO₄ solution are spent for titration sodium oxalate with the mass of 0.1180 g in the acid environment, calculate the molar concentration of equivalent of KMnO₄.", "correct": "0.09009", "distractors": ["0.10025", "0.08812", "0.07463", "0.10103"]}, {"id": 295, "q": "Calculate the mass (g) of H₂C₂O₄·2H₂O which was dissolved in the volumetric flask on 500.0 ml, if 20.25 ml of KMnO₄ solution with mass concentration 3.2800 g/l are spent for titration of aliquot 25.00 ml.", "correct": "2.649", "distractors": ["1.983", "3.578", "5.102", "1.525"]}, {"id": 296, "q": "What volume (ml) of K₂Cr₂O₇ solution with the mass concentration 25.00 g/l is equivalent to 3.4000 g FeSO₄·7H₂O in the acid environment?", "correct": "23.99", "distractors": ["20.75", "25.05", "21.36", "24.83"]}, {"id": 297, "q": "Surplus of KI was added to K₂Cr₂O₇ solution, the received I₂ was titrated by 48.80 ml of 0.1000 M Na₂S₂O₃, define the mass (g) of K₂Cr₂O₇ in the solution.", "correct": "0.2393", "distractors": ["0.7356", "0.5233", "0.6162", "0.3881"]}, {"id": 298, "q": "What the mass (g) of sulfate is in the sample, if after addition of 20.00 ml of 0.06315 M BaCl₂ its surplus is titrated by 15.64 ml of 0.04640 M EDTA?", "correct": "0.0516", "distractors": ["0.1235", "0.0218", "0.1002", "0.0382"]}, {"id": 299, "q": "21.22 ml of 0.02065 M EDTA are spent for titration 20.00 ml of NiCl₂ solution, determine the mass concentration (g/l) of nickel salt solution.", "correct": "2.840", "distractors": ["1.325", "3.507", "5.341", "4.026"]}, {"id": 300, "q": "To 20.00 ml of salt manganese solution was added 25.00 ml of 0.01012 M EDTA. For titration of the surplus EDTA are spent 14.36 ml of 0.01008 M ZnSO₄, calculate the mass concentration (g/l) of manganese in the initial solution.", "correct": "0.2975", "distractors": ["0.1582", "0.1953", "0.1056", "0.1381"]}]
+    };
+    const BLOCK_LABELS = {
+      "1-50": "Блок 1–50",
+      "51-100": "Блок 51–100",
+      "101-150": "Блок 101–150",
+      "151-200": "Блок 151–200",
+      "201-250": "Блок 201–250",
+      "251-300": "Блок 251–300",
+      "all": "Все блоки (1–300)"
+    };
+
+    function getActiveBank() {
+      if (settings.block === "all") {
+        var combined = [];
+        Object.keys(BANKS).forEach(function(k) {
+          combined = combined.concat(BANKS[k]);
+        });
+        return combined;
+      }
+      return BANKS[settings.block] || BANKS["1-50"];
+    }
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    const STORAGE_KEY = "analytical_chemistry_xt25_14tr_quiz_stats_v1";
+
+    let settings = {
+      block: "1-50",
+      mode: "training",
+      count: "all",
+      shuffleQuestions: true,
+      redemptionEnabled: true
+    };
+
+    let allStats = {};
+    function getBlockStats() {
+      if (!allStats[settings.block]) {
+        allStats[settings.block] = { attempts: 0, bestPercent: null, mistakeIds: [] };
+      }
+      return allStats[settings.block];
+    }
+
+    let session = {
+      active: false,
+      questions: [],
+      currentIndex: 0,
+      lastMistakeIds: [],
+      triggeredMilestones: new Set(),
+      redeemedCount: 0,
+      redemptionState: null
+    };
+
+    let reviewFilter = "all";
+    let navDirection = "next";
+    let autoAdvanceTimer = null;
+
+    function loadStats() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") allStats = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveStats() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(allStats));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function animateElement(el, cls) {
+      if (!el) return;
+      el.classList.remove("anim-slide-right", "anim-slide-left", "anim-fade-up");
+      requestAnimationFrame(function() {
+        el.classList.add(cls);
+      });
+    }
+
+    function clearAutoAdvance() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
+
+    function updateStartUI() {
+      const bank = getActiveBank();
+      const stats = getBlockStats();
+
+      document.getElementById("header-subtitle").textContent = "Analytical Chemistry (ХТ-25-14тр, 6В05330) • " + BLOCK_LABELS[settings.block] + " • Безлимитные попытки";
+      var startBtn = document.getElementById("btn-start");
+      if (startBtn) startBtn.textContent = "Начать квиз (" + BLOCK_LABELS[settings.block] + ")";
+      var qSel = document.getElementById("quick-block-select");
+      if (qSel) qSel.value = settings.block;
+      document.getElementById("stat-total-questions").textContent = bank.length;
+      document.getElementById("btn-count-all").textContent = "Все (" + bank.length + ")";
+      document.getElementById("stat-attempts").textContent = stats.attempts;
+      document.getElementById("stat-best").textContent = stats.bestPercent !== null ? stats.bestPercent + "%" : "—";
+
+      const savedBtn = document.getElementById("btn-practice-saved-mistakes");
+      const savedCount = document.getElementById("saved-mistakes-count");
+      if (stats.mistakeIds.length > 0) {
+        savedBtn.classList.remove("hidden");
+        savedCount.textContent = stats.mistakeIds.length;
+      } else {
+        savedBtn.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".block-btn").forEach(function(btn) {
+        const active = btn.dataset.block === settings.block;
+        btn.classList.toggle("active", active);
+      });
+
+      document.querySelectorAll(".mode-card").forEach(function(btn) {
+        btn.classList.toggle("active", btn.dataset.mode === settings.mode);
+      });
+
+      document.querySelectorAll(".count-btn").forEach(function(btn) {
+        if (btn.classList.contains("filter-btn")) return;
+        const val = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+        btn.classList.toggle("active", val === settings.count);
+      });
+    }
+
+    function showScreen(name) {
+      const map = {
+        start: document.getElementById("screen-start"),
+        quiz: document.getElementById("screen-quiz"),
+        redemption: document.getElementById("screen-redemption"),
+        results: document.getElementById("screen-results")
+      };
+      Object.keys(map).forEach(function(key) {
+        map[key].classList.toggle("hidden", key !== name);
+      });
+      animateElement(map[name], "anim-fade-up");
+
+      const inSession = name !== "start";
+      document.getElementById("quick-block-select").classList.toggle("hidden", !inSession);
+      document.getElementById("btn-home").classList.toggle("hidden", !inSession);
+      document.getElementById("btn-restart-top").classList.toggle("hidden", !inSession);
+    }
+
+    function startQuiz(customIds) {
+      clearAutoAdvance();
+      let pool = getActiveBank();
+      if (Array.isArray(customIds) && customIds.length > 0) {
+        pool = pool.filter(function(item) { return customIds.indexOf(item.id) !== -1; });
+      } else {
+        if (settings.shuffleQuestions) {
+          pool = shuffleArray(pool);
+        }
+        const limit = settings.count === "all" ? pool.length : Math.min(settings.count, pool.length);
+        pool = pool.slice(0, limit);
+      }
+
+      if (settings.shuffleQuestions && Array.isArray(customIds)) {
+        pool = shuffleArray(pool);
+      }
+
+      session.questions = pool.map(function(item) {
+        const rawOptions = [{ text: item.correct, isCorrect: true }].concat(
+          item.distractors.map(function(d) { return { text: d, isCorrect: false }; })
+        );
+        return {
+          id: item.id,
+          q: item.q,
+          options: shuffleArray(rawOptions),
+          userAnswerIdx: null,
+          redeemed: false
+        };
+      });
+
+      session.active = true;
+      session.currentIndex = 0;
+      session.triggeredMilestones = new Set();
+      session.redeemedCount = 0;
+      session.redemptionState = null;
+      navDirection = "next";
+      showScreen("quiz");
+      renderQuestion(true);
+    }
+
+    function renderQuestion(animate) {
+      if (animate) {
+        animateElement(
+          document.getElementById("question-card"),
+          navDirection === "prev" ? "anim-slide-left" : "anim-slide-right"
+        );
+      }
+      const total = session.questions.length;
+      const idx = session.currentIndex;
+      const item = session.questions[idx];
+
+      document.getElementById("q-current").textContent = idx + 1;
+      document.getElementById("q-total").textContent = total;
+      document.getElementById("q-orig-id").textContent = item.id;
+      document.getElementById("q-text").textContent = item.q;
+
+      const pct = Math.round(((idx + 1) / total) * 100);
+      document.getElementById("progress-bar").style.width = pct + "%";
+
+      const liveWrap = document.getElementById("live-score-wrap");
+      if (settings.mode === "training") {
+        liveWrap.classList.remove("hidden");
+        const correctSoFar = session.questions.filter(function(q) {
+          return q.userAnswerIdx !== null && q.options[q.userAnswerIdx].isCorrect;
+        }).length;
+        document.getElementById("live-score").textContent = correctSoFar;
+      } else {
+        liveWrap.classList.add("hidden");
+      }
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      const answered = item.userAnswerIdx !== null;
+      const showImmediate = settings.mode === "training" && answered;
+
+      item.options.forEach(function(opt, optIdx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = item.userAnswerIdx === optIdx;
+        let cls = "option-btn";
+
+        if (showImmediate) {
+          if (opt.isCorrect) {
+            cls += " correct";
+          } else if (isSelected && !opt.isCorrect) {
+            cls += " wrong";
+          } else {
+            cls += " dimmed";
+          }
+          btn.disabled = true;
+        } else if (isSelected) {
+          cls += " selected";
+        }
+
+        btn.className = cls;
+        btn.innerHTML = '<span class="opt-badge">' + LETTERS[optIdx] + '</span><span class="opt-text">' + escapeHtml(opt.text) + '</span>';
+        btn.addEventListener("click", function() { selectOption(optIdx); });
+        container.appendChild(btn);
+      });
+
+      const banner = document.getElementById("feedback-banner");
+      if (showImmediate) {
+        const chosen = item.options[item.userAnswerIdx];
+        const correctIdx = item.options.findIndex(function(o) { return o.isCorrect; });
+        banner.classList.remove("hidden", "ok", "err");
+        if (chosen.isCorrect) {
+          banner.classList.add("ok");
+          banner.textContent = item.redeemed ? "Исправлено в раунде искупления!" : "Верно!";
+        } else {
+          banner.classList.add("err");
+          banner.textContent = "Неверно. Правильный ответ: " + LETTERS[correctIdx] + ") " + item.options[correctIdx].text;
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      document.getElementById("btn-next").textContent = idx === total - 1 ? "Завершить →" : "Далее →";
+      renderQuestionMap();
+    }
+
+    function advanceNext() {
+      clearAutoAdvance();
+      const proceed = function() {
+        if (session.currentIndex < session.questions.length - 1) {
+          navDirection = "next";
+          session.currentIndex++;
+          showScreen("quiz");
+          renderQuestion(true);
+        } else {
+          finishQuiz();
+        }
+      };
+      if (!maybeTriggerRedemption(proceed)) {
+        proceed();
+      }
+    }
+
+    function selectOption(optIdx) {
+      const item = session.questions[session.currentIndex];
+      if (settings.mode === "training" && item.userAnswerIdx !== null) return;
+      clearAutoAdvance();
+      item.userAnswerIdx = optIdx;
+      renderQuestion(false);
+
+      const isCorrect = item.options[optIdx].isCorrect;
+      const delay = settings.mode === "training" ? (isCorrect ? 700 : 1350) : 280;
+      autoAdvanceTimer = setTimeout(function() {
+        if (session.active && !session.redemptionState) {
+          advanceNext();
+        }
+      }, delay);
+    }
+
+    function renderQuestionMap() {
+      const mapEl = document.getElementById("question-map");
+      mapEl.innerHTML = "";
+      session.questions.forEach(function(q, i) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "map-btn";
+        if (i === session.currentIndex) cls += " current";
+        if (q.userAnswerIdx !== null) {
+          if (settings.mode === "training") {
+            cls += q.options[q.userAnswerIdx].isCorrect ? " ans-ok" : " ans-err";
+          } else {
+            cls += " ans-exam";
+          }
+        }
+        btn.className = cls;
+        btn.textContent = i + 1;
+        btn.addEventListener("click", function() {
+          clearAutoAdvance();
+          navDirection = i < session.currentIndex ? "prev" : "next";
+          session.currentIndex = i;
+          renderQuestion(true);
+        });
+        mapEl.appendChild(btn);
+      });
+    }
+
+    function maybeTriggerRedemption(afterNextAction) {
+      if (!settings.redemptionEnabled) return false;
+      const answeredCount = session.questions.filter(function(q) { return q.userAnswerIdx !== null; }).length;
+      if (answeredCount === 0 || answeredCount % 10 !== 0) return false;
+      if (session.triggeredMilestones.has(answeredCount)) return false;
+
+      const wrongIndices = [];
+      session.questions.forEach(function(q, i) {
+        if (q.userAnswerIdx !== null && !q.options[q.userAnswerIdx].isCorrect) {
+          wrongIndices.push(i);
+        }
+      });
+      if (wrongIndices.length === 0) return false;
+
+      session.triggeredMilestones.add(answeredCount);
+      openRedemptionScreen(wrongIndices, afterNextAction);
+      return true;
+    }
+
+    function openRedemptionScreen(wrongIndices, afterNextAction) {
+      const shuffledWrong = shuffleArray(wrongIndices);
+      const cardCount = Math.min(4, Math.max(2, shuffledWrong.length));
+      const cardTargets = [];
+      for (let i = 0; i < cardCount; i++) {
+        cardTargets.push(shuffledWrong[i % shuffledWrong.length]);
+      }
+
+      session.redemptionState = {
+        afterNextAction: afterNextAction,
+        targetQuestionIdx: null,
+        options: [],
+        answered: false
+      };
+
+      document.getElementById("redemption-subtitle").textContent =
+        "Выберите одну карту наугад — выпадет случайный вопрос из ваших прошлых ошибок";
+      document.getElementById("redemption-cards-wrap").classList.remove("hidden");
+      document.getElementById("redemption-question-wrap").classList.add("hidden");
+      document.getElementById("redemption-feedback").classList.add("hidden");
+      document.getElementById("btn-redemption-continue").classList.add("hidden");
+
+      const cardsWrap = document.getElementById("redemption-cards-wrap");
+      cardsWrap.innerHTML = "";
+      cardTargets.forEach(function(targetIdx, idx) {
+        const cardBtn = document.createElement("button");
+        cardBtn.type = "button";
+        cardBtn.className = "mystery-card";
+        cardBtn.innerHTML = '<span style="font-family:Georgia,serif;font-size:32px;font-weight:700;color:#fbbf24;">?</span><span style="font-size:12px;color:#d4d4d8;">Карта #' + (idx + 1) + '</span>';
+        cardBtn.addEventListener("click", function() { revealRedemptionQuestion(targetIdx); });
+        cardsWrap.appendChild(cardBtn);
+      });
+
+      showScreen("redemption");
+    }
+
+    function revealRedemptionQuestion(targetIdx) {
+      const qObj = session.questions[targetIdx];
+      const freshOptions = shuffleArray(qObj.options.map(function(o) {
+        return { text: o.text, isCorrect: o.isCorrect };
+      }));
+
+      session.redemptionState.targetQuestionIdx = targetIdx;
+      session.redemptionState.options = freshOptions;
+      session.redemptionState.answered = false;
+
+      document.getElementById("redemption-cards-wrap").classList.add("hidden");
+      document.getElementById("redemption-question-wrap").classList.remove("hidden");
+      document.getElementById("redemption-subtitle").textContent = "Ответьте правильно, чтобы исправить ошибку!";
+      document.getElementById("redemption-orig-id").textContent = qObj.id;
+      document.getElementById("redemption-q-text").textContent = qObj.q;
+
+      const optWrap = document.getElementById("redemption-options");
+      optWrap.innerHTML = "";
+      freshOptions.forEach(function(opt, optIdx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = '<span class="opt-badge">' + LETTERS[optIdx] + '</span><span class="opt-text">' + escapeHtml(opt.text) + '</span>';
+        btn.addEventListener("click", function() { answerRedemption(optIdx); });
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function answerRedemption(chosenIdx) {
+      const st = session.redemptionState;
+      if (!st || st.answered) return;
+      st.answered = true;
+
+      const optBtns = document.getElementById("redemption-options").querySelectorAll("button");
+      const chosen = st.options[chosenIdx];
+      const correctIdx = st.options.findIndex(function(o) { return o.isCorrect; });
+
+      optBtns.forEach(function(btn, i) {
+        btn.disabled = true;
+        if (st.options[i].isCorrect) {
+          btn.className = "option-btn correct";
+        } else if (i === chosenIdx && !st.options[i].isCorrect) {
+          btn.className = "option-btn wrong";
+        } else {
+          btn.className = "option-btn dimmed";
+        }
+      });
+
+      const fb = document.getElementById("redemption-feedback");
+      fb.classList.remove("hidden", "ok", "err");
+
+      if (chosen.isCorrect) {
+        const targetQ = session.questions[st.targetQuestionIdx];
+        const origCorrectIdx = targetQ.options.findIndex(function(o) { return o.isCorrect; });
+        targetQ.userAnswerIdx = origCorrectIdx;
+        targetQ.redeemed = true;
+        session.redeemedCount += 1;
+        fb.classList.add("ok");
+        fb.textContent = "Ошибка исправлена! Этот вопрос засчитан как верный.";
+      } else {
+        fb.classList.add("err");
+        fb.textContent = "Неверно. Правильный ответ: " + LETTERS[correctIdx] + ") " + st.options[correctIdx].text;
+      }
+
+      document.getElementById("btn-redemption-continue").classList.remove("hidden");
+    }
+
+    function finishQuiz() {
+      clearAutoAdvance();
+      session.active = false;
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const mistakeIds = [];
+
+      session.questions.forEach(function(q) {
+        if (q.userAnswerIdx === null) {
+          skipped++;
+          mistakeIds.push(q.id);
+        } else if (q.options[q.userAnswerIdx].isCorrect) {
+          correct++;
+        } else {
+          wrong++;
+          mistakeIds.push(q.id);
+        }
+      });
+
+      const total = session.questions.length;
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const stats = getBlockStats();
+      stats.attempts += 1;
+      if (stats.bestPercent === null || percent > stats.bestPercent) {
+        stats.bestPercent = percent;
+      }
+      const correctIds = new Set(
+        session.questions
+          .filter(function(q) { return q.userAnswerIdx !== null && q.options[q.userAnswerIdx].isCorrect; })
+          .map(function(q) { return q.id; })
+      );
+      const updatedMistakes = new Set(stats.mistakeIds.filter(function(id) { return !correctIds.has(id); }));
+      mistakeIds.forEach(function(id) { updatedMistakes.add(id); });
+      stats.mistakeIds = Array.from(updatedMistakes);
+      saveStats();
+
+      session.lastMistakeIds = mistakeIds;
+
+      document.getElementById("res-percent").textContent = percent + "%";
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-skipped").textContent = skipped;
+      document.getElementById("res-subtitle").textContent = "Вы ответили правильно на " + correct + " из " + total + " вопросов";
+
+      const redeemedEl = document.getElementById("res-redeemed-note");
+      if (session.redeemedCount > 0) {
+        redeemedEl.classList.remove("hidden");
+        redeemedEl.textContent = "Исправлено в бонусных раундах: " + session.redeemedCount;
+      } else {
+        redeemedEl.classList.add("hidden");
+      }
+
+      const titleEl = document.getElementById("res-title");
+      if (percent >= 90) titleEl.textContent = "Победа клана!";
+      else if (percent >= 70) titleEl.textContent = "Достойный результат!";
+      else titleEl.textContent = "Нужна ещё тренировка";
+
+      const retryMistakesBtn = document.getElementById("btn-retry-mistakes");
+      if (mistakeIds.length > 0) {
+        retryMistakesBtn.classList.remove("hidden");
+        document.getElementById("res-mistakes-btn-count").textContent = mistakeIds.length;
+      } else {
+        retryMistakesBtn.classList.add("hidden");
+      }
+
+      reviewFilter = "all";
+      updateFilterButtons();
+      renderReviewList();
+      showScreen("results");
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".filter-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.dataset.filter === reviewFilter);
+      });
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+
+      const items = session.questions.filter(function(q) {
+        if (reviewFilter === "wrong") {
+          return q.userAnswerIdx === null || !q.options[q.userAnswerIdx].isCorrect;
+        }
+        return true;
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = '<div style="font-size:14px;color:#a1a1aa;padding:16px 0;text-align:center;">Ошибок нет!</div>';
+        return;
+      }
+
+      items.forEach(function(q) {
+        const isSkipped = q.userAnswerIdx === null;
+        const isCorrect = !isSkipped && q.options[q.userAnswerIdx].isCorrect;
+        const correctOpt = q.options.find(function(o) { return o.isCorrect; });
+        const correctLetter = LETTERS[q.options.indexOf(correctOpt)];
+
+        const card = document.createElement("div");
+        card.className = "review-card " + (isCorrect ? "ok" : "err");
+
+        let userLine = "";
+        if (isSkipped) {
+          userLine = '<div style="font-size:12px;color:#a1a1aa;margin-top:6px;">Ваш ответ: <strong>пропущено</strong></div>';
+        } else if (!isCorrect) {
+          const uLetter = LETTERS[q.userAnswerIdx];
+          userLine = '<div style="font-size:12px;color:#fda4af;margin-top:6px;">Ваш ответ: <strong>' + uLetter + ') ' + escapeHtml(q.options[q.userAnswerIdx].text) + '</strong></div>';
+        }
+
+        const badgeText = isCorrect ? (q.redeemed ? "Исправлено" : "Верно") : (isSkipped ? "Пропуск" : "Ошибка");
+        const badgeColor = isCorrect
+          ? (q.redeemed ? "background:rgba(245,158,11,0.2);color:#fcd34d;" : "background:rgba(16,185,129,0.2);color:#6ee7b7;")
+          : "background:rgba(244,63,94,0.2);color:#fda4af;";
+
+        card.innerHTML =
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+            '<div style="font-size:14px;font-weight:600;color:#f4f4f5;"><span style="color:#71717a;margin-right:4px;">#' + q.id + '</span>' + escapeHtml(q.q) + '</div>' +
+            '<span style="flex-shrink:0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;' + badgeColor + '">' + badgeText + '</span>' +
+          '</div>' +
+          userLine +
+          '<div style="font-size:12px;color:#6ee7b7;margin-top:4px;">Правильный ответ: <strong>' + correctLetter + ') ' + escapeHtml(correctOpt.text) + '</strong></div>';
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function initApp() {
+      document.getElementById("block-selector").addEventListener("click", function(e) {
+        var btn = e.target.closest ? e.target.closest(".block-btn") : null;
+        if (!btn) return;
+        settings.block = btn.getAttribute("data-block");
+        updateStartUI();
+      });
+
+      document.getElementById("quick-block-select").addEventListener("change", function(e) {
+        settings.block = e.target.value;
+        updateStartUI();
+        startQuiz();
+      });
+
+      document.querySelectorAll(".mode-card").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          settings.mode = btn.dataset.mode;
+          updateStartUI();
+        });
+      });
+
+      document.querySelectorAll(".count-btn").forEach(function(btn) {
+        if (btn.classList.contains("filter-btn")) return;
+        btn.addEventListener("click", function() {
+          settings.count = btn.dataset.count === "all" ? "all" : Number(btn.dataset.count);
+          updateStartUI();
+        });
+      });
+
+      document.getElementById("toggle-shuffle-questions").addEventListener("change", function(e) {
+        settings.shuffleQuestions = e.target.checked;
+      });
+
+      document.getElementById("toggle-redemption").addEventListener("change", function(e) {
+        settings.redemptionEnabled = e.target.checked;
+      });
+
+      document.getElementById("btn-start").addEventListener("click", function() { startQuiz(); });
+      document.getElementById("btn-practice-saved-mistakes").addEventListener("click", function() {
+        startQuiz(getBlockStats().mistakeIds);
+      });
+
+      document.getElementById("btn-reset-stats").addEventListener("click", function() {
+        allStats[settings.block] = { attempts: 0, bestPercent: null, mistakeIds: [] };
+        saveStats();
+        updateStartUI();
+      });
+
+      document.getElementById("btn-home").addEventListener("click", function() {
+        clearAutoAdvance();
+        session.active = false;
+        updateStartUI();
+        showScreen("start");
+      });
+
+      document.getElementById("btn-restart-top").addEventListener("click", function() {
+        startQuiz();
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", function() {
+        clearAutoAdvance();
+        if (session.currentIndex > 0) {
+          navDirection = "prev";
+          session.currentIndex--;
+          renderQuestion(true);
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", advanceNext);
+
+      document.getElementById("btn-redemption-continue").addEventListener("click", function() {
+        const action = session.redemptionState && session.redemptionState.afterNextAction;
+        session.redemptionState = null;
+        if (typeof action === "function") {
+          action();
+        } else {
+          showScreen("quiz");
+          renderQuestion(true);
+        }
+      });
+
+      document.getElementById("btn-finish-early").addEventListener("click", finishQuiz);
+      document.getElementById("btn-retry-all").addEventListener("click", function() { startQuiz(); });
+      document.getElementById("btn-retry-mistakes").addEventListener("click", function() {
+        startQuiz(session.lastMistakeIds);
+      });
+      document.getElementById("btn-back-settings").addEventListener("click", function() {
+        updateStartUI();
+        showScreen("start");
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          reviewFilter = btn.dataset.filter;
+          updateFilterButtons();
+          renderReviewList();
+        });
+      });
+
+      document.addEventListener("keydown", function(e) {
+        if (!session.active || session.redemptionState) return;
+        if (e.key >= "1" && e.key <= "5") {
+          const idx = Number(e.key) - 1;
+          if (idx < session.questions[session.currentIndex].options.length) {
+            selectOption(idx);
+          }
+        } else if (e.key === "ArrowRight" || e.key === "Enter") {
+          e.preventDefault();
+          advanceNext();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          document.getElementById("btn-prev").click();
+        }
+      });
+
+      loadStats();
+      updateStartUI();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
