@@ -15571,10 +15571,9 @@ const CULTURE_BANKS = {"1-50": [{"id": 1, "q": "Культуру, как цел�
       function playVictoryFanfare() { playSample('bonus', 1.0); }
 
       /* ============================================================
-         100% PERFECT SCORE EASTER EGG ("FUMOROSSO" 50/50 + Epic Fanfare)
+         100% PERFECT SCORE EASTER EGG ("FUMOROSSO" random track + Epic Fanfare)
          ============================================================ */
       var EASTER_TRACKS = ['easter-fumorosso.mp3?v=4', 'easter-fumorosso-2.mp3?v=3', 'easter-fumorosso-3.mp3?v=1'];
-      var lastEasterIdx = -1;
       var easterAudio = new Audio();
       easterAudio.preload = 'none';
       var easterPlaying = false;
@@ -15626,10 +15625,8 @@ const CULTURE_BANKS = {"1-50": [{"id": 1, "q": "Культуру, как цел�
           if (easterMode === 'shame') {
             chosen = SHAME_TRACK;
           } else {
-            var idx = Math.floor(Math.random() * EASTER_TRACKS.length);
-            if (idx === lastEasterIdx) idx = (idx + 1 + Math.floor(Math.random() * (EASTER_TRACKS.length - 1))) % EASTER_TRACKS.length;
-            lastEasterIdx = idx;
-            chosen = EASTER_TRACKS[idx];
+            // Independent random draw on every perfect-score celebration.
+            chosen = EASTER_TRACKS[Math.floor(Math.random() * EASTER_TRACKS.length)];
           }
           easterAudio.src = chosen;
           easterAudio.currentTime = 0;
